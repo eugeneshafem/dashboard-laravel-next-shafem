@@ -1,19 +1,22 @@
 'use client';
 
-import { useState, type KeyboardEvent } from 'react';
+import { useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { DataTable } from '@/components/ui/DataTable';
 import { SelectionActions } from '@/components/ui/Filters';
+import { DragHandle } from '@/components/ui/DragHandle';
 import { IconButton } from '@/components/ui/IconButton';
 import { MobileCard } from '@/components/ui/MobileCard';
 import { SelectionBar } from '@/components/ui/SelectionBar';
 import { UrlTabs } from '@/components/ui/Tabs';
 import { useToast } from '@/components/ui/Toasts';
 import { TEXT } from '@/config/texts';
+import { useDragSort } from '@/hooks/useDragSort';
 import { useSelection } from '@/hooks/useSelection';
+import { moveTo } from '@/lib/list';
 import type { Status, StatusKind } from '@/types/statuses';
 import type { Column } from '@/types/table';
 import { DeleteStatus } from './DeleteStatus';
@@ -36,26 +39,10 @@ export function StatusesTable({ kind, initialStatuses, addHref }: StatusesTableP
   const selection = useSelection();
   // STUB: changes live until the page is reloaded. BACKEND: send the order and the deletion to the API.
   const [statuses, setStatuses] = useState(initialStatuses);
-  const [dragged, setDragged] = useState<string>();
   const [removing, setRemoving] = useState<Status[]>([]);
   const canEditList = kind !== 'ttn';
 
-  function move(id: string, to: number) {
-    setStatuses((prev) => {
-      const from = prev.findIndex((status) => status.id === id);
-      if (from < 0 || from === to || to < 0 || to >= prev.length) return prev;
-      const next = [...prev];
-      next.splice(to, 0, ...next.splice(from, 1));
-      return next;
-    });
-  }
-
-  function handleKey(event: KeyboardEvent, id: string) {
-    const shift = { ArrowUp: -1, ArrowDown: 1 }[event.key];
-    if (!shift) return;
-    event.preventDefault();
-    move(id, statuses.findIndex((status) => status.id === id) + shift);
-  }
+  const sort = useDragSort((id, overId) => setStatuses((prev) => moveTo(prev, id, overId)));
 
   function askRemove() {
     const free = statuses.filter((status) => selection.has(status.id) && !status.isLocked);
@@ -111,26 +98,7 @@ export function StatusesTable({ kind, initialStatuses, addHref }: StatusesTableP
       title: <span className="sr-only">Порядок</span>,
       width: canEditList ? 34 : 54,
       className: canEditList ? undefined : 'pl-5',
-      cell: ({ id, name }) => (
-        <button
-          type="button"
-          draggable
-          aria-label={`Змінити порядок: ${name.uk}. Стрілки вгору та вниз`}
-          title="Перетягніть, щоб змінити порядок"
-          onDragStart={(event) => {
-            event.dataTransfer.effectAllowed = 'move';
-            event.dataTransfer.setData('text/plain', name.uk);
-            const row = event.currentTarget.closest('tr');
-            if (row) event.dataTransfer.setDragImage(row, 60, 30);
-            setDragged(id);
-          }}
-          onDragEnd={() => setDragged(undefined)}
-          onKeyDown={(event) => handleKey(event, id)}
-          className="relative flex cursor-grab rounded-4 text-ink-muted transition-colors before:absolute before:-inset-2 hover:text-ink active:cursor-grabbing"
-        >
-          <Icon name="drag" />
-        </button>
-      ),
+      cell: ({ id, name }) => <DragHandle name={name.uk} {...sort.handleProps(id)} />,
     },
     { key: 'name', title: 'Назва', width: 180, isFluid: true, cell: badge },
     { key: 'orders', title: 'Замовлень', width: 160, cell: ({ orders }) => orders },
@@ -180,14 +148,7 @@ export function StatusesTable({ kind, initialStatuses, addHref }: StatusesTableP
         rowName={(status) => status.name.uk}
         selection={canEditList ? selection : undefined}
         rowHeight={62}
-        rowProps={(status) => ({
-          onDragOver: (event) => {
-            if (!dragged) return;
-            event.preventDefault();
-            move(dragged, statuses.indexOf(status));
-          },
-          onDrop: (event) => event.preventDefault(),
-        })}
+        rowProps={(status) => sort.rowProps(status.id)}
         card={(status) => (
           <MobileCard
             title={status.name.uk}

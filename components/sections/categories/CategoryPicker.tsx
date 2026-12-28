@@ -15,14 +15,16 @@ type CategoryPickerProps = {
   onToggle: (id: string) => void;
   /** Number of products next to every name. */
   counts?: Record<string, number>;
-  /** menu: list under a filter; sheet: the same filter on a phone; form: framed list in a window. */
-  look: 'menu' | 'sheet' | 'form';
+  /** menu: list under a filter; sheet: the same filter on a phone; form: framed list in a window; page: card of an edit page. */
+  look: 'menu' | 'sheet' | 'form' | 'page';
+  /** Main category of the product and the button that chooses another one. */
+  main?: { id?: string; onChange: (id: string) => void };
 };
 
 const INDENT = 22;
 
 /** Tree of categories with a search. */
-export function CategoryPicker({ categories, chosen, onToggle, counts, look }: CategoryPickerProps) {
+export function CategoryPicker({ categories, chosen, onToggle, counts, look, main }: CategoryPickerProps) {
   const [search, setSearch] = useState('');
   const words = search.trim().toLowerCase();
   const nodes = flattenTree(categories).filter(({ category }) => category.name.uk.toLowerCase().includes(words));
@@ -53,21 +55,49 @@ export function CategoryPicker({ categories, chosen, onToggle, counts, look }: C
       );
     }
     return (
-      <li key={id} className={cn(look === 'form' && 'max-lg:border-b max-lg:border-line max-lg:last:border-b-0')}>
+      <li
+        key={id}
+        className={cn(
+          look === 'page' && 'flex items-center gap-3',
+          look === 'form' && 'max-lg:border-b max-lg:border-line max-lg:last:border-b-0',
+        )}
+      >
         <Checkbox
           checked={isChosen}
           onChange={() => onToggle(id)}
           className={cn(
             'w-full gap-2.5',
-            look === 'menu' ? 'h-[38px] rounded-6 px-2.5 hover:bg-surface-hover' : 'h-[34px] max-lg:h-11 max-lg:gap-3',
+            look === 'menu' && 'h-[38px] rounded-6 px-2.5 hover:bg-surface-hover',
+            look === 'form' && 'h-[34px] max-lg:h-11 max-lg:gap-3',
+            look === 'page' && 'h-[34px] min-w-0 max-lg:h-9',
           )}
           boxStyle={style}
         >
-          <span className={cn('grow text-13 text-ink max-lg:text-15', look === 'menu' && 'font-medium')}>
+          <span
+            className={cn(
+              'grow text-13 text-ink max-lg:text-15',
+              look === 'menu' && 'font-medium',
+              main?.id === id && isChosen && 'font-semibold',
+            )}
+          >
             {name.uk}
           </span>
           {count}
         </Checkbox>
+        {main && isChosen && main.id === id && (
+          <span className="flex h-[21px] shrink-0 items-center rounded-5 bg-accent-light px-[9px] text-11.5 font-semibold text-accent-text max-lg:text-12.5">
+            Головна
+          </span>
+        )}
+        {main && isChosen && main.id !== id && (
+          <button
+            type="button"
+            onClick={() => main.onChange(id)}
+            className="relative shrink-0 text-11.5 font-medium text-accent-text underline decoration-transparent underline-offset-2 transition-colors before:absolute before:-inset-2 hover:decoration-current max-lg:text-13.5 max-lg:font-semibold"
+          >
+            Зробити головною
+          </button>
+        )}
       </li>
     );
   });
@@ -76,7 +106,7 @@ export function CategoryPicker({ categories, chosen, onToggle, counts, look }: C
     <div
       className={cn(
         'category-picker flex min-h-0 flex-col',
-        look === 'form' ? 'gap-[18px] max-lg:gap-3' : look === 'sheet' && 'gap-3.5',
+        look === 'form' ? 'gap-[18px] max-lg:gap-3' : look !== 'menu' && 'gap-3.5',
       )}
     >
       <label className={cn(FIELD_BOX, 'shrink-0', look === 'menu' && '!h-9')}>

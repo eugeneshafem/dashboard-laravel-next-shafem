@@ -9,6 +9,7 @@ export type Category = {
   /** Empty for the top level. */
   parentId?: string;
   name: Translated;
+  photo?: string;
   isActive: boolean;
   isDraft: boolean;
 };

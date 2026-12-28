@@ -7,23 +7,39 @@ type CardProps = {
   children: ReactNode;
   /** Content goes to the edges: a table inside. */
   isFlush?: boolean;
+  /** Smaller gaps around the heading: catalogue pages. */
+  isTight?: boolean;
   className?: string;
 };
 
 /** White block of an edit page. */
-export function Card({ title, aside, children, isFlush, className }: CardProps) {
+export function Card({ title, aside, children, isFlush, isTight, className }: CardProps) {
   return (
     <section className={cn('card rounded-12 border border-line bg-white', className)}>
       {title && (
-        <div className="flex items-center gap-3 px-5 pt-[18px] max-lg:px-4 max-lg:pt-[17px]">
-          <h2 className="grow text-15 font-semibold leading-[20px] max-lg:text-16 max-lg:leading-[20px]">{title}</h2>
+        <div
+          className={cn('flex items-center gap-3 px-5 max-lg:px-4 max-lg:pt-[17px]', isTight ? 'pt-4' : 'pt-[18px]')}
+        >
+          <h2
+            className={cn(
+              'grow text-15 font-semibold max-lg:text-16 max-lg:leading-[20px]',
+              isTight ? 'leading-[19px]' : 'leading-[20px]',
+            )}
+          >
+            {title}
+          </h2>
           {aside}
         </div>
       )}
       {isFlush ? (
         children
       ) : (
-        <div className="flex flex-col gap-4 px-5 pb-5 pt-4 max-lg:gap-3.5 max-lg:px-4 max-lg:pb-4 max-lg:pt-3.5">
+        <div
+          className={cn(
+            'flex flex-col px-5 pb-5 max-lg:gap-3.5 max-lg:px-4 max-lg:pb-4',
+            isTight ? 'gap-3.5 pt-[13px]' : 'gap-4 pt-4 max-lg:pt-3.5',
+          )}
+        >
           {children}
         </div>
       )}

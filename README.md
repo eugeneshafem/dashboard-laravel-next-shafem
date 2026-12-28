@@ -61,8 +61,10 @@ tailwind.config.ts   цвета, размеры, тени
 | Адрес | Что это | Где код |
 | --- | --- | --- |
 | `/products` | список товаров: фильтры, массовые действия, копия | `sections/products` |
+| `/products/AQ-1042` | товар: тексты, цены, характеристики, опции, фото, SEO | `sections/products/ProductEditor.tsx` |
+| `/products/new`, `/products/new?copy=AQ-1042` | новый товар и копия | та же форма |
 
-Данные: `data/catalog.ts` (10 товаров из макета, остальные 179 созданы так, чтобы совпали числа в фильтре категорий) и `data/categories.ts`. Дерево категорий читает `lib/categoryTree.ts`, список с галочками — `sections/categories/CategoryPicker.tsx`.
+Данные: `data/catalog.ts` (10 товаров из макета, остальные 179 созданы так, чтобы совпали числа в фильтре категорий) и `data/categories.ts`. Дерево категорий читает `lib/categoryTree.ts`, список с галочками — `sections/categories/CategoryPicker.tsx`. Страница товара: `data/product-form.ts` (полностью заполнен AQ-1042), `data/attributes.ts` (характеристики и опции), сборка формы — `lib/productForm.ts`.
 
 ### Данные раздела «Замовлення»
 
@@ -87,6 +89,9 @@ tailwind.config.ts   цвета, размеры, тени
 | `Card`, `DataRows`, `StatCard`, `PhotoField`, `RichEditor`, `SeoTagField` | страница редактирования           |
 | `PageHead`, `Breadcrumbs`, `EmptyState`, `TableSkeleton`   | заголовок, крошки, пусто, загрузка               |
 | `RecordHead`, `EditHead`, `BottomBar`, `SelectionBar` | верх страницы записи, кнопки внизу телефона |
+| `PickerField`, `PickerSheet` | список с поиском, несколькими значениями и добавлением нового |
+| `DragHandle` + `hooks/useDragSort.ts` | порядок строк: мышь, палец, стрелки |
+| `StickyBar`, `PhotoGallery` | закреплённая шапка страницы, несколько фото |
 | `PhoneLink`, `PageLink`, `CommentMark` | телефон, адрес страницы сайта, метка «є коментар» |
 | `ColorField`, `Stepper`, `CopyButton`, `ColumnsMenu`, `StateBadge` | цвет, количество, копирование, колонки таблицы, состояние |
 
@@ -113,7 +118,7 @@ Push в `main` → Vercel собирает `next build`; тип проекта �
 ## История изменений
 
 - **28.12** — раздел «Заявки з форм»: список, заявка, уведомления.
-- **28.12** — «Товари»: список товаров.
+- **28.12** — «Товари»: список товаров, страница товара.
 - **28.12** — раздел «Замовлення»: список, заказ, пакеты ТТН, статусы, уведомления.
 - **28.12** — основа: тема, общие компоненты, шапка, меню, адреса всех страниц.
 

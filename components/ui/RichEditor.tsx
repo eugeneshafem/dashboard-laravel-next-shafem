@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type ComponentProps } from 'react';
+import { useEffect, useId, useRef, useState, type ComponentProps, type CSSProperties } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/paths';
 import { TEXT } from '@/config/texts';
@@ -49,6 +49,7 @@ const LIST_TOOLS: Tool[] = [
 
 const UNLINK_TOOLS: Tool[] = [{ icon: 'unlink', label: 'Прибрати посилання', command: 'unlink' }];
 const CLEAR_TOOLS: Tool[] = [{ icon: 'eraser', label: 'Прибрати форматування', command: 'removeFormat' }];
+const MOBILE_TOOLS = [...STYLE_TOOLS.slice(0, 3), LIST_TOOLS[0]];
 const URL_TOOLS = {
   link: { icon: 'linkEditor', label: 'Посилання' },
   image: { icon: 'imageEditor', label: 'Зображення' },
@@ -78,11 +79,21 @@ type RichEditorProps = {
   /** HTML */
   value: string;
   onChange: (html: string) => void;
+  placeholder?: string;
   minHeight?: number;
+  /** Height of the text on a phone. */
+  mobileMinHeight?: number;
 };
 
 /** Text editor with the «Візуально» and «Код» tabs. Uses the browser editing commands, no extra library. */
-export function RichEditor({ label, value, onChange, minHeight = 320 }: RichEditorProps) {
+export function RichEditor({
+  label,
+  value,
+  onChange,
+  placeholder,
+  minHeight = 320,
+  mobileMinHeight = 306,
+}: RichEditorProps) {
   const id = useId();
   const area = useRef<HTMLDivElement>(null);
   const range = useRef<Range | null>(null);
@@ -90,6 +101,10 @@ export function RichEditor({ label, value, onChange, minHeight = 320 }: RichEdit
   const [block, setBlock] = useState('p');
   const [size, setSize] = useState('14');
   const [isFull, setIsFull] = useState(false);
+  /** A phone shows only the main tools until «…» is pressed. */
+  const [hasAllTools, setHasAllTools] = useState(false);
+  const words = countWords(value);
+  const heights = { '--h': `${minHeight}px`, '--mh': `${mobileMinHeight}px` } as CSSProperties;
 
   // The browser owns the text while typing: it is replaced only when the value changed outside.
   useEffect(() => {
@@ -150,7 +165,7 @@ export function RichEditor({ label, value, onChange, minHeight = 320 }: RichEdit
             label="Додати медіа"
             onInsert={(url) => insertUrl('image', url)}
             trigger={(props) => (
-              <Button {...props} variant="secondary" size="xs" icon="image">
+              <Button {...props} variant="secondary" size="xs" icon="image" className="max-lg:hidden">
                 Додати медіа
               </Button>
             )}
@@ -170,7 +185,32 @@ export function RichEditor({ label, value, onChange, minHeight = 320 }: RichEdit
       <div className={cn('field flex flex-col p-px', isFull && 'min-h-0 grow')}>
         {mode === 'visual' ? (
           <>
-            <div role="toolbar" aria-label={label}>
+            <div
+              role="toolbar"
+              aria-label={label}
+              className="flex h-11 items-center gap-1.5 border-b border-line px-2 lg:hidden"
+            >
+              <ToolSelect
+                label="Стиль"
+                options={BLOCKS}
+                value={block}
+                onSelect={(next) => run('formatBlock', next)}
+                className="mr-auto min-w-0 !border-0 !px-1 text-14"
+              />
+              <Tools tools={MOBILE_TOOLS} onRun={run} />
+              <UrlToolButton tool={URL_TOOLS.link} onInsert={(url) => insertUrl('link', url)} />
+              <UrlToolButton tool={URL_TOOLS.image} onInsert={(url) => insertUrl('image', url)} />
+              <button
+                type="button"
+                aria-label="Інші інструменти"
+                aria-expanded={hasAllTools}
+                onClick={() => setHasAllTools(!hasAllTools)}
+                className={TOOL}
+              >
+                <Icon name="more" />
+              </button>
+            </div>
+            <div role="toolbar" aria-label={label} className={cn(!hasAllTools && 'max-lg:hidden')}>
               <div className={BAR}>
                 <ToolSelect
                   label="Стиль"
@@ -235,8 +275,12 @@ export function RichEditor({ label, value, onChange, minHeight = 320 }: RichEdit
               onKeyDown={(event) => {
                 if (event.key === 'Escape' && isFull) setIsFull(false);
               }}
-              className={cn('editor-text overflow-y-auto px-3.5 py-3 text-13 max-lg:text-16', isFull && 'min-h-0 grow')}
-              style={{ minHeight: isFull ? undefined : minHeight }}
+              data-placeholder={!words && !/<(img|video|table)/.test(value) ? placeholder : undefined}
+              className={cn(
+                'editor-text overflow-y-auto px-3.5 py-3 text-13 max-lg:text-16',
+                isFull ? 'min-h-0 grow' : 'min-h-[--mh] lg:min-h-[--h]',
+              )}
+              style={heights}
             />
           </>
         ) : (
@@ -249,9 +293,9 @@ export function RichEditor({ label, value, onChange, minHeight = 320 }: RichEdit
             style={{ minHeight: minHeight + 76 }}
           />
         )}
-        <div className="flex h-6 shrink-0 items-center justify-between border-t border-line px-3.5 text-11 text-ink-secondary">
-          <span>Слів: {countWords(value)}</span>
-          <span>{block}</span>
+        <div className="flex h-6 shrink-0 items-center justify-between border-t border-line px-3.5 text-11 text-ink-secondary max-lg:h-8 max-lg:text-12">
+          <span>Слів: {words}</span>
+          <span className="max-lg:hidden">{block}</span>
         </div>
       </div>
     </div>

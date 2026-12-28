@@ -6,7 +6,7 @@ import { Icon } from '@/components/icons/Icon';
 import { cn } from '@/lib/cn';
 import { Button } from './Button';
 
-const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 type PhotoFieldProps = {
   /** Address of the current photo. */
@@ -14,16 +14,18 @@ type PhotoFieldProps = {
   alt?: string;
   onSelect: (file: File) => void;
   onRemove: () => void;
+  /** Empty field of the product page. */
+  isTall?: boolean;
   className?: string;
 };
 
 /** Photo of a product, category or article: upload by click or by dragging, replace, delete. */
-export function PhotoField({ src, alt = '', onSelect, onRemove, className }: PhotoFieldProps) {
+export function PhotoField({ src, alt = '', onSelect, onRemove, isTall, className }: PhotoFieldProps) {
   const input = useRef<HTMLInputElement>(null);
 
   function accept(files: FileList | null) {
     const file = files?.[0];
-    if (file && TYPES.includes(file.type)) onSelect(file);
+    if (file && PHOTO_TYPES.includes(file.type)) onSelect(file);
   }
 
   const dropZone: ComponentProps<'div'> = {
@@ -39,7 +41,7 @@ export function PhotoField({ src, alt = '', onSelect, onRemove, className }: Pho
       <input
         ref={input}
         type="file"
-        accept={TYPES.join(',')}
+        accept={PHOTO_TYPES.join(',')}
         hidden
         onChange={(event) => {
           accept(event.target.files);
@@ -57,11 +59,22 @@ export function PhotoField({ src, alt = '', onSelect, onRemove, className }: Pho
             className="h-[220px] w-full rounded-10 object-cover"
           />
           <div className="flex flex-wrap gap-2">
-            <Button variant="secondary" icon="upload" onClick={() => input.current?.click()}>
+            <Button
+              variant="secondary"
+              icon="upload"
+              onClick={() => input.current?.click()}
+              className="max-lg:grow max-lg:[&_svg]:hidden"
+            >
               Замінити
             </Button>
-            <Button variant="danger-outline" icon="trash" onClick={onRemove}>
-              Видалити фото
+            <Button
+              variant="danger-outline"
+              icon="trash"
+              aria-label="Видалити фото"
+              onClick={onRemove}
+              className="max-lg:w-11 max-lg:!border-line-field max-lg:!px-0"
+            >
+              <span className="max-lg:hidden">Видалити фото</span>
             </Button>
           </div>
         </div>
@@ -69,7 +82,10 @@ export function PhotoField({ src, alt = '', onSelect, onRemove, className }: Pho
         <button
           type="button"
           onClick={() => input.current?.click()}
-          className="fill flex h-[198px] w-full flex-col items-center justify-center gap-1.5 rounded-8 border border-dashed border-line-upload bg-surface [--fill:theme(colors.surface.hover)]"
+          className={cn(
+            isTall ? 'h-[220px] rounded-10' : 'h-[198px] rounded-8',
+            'fill flex w-full flex-col items-center justify-center gap-1.5 border border-dashed border-line-upload bg-surface [--fill:theme(colors.surface.hover)]',
+          )}
         >
           <Icon name="uploadPhoto" />
           <span className="text-13 font-semibold leading-[16px]">Додати фото</span>

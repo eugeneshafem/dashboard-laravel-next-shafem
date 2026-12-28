@@ -45,6 +45,7 @@ import { cn } from '@/lib/cn';
 import { formatDay, formatTime } from '@/lib/dates';
 import { plural } from '@/lib/format';
 import { pageCrumbs } from '@/lib/menu';
+import { copyNames } from '@/lib/productForm';
 import type { CatalogProduct, Category } from '@/types/catalog';
 import type { Column, Sort } from '@/types/table';
 import { ProductPrice } from './ProductPrice';
@@ -91,12 +92,13 @@ const SORTS: Record<string, (product: CatalogProduct) => number> = {
 type WindowName = 'quantity' | 'add' | 'remove' | 'sale';
 type BulkAction = { label: string; icon: IconName; hasNext?: boolean; onSelect: () => void };
 
-/** The copy gets the first free number: «копія 1», «AQ-3007-1». */
 function copyOf(product: CatalogProduct, all: CatalogProduct[]): CatalogProduct {
-  let number = 1;
-  while (all.some(({ code }) => code === `${product.code}-${number}`)) number += 1;
-  const code = `${product.code}-${number}`;
-  return { ...product, id: code, code, name: { ...product.name, uk: `${product.name.uk}, копія ${number}` } };
+  const { name, code } = copyNames(
+    product.name.uk,
+    product.code,
+    all.map((item) => item.code),
+  );
+  return { ...product, id: code, code, name: { ...product.name, uk: name } };
 }
 
 type ProductsTableProps = { initialProducts: CatalogProduct[]; categories: Category[] };

@@ -16,6 +16,8 @@ export type Option<Value extends string = string> = {
   /** Dot of any colour: statuses are coloured by the manager. */
   dotColor?: string;
   icon?: IconName;
+  /** Level in a tree: moves the name to the right. */
+  depth?: number;
 };
 
 /** Coloured dot of a value. */
@@ -68,7 +70,12 @@ export function OptionList<Value extends string>({
           >
             <OptionDot option={option} />
             {option.icon && <Icon name={option.icon} size={16} className="text-ink-medium" />}
-            <span className="grow whitespace-nowrap">{option.label}</span>
+            <span
+              className="grow whitespace-nowrap"
+              style={option.depth ? { paddingLeft: option.depth * 20 } : undefined}
+            >
+              {option.label}
+            </span>
             {hasCheck && isSelected && <Icon name="check" className="text-accent" />}
           </button>
         );

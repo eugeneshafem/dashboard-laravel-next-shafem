@@ -10,7 +10,7 @@ export const FIELD_TEXT =
   'w-full min-w-0 bg-transparent text-13 text-ink outline-none placeholder:text-ink-secondary placeholder:opacity-100 disabled:text-ink-secondary max-lg:text-16 max-lg:placeholder:text-15';
 
 type FieldFrameProps = {
-  label?: string;
+  label?: ReactNode;
   htmlFor?: string;
   error?: string;
   errorId?: string;
@@ -41,7 +41,7 @@ export function FieldFrame({ label, htmlFor, error, errorId, hint, className, ch
 }
 
 type TextFieldProps = Omit<ComponentProps<'input'>, 'prefix'> & {
-  label?: string;
+  label?: ReactNode;
   error?: string;
   hint?: ReactNode;
   icon?: IconName;
@@ -49,16 +49,31 @@ type TextFieldProps = Omit<ComponentProps<'input'>, 'prefix'> & {
   prefix?: string;
   /** Unit after the value: ₴, %, шт. */
   unit?: string;
+  /** Lower field inside a list of rows. */
+  isSmall?: boolean;
+  inputClassName?: string;
 };
 
-export function TextField({ label, error, hint, icon, prefix, unit, className, type, ...input }: TextFieldProps) {
+export function TextField({
+  label,
+  error,
+  hint,
+  icon,
+  prefix,
+  unit,
+  isSmall,
+  inputClassName,
+  className,
+  type,
+  ...input
+}: TextFieldProps) {
   const id = useId();
   const [isVisible, setIsVisible] = useState(false);
   const isPassword = type === 'password';
 
   return (
     <FieldFrame label={label} htmlFor={id} error={error} errorId={`${id}-error`} hint={hint} className={className}>
-      <div className={FIELD_BOX} data-invalid={Boolean(error)} data-disabled={input.disabled}>
+      <div className={cn(FIELD_BOX, isSmall && 'lg:!h-9')} data-invalid={Boolean(error)} data-disabled={input.disabled}>
         {icon && <Icon name={icon} size={16} className="text-ink-secondary" />}
         {prefix && <span className="shrink-0 text-ink-secondary">{prefix}</span>}
         <input
@@ -66,7 +81,7 @@ export function TextField({ label, error, hint, icon, prefix, unit, className, t
           type={isPassword && isVisible ? 'text' : type}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={FIELD_TEXT}
+          className={cn(FIELD_TEXT, inputClassName)}
           {...input}
         />
         {unit && <span className="shrink-0 text-ink-secondary">{unit}</span>}
@@ -87,7 +102,7 @@ export function TextField({ label, error, hint, icon, prefix, unit, className, t
 }
 
 type TextAreaProps = ComponentProps<'textarea'> & {
-  label?: string;
+  label?: ReactNode;
   error?: string;
   hint?: ReactNode;
   /** One line that grows with the text. */

@@ -67,7 +67,11 @@ export function Switch<Value extends string>({
   className,
 }: SwitchProps<Value>) {
   return (
-    <div role="group" aria-label={label} className={cn(TRACK, 'switch', size === 'md' ? 'h-10' : 'h-7', className)}>
+    <div
+      role="group"
+      aria-label={label}
+      className={cn(TRACK, 'switch', size === 'md' ? 'h-10' : 'h-7 max-lg:h-9', className)}
+    >
       {tabs.map((tab) => {
         const isCurrent = tab.value === value;
         return (
@@ -78,7 +82,9 @@ export function Switch<Value extends string>({
             onClick={() => onChange(tab.value)}
             className={cn(
               'flex items-center justify-center whitespace-nowrap rounded-7',
-              size === 'md' ? 'flex-1 px-3 text-13' : 'px-2.5 text-11.5 font-medium',
+              size === 'md'
+                ? 'flex-1 px-3 text-13'
+                : cn('px-2.5 text-11.5 font-medium max-lg:text-13', isCurrent && 'max-lg:font-semibold'),
               isCurrent ? 'bg-white' : 'text-ink-medium transition-colors hover:text-ink',
               size === 'md' && (isCurrent ? 'font-semibold text-accent-text' : 'font-medium'),
             )}

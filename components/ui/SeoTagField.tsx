@@ -57,7 +57,7 @@ export function SeoTagField({ label, tags, value, onChange }: SeoTagFieldProps) 
           className="h-[26px] min-w-24 flex-1 bg-transparent text-13 caret-accent outline-none max-lg:text-16"
         />
       </div>
-      <ul className="flex flex-col gap-1.5">
+      <ul className="flex flex-col gap-1.5 max-lg:gap-2.5">
         {tags.map((tag) => {
           const isUsed = value.tags.includes(tag.key);
           return (
@@ -68,7 +68,7 @@ export function SeoTagField({ label, tags, value, onChange }: SeoTagFieldProps) 
                 aria-label={`Додати ${tag.label}`}
                 onClick={() => onChange({ ...value, tags: [...value.tags, tag.key] })}
                 className={cn(
-                  'flex h-[26px] shrink-0 items-center gap-[5px] rounded-full border pl-2 pr-2.5 text-12 font-medium',
+                  'flex h-[26px] shrink-0 items-center gap-[5px] rounded-full border pl-2 pr-2.5 text-12 font-medium max-lg:h-7 max-lg:rounded-6 max-lg:font-semibold',
                   isUsed
                     ? 'border-surface-switch bg-surface-switch text-ink-secondary'
                     : 'fill border-line-field bg-white [--fill:theme(colors.surface.hover)]',
