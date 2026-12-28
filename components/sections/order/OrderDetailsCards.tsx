@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { TextField } from '@/components/ui/Field';
+import { PhoneLink } from '@/components/ui/PhoneLink';
 import { Select } from '@/components/ui/Select';
 import type { DeliveryOptions } from '@/lib/api/orders';
 import { formatNumber, parseNumber } from '@/lib/format';
@@ -31,9 +32,7 @@ export function OrderBuyerCard({ buyer, errors, isEditing, onChange, className }
       <Card title="Покупець" className={className}>
         <OrderField label="Ім’я та прізвище" value={buyer.name} />
         <OrderField label="Телефон" value={buyer.phone}>
-          <a href={`tel:${buyer.phone.replace(/[^\d+]/g, '')}`} className="transition-colors hover:text-accent-text">
-            {buyer.phone}
-          </a>
+          <PhoneLink phone={buyer.phone} />
         </OrderField>
         <OrderField label="E-mail" value={buyer.email} />
       </Card>

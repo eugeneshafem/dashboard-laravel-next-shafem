@@ -21,6 +21,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  // CLIENT: no zoom on phones, so the page does not jump when a field is tapped
+  maximumScale: 1,
+  userScalable: false,
   themeColor: '#060606',
 };
 

@@ -18,6 +18,7 @@ import { MobileCard } from '@/components/ui/MobileCard';
 import type { Option } from '@/components/ui/OptionList';
 import { Pagination } from '@/components/ui/Pagination';
 import { PeriodFilter, PeriodSheet, periodLabel, periodRange } from '@/components/ui/PeriodFilter';
+import { PhoneLink } from '@/components/ui/PhoneLink';
 import { SelectionBar } from '@/components/ui/SelectionBar';
 import { UrlTabs } from '@/components/ui/Tabs';
 import { useToast } from '@/components/ui/Toasts';
@@ -230,7 +231,11 @@ export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
       title: 'Покупець',
       width: 173,
       cell: ({ buyer }) => (
-        <TwoLines isStrong title={buyer.name || buyer.phone} note={buyer.name ? buyer.phone : undefined} />
+        <TwoLines
+          isStrong
+          title={buyer.name || <PhoneLink phone={buyer.phone} />}
+          note={buyer.name && <PhoneLink phone={buyer.phone} />}
+        />
       ),
     },
     { key: 'source', title: 'Джерело', width: 120, cell: (order) => order.source },
@@ -410,7 +415,7 @@ export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
               isSelected={selection.has(order.id)}
               onSelect={() => selection.toggle(order.id)}
               rows={[
-                { label: 'Покупець', value: order.buyer.name || '—', note: order.buyer.phone },
+                { label: 'Покупець', value: order.buyer.name || '—', note: <PhoneLink phone={order.buyer.phone} /> },
                 { label: 'Доставка', value: `м. ${order.delivery.city}`, note: order.delivery.point },
                 { label: 'ТТН', value: renderTtn(order) },
                 {

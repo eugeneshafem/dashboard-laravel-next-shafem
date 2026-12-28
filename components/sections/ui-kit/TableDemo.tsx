@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ActionMenu, type Action } from '@/components/ui/ActionMenu';
+import { PhoneLink } from '@/components/ui/PhoneLink';
 import { StatusSelect, type StatusOption } from '@/components/ui/Badge';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { Button } from '@/components/ui/Button';
@@ -148,7 +149,7 @@ export function TableDemo({ orders }: { orders: DemoOrder[] }) {
       key: 'buyer',
       title: 'Покупець',
       width: 220,
-      cell: (order) => <TwoLines title={order.buyer} note={order.phone} />,
+      cell: (order) => <TwoLines title={order.buyer} note={<PhoneLink phone={order.phone} />} />,
     },
     {
       key: 'payment',
@@ -238,7 +239,7 @@ export function TableDemo({ orders }: { orders: DemoOrder[] }) {
             isSelected={selection.has(order.id)}
             onSelect={() => selection.toggle(order.id)}
             rows={[
-              { label: 'Покупець', value: order.buyer, note: order.phone },
+              { label: 'Покупець', value: order.buyer, note: <PhoneLink phone={order.phone} /> },
               { label: 'Оплата', value: order.payment, note: renderPayment(order) },
               { label: 'Сума', value: <b className="text-17 font-bold">{formatPrice(order.total)}</b> },
             ]}
