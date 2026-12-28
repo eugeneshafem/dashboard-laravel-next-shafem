@@ -8,6 +8,7 @@ import { StatusButton, StatusSelect } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { ColumnsMenu, useColumns, type ColumnChoice } from '@/components/ui/ColumnsMenu';
+import { CommentMark } from '@/components/ui/CommentMark';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { DataTable, StateDot, TwoLines } from '@/components/ui/DataTable';
@@ -22,7 +23,6 @@ import { PhoneLink } from '@/components/ui/PhoneLink';
 import { SelectionBar } from '@/components/ui/SelectionBar';
 import { UrlTabs } from '@/components/ui/Tabs';
 import { useToast } from '@/components/ui/Toasts';
-import { Tooltip } from '@/components/ui/Tooltip';
 import { TEXT } from '@/config/texts';
 import { usePagedRows } from '@/hooks/usePagedRows';
 import { useSelection } from '@/hooks/useSelection';
@@ -176,18 +176,6 @@ export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
     },
   ];
 
-  const commentMark = (order: Order) =>
-    order.buyerComment && (
-      <Tooltip text="Є коментар">
-        <span
-          role="img"
-          aria-label="Є коментар"
-          className="flex size-5 items-center justify-center rounded-5 border border-draft-line bg-draft-bg text-draft max-lg:size-[26px] max-lg:rounded-6 max-lg:[&>svg]:size-3.5"
-        >
-          <Icon name="comment" />
-        </span>
-      </Tooltip>
-    );
   const renderTtn = (order: Order) =>
     order.ttn ? (
       <span className="flex flex-col max-lg:items-end">
@@ -215,7 +203,7 @@ export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
       cell: (order) => (
         <span className="flex items-center gap-2 font-semibold">
           №{order.id}
-          {commentMark(order)}
+          {order.buyerComment && <CommentMark />}
         </span>
       ),
     },
@@ -403,7 +391,7 @@ export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
           return (
             <MobileCard
               title={`№${order.id}`}
-              mark={commentMark(order)}
+              mark={order.buyerComment && <CommentMark />}
               status={
                 <StatusButton
                   status={statusOf(order)}

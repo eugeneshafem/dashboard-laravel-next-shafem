@@ -16,7 +16,8 @@ type MobileCardProps = {
   note?: ReactNode;
   isSelected?: boolean;
   onSelect?: () => void;
-  rows: { label: string; value: ReactNode; note?: ReactNode }[];
+  /** isStacked: a long value under the caption. */
+  rows: { label: string; value: ReactNode; note?: ReactNode; isStacked?: boolean }[];
   /** Opened content above the buttons. */
   details?: ReactNode;
   /** Buttons at the bottom. */
@@ -57,11 +58,17 @@ export function MobileCard({
       {note && <p className="pb-3 pt-1 text-13 leading-[16px] text-ink-medium">{note}</p>}
       <dl>
         {rows.map((row) => (
-          <div key={row.label} className="flex items-center justify-between gap-3 border-t border-line py-[9px]">
+          <div
+            key={row.label}
+            className={cn(
+              'flex border-t border-line py-[9px]',
+              row.isStacked ? 'flex-col gap-1' : 'items-center justify-between gap-3',
+            )}
+          >
             <dt className={cn('shrink-0 text-13 leading-[18px] text-ink-secondary', Boolean(row.note) && 'self-start')}>
               {row.label}
             </dt>
-            <dd className="min-w-0 text-right">
+            <dd className={cn('min-w-0', !row.isStacked && 'text-right')}>
               <div className="text-14 font-medium leading-[17px]">{row.value}</div>
               {row.note && <div className="pt-0.5 text-13 leading-[16px] text-ink-medium">{row.note}</div>}
             </dd>

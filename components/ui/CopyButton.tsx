@@ -10,8 +10,8 @@ type CopyButtonProps = {
   label: string;
   /** Message after copying. */
   message: string;
-  /** box: grey square 28 px; icon: only the picture. */
-  look?: 'icon' | 'box';
+  /** box: grey square 28 px; icon: only the picture; field: the picture on a computer, a big square on a phone. */
+  look?: 'icon' | 'box' | 'field';
 };
 
 export function CopyButton({ text, label, message, look = 'icon' }: CopyButtonProps) {
@@ -37,9 +37,10 @@ export function CopyButton({ text, label, message, look = 'icon' }: CopyButtonPr
         look === 'box'
           ? 'fill size-7 rounded-7 bg-surface-switch text-ink [--fill:theme(colors.line.DEFAULT)] max-lg:size-8 max-lg:border max-lg:border-line-field max-lg:bg-white'
           : 'relative rounded-4 text-ink-medium transition-colors before:absolute before:-inset-2 hover:text-ink',
+        look === 'field' && 'max-lg:size-10 max-lg:rounded-8 max-lg:border max-lg:border-line-field max-lg:bg-white',
       )}
     >
-      <Icon name="copy" size={15} />
+      <Icon name="copy" size={15} className={cn(look === 'field' && 'max-lg:size-[18px]')} />
     </button>
   );
 }

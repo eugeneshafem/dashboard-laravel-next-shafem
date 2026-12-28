@@ -11,8 +11,8 @@ export function useUrlState() {
   const router = useRouter();
 
   /** Address with the changes applied. An empty value removes the key; any change except the page resets it to 1. */
-  function hrefWith(updates: Updates) {
-    const next = new URLSearchParams(params);
+  function hrefWith(updates: Updates, current: string = params.toString()) {
+    const next = new URLSearchParams(current);
     if (!('page' in updates)) next.delete('page');
     for (const [key, value] of Object.entries(updates)) {
       if (value === null || value === undefined || value === '') next.delete(key);
@@ -25,6 +25,7 @@ export function useUrlState() {
   return {
     params,
     hrefWith,
-    update: (updates: Updates) => router.replace(hrefWith(updates), { scroll: false }),
+    /** Reads the address at the moment of the call: a delayed search must not undo a tab pressed meanwhile. */
+    update: (updates: Updates) => router.replace(hrefWith(updates, window.location.search), { scroll: false }),
   };
 }

@@ -61,10 +61,15 @@ type StatusSelectProps<Value extends string> = {
   label: string;
 };
 
-type StatusButtonProps = ComponentProps<'button'> & { status: StatusOption; label: string };
+type StatusButtonProps = ComponentProps<'button'> & {
+  status: StatusOption;
+  label: string;
+  /** Bigger text in the cards of requests. */
+  isLarge?: boolean;
+};
 
 /** Coloured status with an arrow. Opens a list on a computer and the bottom panel on a phone. */
-export function StatusButton({ status, label, ...button }: StatusButtonProps) {
+export function StatusButton({ status, label, isLarge, ...button }: StatusButtonProps) {
   return (
     <button
       type="button"
@@ -72,6 +77,7 @@ export function StatusButton({ status, label, ...button }: StatusButtonProps) {
       className={cn(
         BASE,
         'relative gap-1 pl-[9px] pr-[7px] before:absolute before:-inset-2',
+        isLarge && 'h-[23px] text-12.5',
         status.tone && TONES[status.tone],
       )}
       style={status.colors && { backgroundColor: status.colors.background, color: status.colors.color }}

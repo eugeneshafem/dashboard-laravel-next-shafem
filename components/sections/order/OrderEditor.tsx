@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
+import { CommentsCard } from '@/components/sections/comments/CommentsCard';
 import { Badge } from '@/components/ui/Badge';
 import { BottomBar } from '@/components/ui/BottomBar';
 import { Button } from '@/components/ui/Button';
@@ -22,13 +23,7 @@ import type { Status } from '@/types/statuses';
 import { AddProductWindow } from './AddProductWindow';
 import { OrderBuyerCard, OrderDeliveryCard, OrderParcelCard, type BuyerErrors } from './OrderDetailsCards';
 import { OrderItemsCard } from './OrderItemsCard';
-import {
-  OrderAboutCard,
-  OrderCommentsCard,
-  OrderHistoryCard,
-  OrderPaymentCard,
-  OrderStatusCard,
-} from './OrderSideCards';
+import { OrderAboutCard, OrderHistoryCard, OrderPaymentCard, OrderStatusCard } from './OrderSideCards';
 
 type OrderEditorProps = {
   initialOrder: Order;
@@ -287,8 +282,10 @@ export function OrderEditor({
             onNotify={setIsNotified}
             className="max-lg:order-1"
           />
-          <OrderCommentsCard
-            order={order}
+          <CommentsCard
+            comments={order.comments}
+            buyerComment={order.buyerComment}
+            note="Коментарі менеджерів, покупець їх не бачить"
             onAdd={(text) =>
               apply((prev) => {
                 const at = toMoment(new Date());

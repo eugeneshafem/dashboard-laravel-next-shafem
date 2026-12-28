@@ -6,7 +6,7 @@ import { SelectionActions } from './Filters';
 
 type SelectionBarProps = {
   count: number;
-  /** Buttons before the red one: «Масові дії». */
+  /** Buttons before the red one: «Масові дії». With them the red one is only an icon. */
   children?: ReactNode;
   onRemove?: () => void;
   onClear: () => void;
@@ -19,7 +19,7 @@ export function SelectionBar({ count, children, onRemove, onClear }: SelectionBa
     <BottomBar>
       <p className="grow text-14 font-semibold">Вибрано {count}</p>
       {children}
-      <SelectionActions isCompact onRemove={onRemove} onClear={onClear} />
+      <SelectionActions isCompact={Boolean(children)} onRemove={onRemove} onClear={onClear} />
     </BottomBar>
   );
 }

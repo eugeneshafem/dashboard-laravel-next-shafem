@@ -46,6 +46,18 @@ tailwind.config.ts   цвета, размеры, тени
 | `/orders/statuses`, `/orders/statuses/[id]`, `/orders/statuses/new` | статусы, вкладка в адресе `?kind=payment`, `?kind=ttn` | `sections/statuses` |
 | `/orders/notifications` | получатели уведомлений | `sections/notifications` |
 
+### Заявки з форм
+
+| Адрес | Страница | Компоненты |
+| --- | --- | --- |
+| `/requests` | список заявок | `sections/requests` |
+| `/requests/[id]` | заявка: данные формы, статус, комментарии | `sections/requests`, `sections/comments` |
+| `/requests/notifications` | получатели уведомлений | `sections/notifications` |
+
+Данные: `data/requests.ts`: 13 заявок из макета, остальные 35 повторяют их с другими номерами и датами. Статусы заявок — `lib/requestOptions.ts`, менеджер их не меняет.
+
+### Данные раздела «Замовлення»
+
 Данные: `data/orders.ts`, `batches.ts`, `statuses.ts`, `products.ts`, `delivery.ts`, `notifications.ts`; доступ только через `lib/api/*`. Все изменения живут до перезагрузки страницы.
 
 ## Брейкпоинты
@@ -67,6 +79,7 @@ tailwind.config.ts   цвета, размеры, тени
 | `Card`, `DataRows`, `StatCard`, `PhotoField`, `RichEditor`, `SeoTagField` | страница редактирования           |
 | `PageHead`, `Breadcrumbs`, `EmptyState`, `TableSkeleton`   | заголовок, крошки, пусто, загрузка               |
 | `RecordHead`, `EditHead`, `BottomBar`, `SelectionBar` | верх страницы записи, кнопки внизу телефона |
+| `PhoneLink`, `PageLink`, `CommentMark` | телефон, адрес страницы сайта, метка «є коментар» |
 | `ColorField`, `Stepper`, `CopyButton`, `ColumnsMenu`, `StateBadge` | цвет, количество, копирование, колонки таблицы, состояние |
 
 ## Для бэкенда
@@ -91,6 +104,7 @@ Push в `main` → Vercel собирает `next build`; тип проекта �
 
 ## История изменений
 
+- **28.12** — раздел «Заявки з форм»: список, заявка, уведомления.
 - **28.12** — раздел «Замовлення»: список, заказ, пакеты ТТН, статусы, уведомления.
 - **28.12** — основа: тема, общие компоненты, шапка, меню, адреса всех страниц.
 
