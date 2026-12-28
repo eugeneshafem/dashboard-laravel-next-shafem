@@ -78,8 +78,8 @@ const LATEST: FormRequest[] = [
     comments: [
       {
         id: 'c1',
-        author: 'Олена Мороз',
-        text: 'Подзвонила, не відповів. Наберу після 17:00.',
+        author: 'Shafem admin',
+        text: 'Подзвонив, не відповів. Наберу після 17:00.',
         at: '2026-12-25T12:10',
       },
       {
@@ -100,7 +100,7 @@ const LATEST: FormRequest[] = [
     page: `${SITE}/ua/kontakty/`,
     message: 'Чи можна подивитися кабіни наживо?',
     state: 'progress',
-    comments: [{ id: 'c1', author: 'Олена Мороз', text: 'Запросила до шоуруму.', at: '2026-12-24T18:10' }],
+    comments: [{ id: 'c1', author: 'Shafem admin', text: 'Запросив до шоуруму.', at: '2026-12-24T18:10' }],
   },
   {
     id: '245',

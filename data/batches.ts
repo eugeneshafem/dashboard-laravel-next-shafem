@@ -8,7 +8,7 @@ export const BATCHES: Batch[] = [
     total: 5,
     created: 3,
     errors: 0,
-    author: 'Олена Мороз',
+    author: 'Shafem admin',
     createdAt: '2026-12-27T13:10',
     orders: [
       {
@@ -49,7 +49,7 @@ export const BATCHES: Batch[] = [
     total: 5,
     created: 3,
     errors: 2,
-    author: 'Олена Мороз',
+    author: 'Shafem admin',
     createdAt: '2026-12-26T12:05',
     orders: [
       {
@@ -104,7 +104,7 @@ export const BATCHES: Batch[] = [
     total: 1,
     created: 0,
     errors: 1,
-    author: 'Олена Мороз',
+    author: 'Shafem admin',
     createdAt: '2026-12-25T19:17',
     orders: [
       {
@@ -124,7 +124,7 @@ export const BATCHES: Batch[] = [
     total: 2,
     created: 2,
     errors: 0,
-    author: 'Олена Мороз',
+    author: 'Shafem admin',
     createdAt: '2026-12-25T17:56',
     orders: [
       {
@@ -154,7 +154,7 @@ export const BATCHES: Batch[] = [
     total: 1,
     created: 1,
     errors: 0,
-    author: 'Олена Мороз',
+    author: 'Shafem admin',
     createdAt: '2026-12-24T18:23',
     orders: [
       {
@@ -175,7 +175,7 @@ export const BATCHES: Batch[] = [
     total: 4,
     created: 3,
     errors: 1,
-    author: 'Олена Мороз',
+    author: 'Shafem admin',
     createdAt: '2026-12-23T18:40',
     orders: [
       {
@@ -222,7 +222,7 @@ export const BATCHES: Batch[] = [
     total: 2,
     created: 2,
     errors: 0,
-    author: 'Олена Мороз',
+    author: 'Shafem admin',
     createdAt: '2026-12-22T11:12',
     orders: [
       {
@@ -252,7 +252,7 @@ export const BATCHES: Batch[] = [
     total: 1,
     created: 1,
     errors: 0,
-    author: 'Олена Мороз',
+    author: 'Shafem admin',
     createdAt: '2026-12-21T16:02',
     orders: [
       {
@@ -273,7 +273,7 @@ export const BATCHES: Batch[] = [
     total: 2,
     created: 0,
     errors: 2,
-    author: 'Олена Мороз',
+    author: 'Shafem admin',
     createdAt: '2026-12-20T17:47',
     orders: [
       {
@@ -301,7 +301,7 @@ export const BATCHES: Batch[] = [
     total: 6,
     created: 6,
     errors: 0,
-    author: 'Олена Мороз',
+    author: 'Shafem admin',
     createdAt: '2026-12-19T10:35',
     orders: [
       {

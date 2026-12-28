@@ -18,7 +18,7 @@ const open = async (page: Page, url: string) => {
 
 test('доступ: роль меняется в списке, пользователь удаляется', async ({ page }) => {
   await open(page, '/access');
-  await expect(button(page, 'Видалити: Шафем адмін')).toHaveCount(0);
+  await expect(button(page, 'Видалити: Shafem admin')).toHaveCount(0);
   // Новый администратор — тоже зелёная плашка, удалить его можно: защищён только главный
   await button(page, 'Роль, Ігор Дяченко: Менеджер').click();
   if (isPhone(page)) await page.getByRole('dialog').getByRole('button', { name: 'Адміністратор' }).click();

@@ -54,8 +54,8 @@ export const ORDERS: Order[] = [
     comments: [
       {
         id: 'c1',
-        author: 'Олена Мороз',
-        text: 'Зателефонувала, покупець просить доставку до обіду.',
+        author: 'Shafem admin',
+        text: 'Зателефонував, покупець просить доставку до обіду.',
         at: '2026-12-26T16:20',
       },
       { id: 'c2', author: 'Ігор Савченко', text: 'Оплатить сьогодні ввечері.', at: '2026-12-26T17:05' },
@@ -94,12 +94,12 @@ export const ORDERS: Order[] = [
     parcel: { weight: '68', places: '3', size: '205 × 85 × 30', value: 30950 },
     buyerComment: 'Доставка тільки після 18:00, у домі є вантажний ліфт.',
     comments: [
-      { id: 'c1', author: 'Олена Мороз', text: 'Перевірити скло перед пакуванням.', at: '2026-12-26T11:42' },
+      { id: 'c1', author: 'Shafem admin', text: 'Перевірити скло перед пакуванням.', at: '2026-12-26T11:42' },
       { id: 'c2', author: 'Ігор Савченко', text: 'Скло перевірено, запаковано в 3 місця.', at: '2026-12-26T12:01' },
     ],
     history: [
-      { id: 'h1', title: 'ТТН створено', at: '2026-12-26T12:05', author: 'Олена Мороз' },
-      { id: 'h2', title: 'Статус: Нове → В обробці', at: '2026-12-26T11:40', author: 'Олена Мороз' },
+      { id: 'h1', title: 'ТТН створено', at: '2026-12-26T12:05', author: 'Shafem admin' },
+      { id: 'h2', title: 'Статус: Нове → В обробці', at: '2026-12-26T11:40', author: 'Shafem admin' },
       { id: 'h3', title: 'Оплату отримано, monobank', at: '2026-12-26T11:29', author: 'автоматично' },
       { id: 'h4', title: 'Замовлення створено на сайті', at: '2026-12-26T11:27' },
     ],
@@ -125,7 +125,7 @@ export const ORDERS: Order[] = [
     parcel: { weight: '24', places: '1', size: '120 × 60 × 20', value: 6350 },
     comments: [],
     history: [
-      { id: 'h1', title: 'ТТН створено', at: '2026-12-25T20:35', author: 'Олена Мороз' },
+      { id: 'h1', title: 'ТТН створено', at: '2026-12-25T20:35', author: 'Shafem admin' },
       { id: 'h2', title: 'Замовлення створено на сайті', at: '2026-12-25T19:50' },
     ],
     source: 'Google',
@@ -156,7 +156,7 @@ export const ORDERS: Order[] = [
     parcel: { weight: '24', places: '1', size: '120 × 60 × 20', value: 18900 },
     comments: [],
     history: [
-      { id: 'h1', title: 'ТТН створено', at: '2026-12-25T14:57', author: 'Олена Мороз' },
+      { id: 'h1', title: 'ТТН створено', at: '2026-12-25T14:57', author: 'Shafem admin' },
       { id: 'h2', title: 'Оплату отримано, monobank', at: '2026-12-25T14:14', author: 'автоматично' },
       { id: 'h3', title: 'Замовлення створено на сайті', at: '2026-12-25T14:12' },
     ],
@@ -191,7 +191,7 @@ export const ORDERS: Order[] = [
     buyerComment: 'Подзвоніть, коли посилка буде у відділенні.',
     comments: [],
     history: [
-      { id: 'h1', title: 'ТТН створено', at: '2026-12-24T13:21', author: 'Олена Мороз' },
+      { id: 'h1', title: 'ТТН створено', at: '2026-12-24T13:21', author: 'Shafem admin' },
       { id: 'h2', title: 'Оплату отримано, monobank', at: '2026-12-24T12:38', author: 'автоматично' },
       { id: 'h3', title: 'Замовлення створено на сайті', at: '2026-12-24T12:36' },
     ],
@@ -217,7 +217,7 @@ export const ORDERS: Order[] = [
     parcel: { weight: '24', places: '1', size: '120 × 60 × 20', value: 8400 },
     comments: [],
     history: [
-      { id: 'h1', title: 'ТТН створено', at: '2026-12-23T18:03', author: 'Олена Мороз' },
+      { id: 'h1', title: 'ТТН створено', at: '2026-12-23T18:03', author: 'Shafem admin' },
       { id: 'h2', title: 'Оплату отримано, monobank', at: '2026-12-23T17:20', author: 'автоматично' },
       { id: 'h3', title: 'Замовлення створено на сайті', at: '2026-12-23T17:18' },
     ],
@@ -267,7 +267,7 @@ export const ORDERS: Order[] = [
     parcel: { weight: '24', places: '1', size: '120 × 60 × 20', value: 2150 },
     comments: [],
     history: [
-      { id: 'h1', title: 'ТТН створено', at: '2026-12-21T16:16', author: 'Олена Мороз' },
+      { id: 'h1', title: 'ТТН створено', at: '2026-12-21T16:16', author: 'Shafem admin' },
       { id: 'h2', title: 'Замовлення створено на сайті', at: '2026-12-21T15:31' },
     ],
     source: 'Google',
@@ -292,7 +292,7 @@ export const ORDERS: Order[] = [
     parcel: { weight: '24', places: '1', size: '120 × 60 × 20', value: 49200 },
     comments: [],
     history: [
-      { id: 'h1', title: 'ТТН створено', at: '2026-12-20T10:43', author: 'Олена Мороз' },
+      { id: 'h1', title: 'ТТН створено', at: '2026-12-20T10:43', author: 'Shafem admin' },
       { id: 'h2', title: 'Оплату отримано, monobank', at: '2026-12-20T10:00', author: 'автоматично' },
       { id: 'h3', title: 'Замовлення створено на сайті', at: '2026-12-20T09:58' },
     ],
@@ -327,7 +327,7 @@ export const ORDERS: Order[] = [
     parcel: { weight: '24', places: '1', size: '120 × 60 × 20', value: 10280 },
     comments: [],
     history: [
-      { id: 'h1', title: 'ТТН створено', at: '2026-12-19T14:05', author: 'Олена Мороз' },
+      { id: 'h1', title: 'ТТН створено', at: '2026-12-19T14:05', author: 'Shafem admin' },
       { id: 'h2', title: 'Оплату отримано, monobank', at: '2026-12-19T13:22', author: 'автоматично' },
       { id: 'h3', title: 'Замовлення створено на сайті', at: '2026-12-19T13:20' },
     ],
@@ -362,7 +362,7 @@ export const ORDERS: Order[] = [
     parcel: { weight: '24', places: '1', size: '120 × 60 × 20', value: 8500 },
     comments: [],
     history: [
-      { id: 'h1', title: 'ТТН створено', at: '2026-12-18T17:32', author: 'Олена Мороз' },
+      { id: 'h1', title: 'ТТН створено', at: '2026-12-18T17:32', author: 'Shafem admin' },
       { id: 'h2', title: 'Замовлення створено на сайті', at: '2026-12-18T16:47' },
     ],
     source: 'Google',
@@ -387,7 +387,7 @@ export const ORDERS: Order[] = [
     parcel: { weight: '24', places: '1', size: '120 × 60 × 20', value: 18900 },
     comments: [],
     history: [
-      { id: 'h1', title: 'ТТН створено', at: '2026-12-17T11:50', author: 'Олена Мороз' },
+      { id: 'h1', title: 'ТТН створено', at: '2026-12-17T11:50', author: 'Shafem admin' },
       { id: 'h2', title: 'Оплату отримано, monobank', at: '2026-12-17T11:07', author: 'автоматично' },
       { id: 'h3', title: 'Замовлення створено на сайті', at: '2026-12-17T11:05' },
     ],
@@ -416,7 +416,7 @@ export const ORDERS: Order[] = [
     parcel: { weight: '24', places: '1', size: '120 × 60 × 20', value: 4680 },
     comments: [],
     history: [
-      { id: 'h1', title: 'ТТН створено', at: '2026-12-16T19:18', author: 'Олена Мороз' },
+      { id: 'h1', title: 'ТТН створено', at: '2026-12-16T19:18', author: 'Shafem admin' },
       { id: 'h2', title: 'Оплату отримано, monobank', at: '2026-12-16T18:35', author: 'автоматично' },
       { id: 'h3', title: 'Замовлення створено на сайті', at: '2026-12-16T18:33' },
     ],

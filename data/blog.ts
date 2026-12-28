@@ -3,7 +3,7 @@ import type { Post, PostForm, PostTag, TagForm } from '@/types/blog';
 import type { Author } from '@/types/history';
 
 export const AUTHORS: Author[] = [
-  { name: 'Олена Мороз', gender: 'female' },
+  { name: 'Shafem admin', gender: 'male' },
   { name: 'Марія Гнатюк', gender: 'female' },
   { name: 'Ігор Дяченко', gender: 'male' },
 ];
@@ -37,7 +37,7 @@ export const TAG_DETAILS: Partial<Record<string, Partial<TagForm>>> = {
 };
 
 const PHOTO = '/images/blog';
-const OLENA = 'Олена Мороз';
+const ADMIN = 'Shafem admin';
 const MARIIA = 'Марія Гнатюк';
 const IHOR = 'Ігор Дяченко';
 
@@ -52,28 +52,28 @@ type Row = [
 
 const ROWS: Row[] = [
   ['green-tile', ['Новорічні ідеї для ванної кімнати', 'Новогодние идеи для ванной комнаты'], ['design'], MARIIA, '2027-01-05'],
-  ['small-bathroom', ['Як вибрати душову кабіну для маленької ванної', 'Как выбрать душевую кабину для маленькой ванной'], ['choice', 'small-bathroom'], OLENA, '2026-12-24'],
+  ['small-bathroom', ['Як вибрати душову кабіну для маленької ванної', 'Как выбрать душевую кабину для маленькой ванной'], ['choice', 'small-bathroom'], ADMIN, '2026-12-24'],
   ['glass-care', ['Як доглядати за склом душової кабіни', 'Как ухаживать за стеклом душевой кабины', 'How to care for shower glass'], ['care'], IHOR, '2026-12-18'],
-  ['glass-thickness', ['Скло 6 чи 8 мм: у чому різниця', 'Стекло 6 или 8 мм: в чём разница'], ['materials'], OLENA, '2026-12-11'],
+  ['glass-thickness', ['Скло 6 чи 8 мм: у чому різниця', 'Стекло 6 или 8 мм: в чём разница'], ['materials'], ADMIN, '2026-12-11'],
   ['shower-curtain', ['Душові двері чи шторка: що практичніше', 'Душевая дверь или шторка: что практичнее', 'Shower door or curtain: which is more practical'], ['choice'], MARIIA, '2026-12-03'],
   ['bathroom-renovation', ['Як підготувати ванну до монтажу кабіни', 'Как подготовить ванную к монтажу кабины', 'How to prepare a bathroom for a shower cabin'], ['installation', 'renovation'], IHOR, '2026-11-26'],
-  ['shower-tray', ['Акриловий піддон: плюси та мінуси', 'Акриловый поддон: плюсы и минусы'], ['materials'], OLENA, '2026-11-19'],
+  ['shower-tray', ['Акриловий піддон: плюси та мінуси', 'Акриловый поддон: плюсы и минусы'], ['materials'], ADMIN, '2026-11-19'],
   ['shower-mixer', ['Змішувач для душу: на що звернути увагу', 'Смеситель для душа: на что обратить внимание', 'Shower mixer: what to look at'], ['choice'], MARIIA, '2026-11-12'],
   ['green-tile', ['Зелена плитка у ванній: 5 прикладів', 'Зелёная плитка в ванной: 5 примеров'], ['design', 'colors'], MARIIA, '2026-11-05', 'off'],
   ['overhead-shower', ['Верхній душ: як вибрати висоту', 'Верхний душ: как выбрать высоту'], ['installation'], IHOR, '2026-10-29', 'draft'],
-  ['small-bathroom', ['Планування ванної до 4 м²', 'Планировка ванной до 4 м²', 'Planning a bathroom up to 4 m²'], ['planning', 'small-bathroom'], OLENA, '2026-10-22'],
+  ['small-bathroom', ['Планування ванної до 4 м²', 'Планировка ванной до 4 м²', 'Planning a bathroom up to 4 m²'], ['planning', 'small-bathroom'], ADMIN, '2026-10-22'],
   ['glass-care', ['Як прибрати вапняний наліт зі скла', 'Как убрать известковый налёт со стекла'], ['care'], IHOR, '2026-10-15'],
-  ['shower-tray', ['Який піддон вибрати: низький чи глибокий', 'Какой поддон выбрать: низкий или глубокий'], ['choice'], OLENA, '2026-10-08'],
+  ['shower-tray', ['Який піддон вибрати: низький чи глибокий', 'Какой поддон выбрать: низкий или глубокий'], ['choice'], ADMIN, '2026-10-08'],
   ['bathroom-renovation', ['Ремонт ванної: з чого почати', 'Ремонт ванной: с чего начать', 'Bathroom renovation: where to start'], ['renovation', 'planning'], IHOR, '2026-10-01'],
   ['shower-mixer', ['Термостат чи звичайний змішувач', 'Термостат или обычный смеситель'], ['choice'], MARIIA, '2026-09-24'],
-  ['glass-thickness', ['Розсувні чи розпашні двері', 'Раздвижные или распашные двери'], ['cabins', 'choice'], OLENA, '2026-09-17'],
+  ['glass-thickness', ['Розсувні чи розпашні двері', 'Раздвижные или распашные двери'], ['cabins', 'choice'], ADMIN, '2026-09-17'],
   ['green-tile', ['Світло у ванній: скільки ламп потрібно', 'Свет в ванной: сколько ламп нужно'], ['lighting'], MARIIA, '2026-09-10'],
   ['overhead-shower', ['Монтаж душової системи крок за кроком', 'Монтаж душевой системы шаг за шагом', 'Installing a shower system step by step'], ['installation'], IHOR, '2026-09-03'],
   ['small-bathroom', ['Як візуально збільшити ванну', 'Как визуально увеличить ванную'], ['design', 'small-bathroom'], MARIIA, '2026-08-27'],
-  ['glass-thickness', ['Прозоре, матове чи тоноване скло', 'Прозрачное, матовое или тонированное стекло'], ['materials'], OLENA, '2026-08-20', 'off'],
+  ['glass-thickness', ['Прозоре, матове чи тоноване скло', 'Прозрачное, матовое или тонированное стекло'], ['materials'], ADMIN, '2026-08-20', 'off'],
   ['shower-curtain', ['Догляд за профілем і роликами', 'Уход за профилем и роликами'], ['care'], IHOR, '2026-08-13'],
   ['green-tile', ['Кольори для ванної без вікна', 'Цвета для ванной без окна', 'Colours for a bathroom without a window'], ['colors', 'lighting'], MARIIA, '2026-08-06'],
-  ['bathroom-renovation', ['Новий шоурум у Києві', 'Новый шоурум в Киеве'], ['news'], OLENA, '2026-07-30', 'off'],
+  ['bathroom-renovation', ['Новий шоурум у Києві', 'Новый шоурум в Киеве'], ['news'], ADMIN, '2026-07-30', 'off'],
   ['shower-mixer', ['Чорна сантехніка: плюси та догляд', 'Чёрная сантехника: плюсы и уход', 'Black fittings: benefits and care'], ['design', 'care'], MARIIA, '2026-07-23'],
 ]; // prettier-ignore
 

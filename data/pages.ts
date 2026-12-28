@@ -2,7 +2,7 @@
 import { seo, byLanguage } from '@/lib/productForm';
 import type { PageButton, PageForm, ShopPage } from '@/types/pages';
 
-const OLENA = 'Олена Мороз';
+const ADMIN = 'Shafem admin';
 const IHOR = 'Ігор Дяченко';
 
 const page = (
@@ -24,15 +24,15 @@ const page = (
 });
 
 export const PAGES: ShopPage[] = [
-  page('home', '', ['Головна', 'Главная'], '2026-12-24T16:48', OLENA),
+  page('home', '', ['Головна', 'Главная'], '2026-12-24T16:48', ADMIN),
   page('about', 'pro-kompaniyu', ['Про компанію', 'О компании', 'About us'], '2026-12-18T12:30', IHOR),
-  page('delivery', 'dostavka-ta-oplata', ['Доставка та оплата', 'Доставка и оплата'], '2026-12-15T09:15', OLENA),
-  page('returns', 'povernennya', ['Повернення та обмін', 'Возврат и обмен', 'Returns'], '2026-12-15T09:02', OLENA),
+  page('delivery', 'dostavka-ta-oplata', ['Доставка та оплата', 'Доставка и оплата'], '2026-12-15T09:15', ADMIN),
+  page('returns', 'povernennya', ['Повернення та обмін', 'Возврат и обмен', 'Returns'], '2026-12-15T09:02', ADMIN),
   page('warranty', 'garantiya', ['Гарантія', 'Гарантия'], '2026-12-02T14:20', IHOR),
-  page('wholesale', 'opt', ['Оптовим покупцям', 'Оптовым покупателям'], '2026-11-27T10:05', OLENA, 'draft'),
+  page('wholesale', 'opt', ['Оптовим покупцям', 'Оптовым покупателям'], '2026-11-27T10:05', ADMIN, 'draft'),
   page('contacts', 'kontakty', ['Контакти', 'Контакты', 'Contacts'], '2026-11-20T15:40', IHOR),
-  page('privacy', 'polityka', ['Політика конфіденційності', 'Политика конфиденциальности', 'Privacy policy'], '2026-11-12T11:35', OLENA),
-  page('offer', 'oferta', ['Договір оферти', 'Договор оферты', 'Offer agreement'], '2026-11-12T11:10', OLENA),
+  page('privacy', 'polityka', ['Політика конфіденційності', 'Политика конфиденциальности', 'Privacy policy'], '2026-11-12T11:35', ADMIN),
+  page('offer', 'oferta', ['Договір оферти', 'Договор оферты', 'Offer agreement'], '2026-11-12T11:10', ADMIN),
   page('vacancies', 'vakansiyi', ['Вакансії', 'Вакансии'], '2026-11-05T13:25', IHOR, 'off'),
 ]; // prettier-ignore
 
