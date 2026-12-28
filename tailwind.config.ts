@@ -36,7 +36,7 @@ const config: Config = {
           // CLIENT: white items and sand group names instead of the grey ones from the design
           text: '#E1E4E2',
           note: '#A9ADAB',
-          label: 'rgb(242 213 146 / 0.7)',
+          label: '#C69D67',
           accent: '#1FB56F',
           hover: '#161616',
           active: '#161816',
