@@ -4,7 +4,7 @@ import type { Attribute, AttributeValue, ProductOption } from '@/types/attribute
 const values = (...names: string[]): AttributeValue[] =>
   names.map((name, index) => ({ id: String(index + 1), name: { uk: name, ru: name, en: name } }));
 
-const on = { isActive: true, places: ['product', 'card', 'filters'] as Attribute['places'] };
+const on = { isActive: true, places: ['product', 'filters'] as Attribute['places'] };
 
 const PROFILE_COLORS: AttributeValue[] = [
   { id: '1', name: { uk: 'Хром', ru: 'Хром', en: 'Chrome' }, color: '#C9CCCF' },
@@ -29,7 +29,7 @@ export const ATTRIBUTES: Attribute[] = [
   },
   {
     id: 'entrance',
-    name: { uk: 'Ширина входу', ru: 'Ширина входа', en: 'Entrance width' },
+    name: { uk: 'Ширина входу', ru: 'Ширина входа' },
     type: 'number',
     values: values('45 см', '55 см'),
     ...on,
@@ -71,7 +71,7 @@ export const ATTRIBUTES: Attribute[] = [
   },
   {
     id: 'warranty',
-    name: { uk: 'Гарантія', ru: 'Гарантия', en: 'Warranty' },
+    name: { uk: 'Гарантія' },
     type: 'text',
     values: values('12 місяців', '24 місяці'),
     ...on,
@@ -112,14 +112,14 @@ export const OPTIONS: ProductOption[] = [
   },
   {
     id: 'side',
-    name: { uk: 'Сторона відкривання', ru: 'Сторона открывания', en: 'Opening side' },
+    name: { uk: 'Сторона відкривання', ru: 'Сторона открывания' },
     view: 'buttons',
     values: values('Ліва', 'Права'),
     isActive: true,
   },
   {
     id: 'installation',
-    name: { uk: 'Монтаж', ru: 'Монтаж', en: 'Installation' },
+    name: { uk: 'Монтаж' },
     view: 'select',
     values: values('Без монтажу', 'З монтажем'),
     isActive: false,

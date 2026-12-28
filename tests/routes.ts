@@ -17,6 +17,12 @@ const EXTRA: string[] = [
   '/products/AQ-1042',
   '/products/categories/cabins',
   '/products/categories/round',
+  '/products/attributes/glass-thickness',
+  '/products/attributes/height',
+  '/products/options/profile-color',
+  '/products/options/glass',
+  '/products/brands/aqualine',
+  '/products/brands/vannero',
 ];
 
 function walk(dir: string): string[] {

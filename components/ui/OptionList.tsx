@@ -16,6 +16,8 @@ export type Option<Value extends string = string> = {
   /** Dot of any colour: statuses are coloured by the manager. */
   dotColor?: string;
   icon?: IconName;
+  /** Grey explanation under the name. */
+  hint?: string;
   /** Level in a tree: moves the name to the right. */
   depth?: number;
 };
@@ -66,6 +68,7 @@ export function OptionList<Value extends string>({
               'option-list__item fill flex h-9 shrink-0 items-center gap-2.5 rounded-6 px-2.5 text-left text-13 -outline-offset-2 [--fill:theme(colors.surface.hover)] max-lg:h-11 max-lg:text-15',
               isSelected ? 'bg-surface-switch' : 'font-medium',
               isSelected && (hasCheck ? 'font-semibold' : 'font-medium'),
+              option.hint && '!h-[52px] px-3 !font-medium',
             )}
           >
             <OptionDot option={option} />
@@ -75,8 +78,11 @@ export function OptionList<Value extends string>({
               style={option.depth ? { paddingLeft: option.depth * 20 } : undefined}
             >
               {option.label}
+              {option.hint && (
+                <span className="mt-px block text-12 font-normal leading-[15px] text-ink-secondary">{option.hint}</span>
+              )}
             </span>
-            {hasCheck && isSelected && <Icon name="check" className="text-accent" />}
+            {(hasCheck || option.hint) && isSelected && <Icon name="check" className="text-accent" />}
           </button>
         );
       })}

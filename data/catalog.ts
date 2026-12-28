@@ -139,13 +139,13 @@ const BASE: CatalogProduct[] = [
 type Series = {
   count: number;
   categories: string[];
-  brand: string;
+  brand: string | ((size: number) => string);
   price: number;
   photo?: string;
   name: (size: number) => Translated;
 };
 
-// The design shows «189 products» but only ten of them. The rest is made so that the numbers in the category filter match it.
+// The design shows «189 products» but only ten of them. The rest is made so that the numbers in the category filter and in the list of brands match it.
 const SERIES: Series[] = [
   {
     count: 20,
@@ -170,7 +170,7 @@ const SERIES: Series[] = [
   {
     count: 14,
     categories: ['cabins', 'round'],
-    brand: 'Glassero',
+    brand: 'AquaLine',
     price: 17300,
     photo: cabin90.photo,
     name: (n) => ({ uk: `Душова кабіна півкругла ${80 + n} см`, ru: `Душевая кабина полукруглая ${80 + n} см` }),
@@ -186,7 +186,7 @@ const SERIES: Series[] = [
   {
     count: 27,
     categories: ['doors', 'sliding'],
-    brand: 'Glassero',
+    brand: (n) => (n <= 8 ? 'AquaLine' : 'Glassero'),
     price: 7600,
     photo: door.photo,
     name: (n) => ({ uk: `Душові двері ${90 + n} см`, ru: `Душевые двери ${90 + n} см` }),
@@ -214,7 +214,7 @@ const SERIES: Series[] = [
   {
     count: 20,
     categories: ['systems'],
-    brand: 'Stelmax',
+    brand: (n) => (n === 1 ? 'Stelmax' : n <= 11 ? 'Nordbad' : n <= 18 ? 'Glassero' : 'Dushera'),
     price: 5200,
     photo: system.photo,
     name: (n) => ({ uk: `Душова система, модель ${n}`, ru: `Душевая система, модель ${n}` }),
@@ -232,7 +232,7 @@ const SERIES: Series[] = [
   },
 ];
 
-const REST = SERIES.flatMap(({ count, name, price, ...series }, group) =>
+const REST = SERIES.flatMap(({ count, name, price, brand, ...series }, group) =>
   Array.from({ length: count }, (_, index): CatalogProduct => {
     const code = `AQ-${6000 + group * 100 + index + 1}`;
     const retail = price + index * Math.round(price / 200) * 10;
@@ -241,6 +241,7 @@ const REST = SERIES.flatMap(({ count, name, price, ...series }, group) =>
       id: code,
       code,
       name: name(index + 1),
+      brand: typeof brand === 'string' ? brand : brand(index + 1),
       stock: index % 9 === 8 ? 0 : 3 + ((index * 7) % 40),
       prices: { retail: { value: retail }, wholesale: { value: Math.round((retail * 0.86) / 10) * 10 } },
       ...on,

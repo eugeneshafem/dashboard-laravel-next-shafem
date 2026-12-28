@@ -25,10 +25,20 @@ export function SheetOptions<Value extends string>({ options, value, onSelect }:
               type="button"
               aria-pressed={isSelected}
               onClick={() => onSelect(option.value)}
-              className={cn(ROW, 'h-12 group-last/row:border-b-0', isSelected ? 'font-semibold' : 'font-medium')}
+              className={cn(
+                ROW,
+                'group-last/row:border-b-0',
+                option.hint ? 'h-[58px]' : 'h-12',
+                isSelected ? 'font-semibold' : 'font-medium',
+              )}
             >
               <OptionDot option={option} className="size-2.5" />
-              <span className="grow">{option.label}</span>
+              <span className="grow leading-[19px]">
+                {option.label}
+                {option.hint && (
+                  <span className="block text-13 font-normal leading-[16px] text-ink-secondary">{option.hint}</span>
+                )}
+              </span>
               {isSelected && <Icon name="check" size={18} className="text-accent" />}
             </button>
           </li>

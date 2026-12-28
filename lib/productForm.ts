@@ -1,4 +1,5 @@
 // Fills the product page: from a saved product, for a new one and for a copy.
+import type { Language } from '@/types/language';
 import type { SeoValue } from '@/components/ui/SeoTagField';
 import type { CatalogProduct, Price } from '@/types/catalog';
 import type { ByLanguage, ProductForm } from '@/types/product-form';
@@ -85,8 +86,10 @@ export function copyNames(name: string, code: string, usedCodes: string[]) {
   return { name: `${name}, копія ${number}`, code: `${code}-${number}`, number };
 }
 
+type Texts = Partial<Record<Language, string>>;
+
 /** Languages of a record: every text that is written in Ukrainian has to be written in the language too. */
-export const translatedLanguages = (name: ByLanguage, ...texts: ByLanguage[]) =>
+export const translatedLanguages = (name: Texts, ...texts: Texts[]) =>
   (['uk', 'ru', 'en'] as const).filter(
-    (language) => name[language].trim() && texts.every((text) => text[language] || !text.uk),
+    (language) => name[language]?.trim() && texts.every((text) => text[language] || !text.uk),
   );

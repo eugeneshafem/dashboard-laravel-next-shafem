@@ -16,6 +16,10 @@ type MobileCardProps = {
   note?: ReactNode;
   /** Picture on the left: the title takes two lines, the note and the mark stand under it. */
   photo?: ReactNode;
+  /** Six dots before the checkbox. */
+  handle?: ReactNode;
+  /** Small picture before the title, in one line with it. */
+  logo?: ReactNode;
   isSelected?: boolean;
   onSelect?: () => void;
   /** isStacked: a long value under the caption. */
@@ -35,6 +39,8 @@ export function MobileCard({
   status,
   note,
   photo,
+  handle,
+  logo,
   isSelected,
   onSelect,
   rows,
@@ -71,7 +77,9 @@ export function MobileCard({
       )}
       {!photo && (
         <div className={cn('flex items-center gap-2.5', !note && 'pb-3')}>
+          {handle}
           {onSelect && <Checkbox aria-label={`Вибрати ${title}`} checked={isSelected ?? false} onChange={onSelect} />}
+          {logo}
           <div className="flex min-w-0 grow items-center gap-2">
             <h2 className="min-w-0 truncate text-16 font-semibold leading-[20px]">{heading ?? title}</h2>
             {mark}

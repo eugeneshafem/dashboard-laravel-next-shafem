@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useRef, type ComponentProps } from 'react';
+import { useRef, type ComponentProps, type ReactNode } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { cn } from '@/lib/cn';
 import { Button } from './Button';
@@ -14,13 +14,28 @@ type PhotoFieldProps = {
   alt?: string;
   onSelect: (file: File) => void;
   onRemove: () => void;
+  /** Instead of the photo: the logo of a brand. */
+  preview?: ReactNode;
+  /** «Додати фото», «Додати логотип» */
+  what?: string;
+  removeLabel?: string;
   /** Empty field of the product page. */
   isTall?: boolean;
   className?: string;
 };
 
 /** Photo of a product, category or article: upload by click or by dragging, replace, delete. */
-export function PhotoField({ src, alt = '', onSelect, onRemove, isTall, className }: PhotoFieldProps) {
+export function PhotoField({
+  src,
+  alt = '',
+  onSelect,
+  onRemove,
+  preview,
+  what = 'фото',
+  removeLabel = 'Видалити фото',
+  isTall,
+  className,
+}: PhotoFieldProps) {
   const input = useRef<HTMLInputElement>(null);
 
   function accept(files: FileList | null) {
@@ -48,16 +63,18 @@ export function PhotoField({ src, alt = '', onSelect, onRemove, isTall, classNam
           event.target.value = '';
         }}
       />
-      {src ? (
+      {src || preview ? (
         <div className="flex flex-col gap-3.5">
-          <Image
-            src={src}
-            alt={alt}
-            width={358}
-            height={220}
-            unoptimized={src.startsWith('blob:')}
-            className="h-[220px] w-full rounded-10 object-cover"
-          />
+          {preview ?? (
+            <Image
+              src={src!}
+              alt={alt}
+              width={358}
+              height={220}
+              unoptimized={src!.startsWith('blob:')}
+              className="h-[220px] w-full rounded-10 object-cover"
+            />
+          )}
           <div className="flex flex-wrap gap-2">
             <Button
               variant="secondary"
@@ -70,11 +87,11 @@ export function PhotoField({ src, alt = '', onSelect, onRemove, isTall, classNam
             <Button
               variant="danger-outline"
               icon="trash"
-              aria-label="Видалити фото"
+              aria-label={`Видалити ${what}`}
               onClick={onRemove}
               className="max-lg:w-11 max-lg:!border-line-field max-lg:!px-0"
             >
-              <span className="max-lg:hidden">Видалити фото</span>
+              <span className="max-lg:hidden">{removeLabel}</span>
             </Button>
           </div>
         </div>
@@ -88,7 +105,7 @@ export function PhotoField({ src, alt = '', onSelect, onRemove, isTall, classNam
           )}
         >
           <Icon name="uploadPhoto" />
-          <span className="text-13 font-semibold leading-[16px]">Додати фото</span>
+          <span className="text-13 font-semibold leading-[16px]">Додати {what}</span>
           <span className="text-12 leading-[15px] text-ink-secondary">JPG, PNG, WebP</span>
         </button>
       )}

@@ -26,7 +26,7 @@ import type { Attribute, AttributeValue, ProductOption } from '@/types/attribute
 import type { Category } from '@/types/catalog';
 import type { Language } from '@/types/language';
 import type { ProductForm, ProductShort, Store } from '@/types/product-form';
-import { CopyWindow } from './CopyWindow';
+import { CopyWindow } from '@/components/sections/catalog/CopyWindow';
 import { ProductAttributesCard } from './ProductAttributesCard';
 import { ProductMainCard, type MainErrors } from './ProductMainCard';
 import { ProductOptionsCard } from './ProductOptionsCard';

@@ -1,11 +1,14 @@
 'use client';
 
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
+import { SETTINGS } from '@/config/settings';
 import { cn } from '@/lib/cn';
+import { BottomSheet } from './BottomSheet';
 import { FIELD_BOX, FieldFrame } from './Field';
 import { OptionDot, OptionList, PANEL, type Option } from './OptionList';
 import { Popover } from './Popover';
+import { SheetOptions } from './SheetList';
 
 type SelectProps<Value extends string> = {
   label?: string;
@@ -17,6 +20,10 @@ type SelectProps<Value extends string> = {
   placeholder?: string;
   error?: string;
   disabled?: boolean;
+  /** Lower field inside a table row. */
+  isSmall?: boolean;
+  /** On a phone the values open in a bottom panel with this heading. */
+  sheetTitle?: string;
   className?: string;
 };
 
@@ -30,9 +37,12 @@ export function Select<Value extends string>({
   placeholder,
   error,
   disabled,
+  isSmall,
+  sheetTitle,
   className,
 }: SelectProps<Value>) {
   const id = useId();
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
   const current = options.find((option) => option.value === value);
   return (
     <FieldFrame label={label} htmlFor={id} error={error} errorId={`${id}-error`} className={className}>
@@ -50,7 +60,12 @@ export function Select<Value extends string>({
             data-open={isOpen}
             data-invalid={Boolean(error)}
             data-disabled={disabled}
-            className={cn(FIELD_BOX, 'text-left text-13 max-lg:text-15')}
+            onClick={(event) => {
+              if (!sheetTitle || !window.matchMedia(`(max-width: ${SETTINGS.breakpointLg - 1}px)`).matches) return;
+              event.preventDefault();
+              setIsSheetOpen(true);
+            }}
+            className={cn(FIELD_BOX, 'text-left text-13 max-lg:text-15', isSmall && 'lg:!h-9')}
           >
             {current && <OptionDot option={current} className="size-2 max-lg:size-2.5" />}
             <span className={cn('min-w-0 grow truncate', !current && 'text-ink-secondary')}>
@@ -73,6 +88,18 @@ export function Select<Value extends string>({
           </div>
         )}
       </Popover>
+      {sheetTitle && (
+        <BottomSheet isOpen={isSheetOpen} onClose={() => setIsSheetOpen(false)} title={sheetTitle}>
+          <SheetOptions
+            options={options}
+            value={value}
+            onSelect={(next) => {
+              onChange(next);
+              setIsSheetOpen(false);
+            }}
+          />
+        </BottomSheet>
+      )}
     </FieldFrame>
   );
 }

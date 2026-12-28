@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Fragment, useEffect, useRef, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { TEXT } from '@/config/texts';
 import type { Selection } from '@/hooks/useSelection';
 import { cn } from '@/lib/cn';
@@ -33,7 +33,9 @@ type DataTableProps<Row> = {
   /** Table inside a card: no frame of its own. */
   isFlush?: boolean;
   /** Extra attributes of a row: dragging. */
-  rowProps?: (row: Row) => ComponentProps<'tr'>;
+  rowProps?: (row: Row) => { 'data-sort-id': string };
+  /** Green rows: just added. */
+  isMarked?: (row: Row) => boolean;
   className?: string;
 };
 
@@ -54,6 +56,7 @@ export function DataTable<Row>({
   isRoomy,
   isFlush,
   rowProps,
+  isMarked,
   className,
 }: DataTableProps<Row>) {
   const scroller = useRef<HTMLDivElement>(null);
@@ -112,7 +115,7 @@ export function DataTable<Row>({
         )}
         style={{ '--pin-left': `${pinned('left')}px`, '--pin-right': `${pinned('right')}px` } as CSSProperties}
       >
-        <div ref={scroller} className="table-scroll [container-type:inline-size]">
+        <div ref={scroller} className="table-scroll relative [container-type:inline-size]">
           <table className="w-full table-fixed border-separate border-spacing-0 text-left" style={{ minWidth }}>
             <caption className="sr-only">{label}</caption>
             <colgroup>
@@ -176,7 +179,7 @@ export function DataTable<Row>({
                       style={{ height: rowHeight }}
                       className={cn(
                         '[&:not(:last-child)>td]:border-b [&>td]:border-line',
-                        isSelected
+                        isSelected || isMarked?.(row)
                           ? 'bg-row-selected'
                           : isExpanded
                             ? 'bg-row-expanded'
@@ -225,9 +228,14 @@ export function DataTable<Row>({
           </table>
         </div>
       </div>
-      <ul className={cn('flex flex-col gap-3.5 lg:hidden', isFlush && 'px-4 pb-4 pt-3.5')}>
+      <ul
+        data-sort-list={rowProps ? '' : undefined}
+        className={cn('flex flex-col gap-3.5 lg:hidden', isFlush && 'px-4 pb-4 pt-3.5')}
+      >
         {rows.map((row) => (
-          <li key={rowId(row)}>{card(row)}</li>
+          <li key={rowId(row)} {...rowProps?.(row)}>
+            {card(row)}
+          </li>
         ))}
       </ul>
     </div>

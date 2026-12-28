@@ -52,7 +52,7 @@ export function useDragSort(onMove: (id: string, overId: string) => void) {
   }
 
   return {
-    rowProps: (id: string): { 'data-sort-id': string; className?: string } => ({ 'data-sort-id': id }),
+    rowProps: (id: string) => ({ 'data-sort-id': id }),
     handleProps: (id: string) => ({
       onPointerDown: (event: ReactPointerEvent<HTMLElement>) => start(event, id),
       onKeyDown: (event: KeyboardEvent<HTMLElement>) => handleKey(event, id),

@@ -64,9 +64,14 @@ tailwind.config.ts   цвета, размеры, тени
 | `/products/AQ-1042` | товар: тексты, цены, характеристики, опции, фото, SEO | `sections/products/ProductEditor.tsx` |
 | `/products/categories` | дерево категорий: порядок, вложенность, быстрое добавление | `sections/categories/CategoriesBoard.tsx`, `hooks/useTreeDrag.ts` |
 | `/products/categories/cabins` | категория: тексты, SEO, фото | `sections/categories/CategoryEditor.tsx` |
+| `/products/attributes`, `/products/options`, `/products/brands` | списки: порядок, копии, удаление, фильтры | `sections/catalog/RecordsList.tsx` |
+| `/products/attributes/glass-thickness` | характеристика: тип, значения, где показывать | `sections/attributes/AttributeEditor.tsx` |
+| `/products/options/profile-color` | опция: вид на сайте, значения с цветами | `sections/options/OptionEditor.tsx` |
+| `/products/brands/aqualine` | бренд: описание, SEO, логотип | `sections/brands/BrandEditor.tsx` |
+| `/products/filters` | фильтры каталога и синхронизация | `sections/filters/FiltersTable.tsx` |
 | `/products/new`, `/products/new?copy=AQ-1042` | новый товар и копия | та же форма |
 
-Данные: `data/catalog.ts` (10 товаров из макета, остальные 179 созданы так, чтобы совпали числа в фильтре категорий) и `data/categories.ts`. Дерево категорий читает `lib/categoryTree.ts`, список с галочками — `sections/categories/CategoryPicker.tsx`. Страница товара: `data/product-form.ts` (полностью заполнен AQ-1042), `data/attributes.ts` (характеристики и опции), сборка формы — `lib/productForm.ts`.
+Данные: `data/catalog.ts` (10 товаров из макета, остальные 179 созданы так, чтобы совпали числа в фильтре категорий) и `data/categories.ts`. Дерево категорий читает `lib/categoryTree.ts`, список с галочками — `sections/categories/CategoryPicker.tsx`. Страница товара: `data/product-form.ts` (полностью заполнен AQ-1042), `data/attributes.ts` (характеристики и опции), сборка формы — `lib/productForm.ts`. Рамка страниц категории, характеристики, опции и бренда (языки, копия, удаление, сохранение) — `sections/catalog/RecordPage.tsx`, состояние формы — `hooks/useRecordForm.ts`.
 
 ### Данные раздела «Замовлення»
 
@@ -120,7 +125,7 @@ Push в `main` → Vercel собирает `next build`; тип проекта �
 ## История изменений
 
 - **28.12** — раздел «Заявки з форм»: список, заявка, уведомления.
-- **28.12** — «Товари»: список товаров, страница товара, категории.
+- **28.12** — «Товари»: список товаров, страница товара, категории, характеристики, опции, фильтры, бренды.
 - **28.12** — раздел «Замовлення»: список, заказ, пакеты ТТН, статусы, уведомления.
 - **28.12** — основа: тема, общие компоненты, шапка, меню, адреса всех страниц.
 

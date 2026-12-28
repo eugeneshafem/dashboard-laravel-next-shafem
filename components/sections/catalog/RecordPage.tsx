@@ -1,0 +1,142 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useEffect, useState, type ReactNode } from 'react';
+import { BottomBar } from '@/components/ui/BottomBar';
+import { Button } from '@/components/ui/Button';
+import { ConfirmModal } from '@/components/ui/ConfirmModal';
+import { DuplicateButton } from '@/components/ui/DuplicateButton';
+import { EditHead } from '@/components/ui/EditHead';
+import { IconButton } from '@/components/ui/IconButton';
+import { LanguageTabs } from '@/components/ui/Tabs';
+import { useToast } from '@/components/ui/Toasts';
+import { TEXT } from '@/config/texts';
+import type { RecordState } from '@/hooks/useRecordForm';
+import { pageCrumbs } from '@/lib/menu';
+import type { Language } from '@/types/language';
+import { CopyWindow } from './CopyWindow';
+
+export type PageWords = {
+  /** Heading of an empty form: «Нова характеристика». */
+  create: string;
+  saved: string;
+  removed: string;
+  /** «Видалити характеристику» — the name follows. */
+  remove: string;
+  /** «Характеристику скопійовано». Without it the record has no copies. */
+  copied?: string;
+  /** «версія характеристики» */
+  whose?: string;
+};
+
+type RecordPageProps = {
+  /** Address of the list. */
+  list: string;
+  /** Empty for a new record. */
+  id?: string;
+  /** The page is a copy that was just made. */
+  isCopy?: boolean;
+  words: PageWords;
+  state: RecordState;
+  translated: Language[];
+  /** Checks and stores the form. false: there are errors. */
+  onSave: () => boolean;
+  removeText?: string;
+  children: ReactNode;
+};
+
+/** Frame of the edit pages of the catalogue: crumbs, languages, copy, delete and save. */
+export function RecordPage({
+  list,
+  id,
+  isCopy,
+  words,
+  state,
+  translated,
+  onSave,
+  removeText,
+  children,
+}: RecordPageProps) {
+  const router = useRouter();
+  const showToast = useToast();
+  const [opened, setOpened] = useState<'remove' | 'copy'>();
+  const close = () => setOpened(undefined);
+  const name = state.saved.name.uk;
+
+  useEffect(() => {
+    if (isCopy && words.copied) showToast(words.copied);
+    // Only once, when the copy opens
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /** STUB: nothing is stored yet. BACKEND: create or update the record. */
+  function save() {
+    if (!onSave()) return false;
+    showToast(words.saved);
+    return true;
+  }
+  const submit = () => {
+    if (save() && !id) router.push(list);
+  };
+
+  // BACKEND: the copy is made by the server, then its own page opens.
+  const openCopy = () => router.push(`${list}/new?copy=${id}`);
+  const duplicate = () => (state.isDirty ? setOpened('copy') : openCopy());
+  const canCopy = Boolean(id && words.copied);
+
+  const buttons = (
+    <>
+      {id ? (
+        <Button variant="danger" icon="trash" onClick={() => setOpened('remove')}>
+          {TEXT.remove}
+        </Button>
+      ) : (
+        <Button variant="secondary" href={list}>
+          {TEXT.cancel}
+        </Button>
+      )}
+      <Button onClick={submit}>{TEXT.save}</Button>
+    </>
+  );
+
+  return (
+    <>
+      <EditHead
+        crumbs={pageCrumbs(list, name || words.create)}
+        backHref={list}
+        mobileActions={canCopy && <IconButton icon="copy" iconSize={18} label="Дублювати" onClick={duplicate} />}
+        actions={
+          <>
+            {canCopy && <DuplicateButton label="Дублювати" onClick={duplicate} />}
+            {buttons}
+          </>
+        }
+      />
+      <LanguageTabs value={state.language} onChange={state.setLanguage} translated={translated} />
+      {children}
+      <BottomBar>
+        <div className="flex grow gap-2.5 [&>*]:flex-1">{buttons}</div>
+      </BottomBar>
+      <ConfirmModal
+        isOpen={opened === 'remove'}
+        onClose={close}
+        onConfirm={() => {
+          showToast(words.removed);
+          router.push(list);
+        }}
+        title={`${words.remove} «${name}»?`}
+        text={removeText}
+      />
+      <CopyWindow
+        isOpen={opened === 'copy'}
+        onClose={close}
+        whose={words.whose}
+        onSkip={openCopy}
+        onSave={() => {
+          close();
+          if (save()) openCopy();
+        }}
+      />
+    </>
+  );
+}

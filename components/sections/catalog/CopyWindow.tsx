@@ -3,10 +3,17 @@ import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { TEXT } from '@/config/texts';
 
-type CopyWindowProps = { isOpen: boolean; onClose: () => void; onSkip: () => void; onSave: () => void };
+type CopyWindowProps = {
+  isOpen: boolean;
+  onClose: () => void;
+  onSkip: () => void;
+  onSave: () => void;
+  /** «версія товару», «версія бренду». */
+  whose?: string;
+};
 
-/** Asks what to do with unsaved changes before the product is copied. */
-export function CopyWindow({ isOpen, onClose, onSkip, onSave }: CopyWindowProps) {
+/** Asks what to do with unsaved changes before the record is copied. */
+export function CopyWindow({ isOpen, onClose, onSkip, onSave, whose = 'товару' }: CopyWindowProps) {
   const id = useId();
   return (
     <Dialog
@@ -20,7 +27,7 @@ export function CopyWindow({ isOpen, onClose, onSkip, onSave }: CopyWindowProps)
           Зберегти зміни перед копіюванням?
         </h2>
         <p className="text-13 leading-[16px] text-ink-medium max-lg:text-14 max-lg:leading-[17px]">
-          Якщо не зберегти, у копію потрапить остання збережена версія товару.
+          Якщо не зберегти, у копію потрапить остання збережена версія {whose}.
         </p>
         <div className="flex justify-end gap-2 max-lg:flex-col-reverse">
           <Button variant="secondary" onClick={onClose}>

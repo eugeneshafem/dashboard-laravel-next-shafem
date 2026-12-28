@@ -1,29 +1,18 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
 import { NameUrlCard } from '@/components/sections/catalog/NameUrlCard';
+import { RecordPage } from '@/components/sections/catalog/RecordPage';
 import { SeoCard } from '@/components/sections/catalog/SeoCard';
 import { StatusCard } from '@/components/sections/catalog/StatusCard';
-import { BottomBar } from '@/components/ui/BottomBar';
-import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { ConfirmModal } from '@/components/ui/ConfirmModal';
-import { EditHead } from '@/components/ui/EditHead';
 import { PhotoField } from '@/components/ui/PhotoField';
 import { RichEditor } from '@/components/ui/RichEditor';
 import { Select } from '@/components/ui/Select';
-import { LanguageTabs } from '@/components/ui/Tabs';
-import { useToast } from '@/components/ui/Toasts';
-import { TEXT } from '@/config/texts';
+import { useRecordForm } from '@/hooks/useRecordForm';
 import { parentOptions, removeCategoryText } from '@/lib/categoryTree';
-import { pageCrumbs } from '@/lib/menu';
 import { toSlug, translatedLanguages } from '@/lib/productForm';
 import type { Category } from '@/types/catalog';
 import type { CategoryForm } from '@/types/category-form';
-import type { Language } from '@/types/language';
-
-const LIST = '/products/categories';
 
 type CategoryEditorProps = {
   id: string;
@@ -33,33 +22,14 @@ type CategoryEditorProps = {
 };
 
 export function CategoryEditor({ id, initialForm, categories, productCount }: CategoryEditorProps) {
-  const router = useRouter();
-  const showToast = useToast();
-  const [form, setForm] = useState(initialForm);
-  const [language, setLanguage] = useState<Language>('uk');
-  const [error, setError] = useState<string>();
-  const [isRemoving, setIsRemoving] = useState(false);
-  const change = (values: Partial<CategoryForm>) => setForm((prev) => ({ ...prev, ...values }));
-  /** Changes the text of the opened language. */
-  const changeText = (key: 'text' | 'seoTitle' | 'seoDescription', value: unknown) =>
-    setForm((prev) => ({ ...prev, [key]: { ...prev[key], [language]: value } }));
-
-  /** STUB: nothing is stored yet. BACKEND: update the category. */
-  function save() {
-    if (!form.name.uk.trim()) {
-      setLanguage('uk');
-      setError('Вкажіть назву категорії');
-      return;
-    }
-    if (!form.slug) change({ slug: toSlug(form.name.uk) });
-    showToast('Категорію збережено');
-  }
+  const state = useRecordForm(initialForm);
+  const { form, change, language } = state;
 
   const editor = (label: string) => (
     <RichEditor
       label={label}
       value={form.text[language]}
-      onChange={(html) => changeText('text', html)}
+      onChange={(html) => change({ text: { ...form.text, [language]: html } })}
       mobileMinHeight={300}
     />
   );
@@ -68,25 +38,24 @@ export function CategoryEditor({ id, initialForm, categories, productCount }: Ca
     value: form.parentId ?? '',
     onChange: (parentId: string) => change({ parentId: parentId || undefined }),
   };
-  const removeButton = (
-    <Button variant="danger" icon="trash" onClick={() => setIsRemoving(true)}>
-      {TEXT.remove}
-    </Button>
-  );
 
   return (
-    <>
-      <EditHead
-        crumbs={pageCrumbs(LIST, initialForm.name.uk)}
-        backHref={LIST}
-        actions={
-          <>
-            {removeButton}
-            <Button onClick={save}>{TEXT.save}</Button>
-          </>
-        }
-      />
-      <LanguageTabs value={language} onChange={setLanguage} translated={translatedLanguages(form.name, form.text)} />
+    <RecordPage
+      list="/products/categories"
+      id={id}
+      words={{
+        create: 'Нова категорія',
+        saved: 'Категорію збережено',
+        removed: `Категорію «${initialForm.name.uk}» видалено`,
+        remove: 'Видалити категорію',
+      }}
+      state={state}
+      translated={translatedLanguages(form.name, form.text)}
+      onSave={() =>
+        state.save('Вкажіть назву категорії', (next) => ({ ...next, slug: next.slug || toSlug(next.name.uk) }))
+      }
+      removeText={removeCategoryText(productCount, categories.filter(({ parentId }) => parentId === id).length)}
+    >
       <div className="category-page flex flex-col gap-3.5 lg:gap-5 xl:flex-row">
         <div className="contents min-w-0 grow flex-col gap-5 xl:flex">
           <NameUrlCard
@@ -94,11 +63,8 @@ export function CategoryEditor({ id, initialForm, categories, productCount }: Ca
             slug={form.slug}
             language={language}
             placeholder="Наприклад, Кутові"
-            error={error}
-            onName={(name) => {
-              change({ name });
-              setError(undefined);
-            }}
+            error={state.nameError}
+            onName={(name) => change({ name })}
             onSlug={(slug) => change({ slug })}
             className="order-2 xl:order-none"
           >
@@ -109,9 +75,9 @@ export function CategoryEditor({ id, initialForm, categories, productCount }: Ca
           </Card>
           <SeoCard
             title={form.seoTitle[language]}
-            onTitle={(value) => changeText('seoTitle', value)}
+            onTitle={(value) => change({ seoTitle: { ...form.seoTitle, [language]: value } })}
             description={form.seoDescription[language]}
-            onDescription={(value) => changeText('seoDescription', value)}
+            onDescription={(value) => change({ seoDescription: { ...form.seoDescription, [language]: value } })}
             descriptionField="SEO текст"
             className="order-5 xl:order-none"
           >
@@ -141,22 +107,6 @@ export function CategoryEditor({ id, initialForm, categories, productCount }: Ca
           </Card>
         </div>
       </div>
-      <BottomBar>
-        <div className="flex grow gap-2.5 [&>*]:flex-1">
-          {removeButton}
-          <Button onClick={save}>{TEXT.save}</Button>
-        </div>
-      </BottomBar>
-      <ConfirmModal
-        isOpen={isRemoving}
-        onClose={() => setIsRemoving(false)}
-        onConfirm={() => {
-          showToast(`Категорію «${initialForm.name.uk}» видалено`);
-          router.push(LIST);
-        }}
-        title={`Видалити категорію «${initialForm.name.uk}»?`}
-        text={removeCategoryText(productCount, categories.filter(({ parentId }) => parentId === id).length)}
-      />
-    </>
+    </RecordPage>
   );
 }
