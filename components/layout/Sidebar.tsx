@@ -6,10 +6,12 @@ import { useId, useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { MENU, type CounterKey, type MenuGroup, type MenuItem } from '@/config/menu';
 import { TEXT } from '@/config/texts';
+import { useSubMenu } from '@/hooks/useSubMenu';
 import { cn } from '@/lib/cn';
 import { findPlace, type MenuPlace } from '@/lib/menu';
 import { Brand } from './Brand';
 import { toggleNav } from './navState';
+import { SubMenuBox } from './SubMenuBox';
 
 type Counters = Record<CounterKey, number>;
 
@@ -76,48 +78,77 @@ function Group({ group, hasDivider, place, counters }: GroupProps) {
 type ItemProps = { item: MenuItem; place?: MenuPlace; counter?: number };
 
 function Item({ item, place, counter }: ItemProps) {
+  const id = useId();
   const isCurrent = place?.item === item;
+  const { isOpen, toggle } = useSubMenu(isCurrent);
+  const className = cn(
+    'sidebar__link fill h-9 w-full items-center gap-3 rounded-8 px-3 text-left text-13 font-medium -outline-offset-2 [--fill:theme(colors.nav.hover)] nav-narrow:mx-auto nav-narrow:h-10 nav-narrow:w-11 nav-narrow:justify-center nav-narrow:px-0',
+    isCurrent ? 'bg-nav-active text-nav-accent' : 'text-nav-text transition-[color,--fill-o] hover:text-white',
+  );
+  const content = (
+    <>
+      <Icon name={item.icon} />
+      <span className="grow truncate nav-narrow:sr-only">{item.title}</span>
+      {Boolean(counter) && (
+        <span className="rounded-10 bg-nav-counter-bg px-[7px] py-0.5 text-11 font-semibold leading-140 text-nav-counter nav-narrow:absolute nav-narrow:right-1.5 nav-narrow:top-[7px] nav-narrow:size-2 nav-narrow:overflow-hidden nav-narrow:bg-nav-accent nav-narrow:p-0 nav-narrow:text-transparent">
+          {counter}
+        </span>
+      )}
+    </>
+  );
+
   return (
     <li className={cn(isCurrent && (item.children ? 'current-menu-ancestor' : 'current-menu-item'))}>
+      {/* The narrow menu has no room for the nested list: there the icon leads to the section. */}
       <Link
         href={item.href}
         title={item.title}
         aria-current={isCurrent && !item.children ? 'page' : undefined}
-        className={cn(
-          'sidebar__link fill flex h-9 items-center gap-3 rounded-8 px-3 text-13 font-medium -outline-offset-2 [--fill:theme(colors.nav.hover)] nav-narrow:mx-auto nav-narrow:h-10 nav-narrow:w-11 nav-narrow:justify-center nav-narrow:px-0',
-          isCurrent ? 'bg-nav-active text-nav-accent' : 'text-nav-text transition-[color,--fill-o] hover:text-white',
-        )}
+        className={cn(className, item.children ? 'hidden nav-narrow:flex' : 'flex')}
       >
-        <Icon name={item.icon} />
-        <span className="grow truncate nav-narrow:sr-only">{item.title}</span>
-        {Boolean(counter) && (
-          <span className="rounded-10 bg-nav-counter-bg px-[7px] py-0.5 text-11 font-semibold leading-140 text-nav-counter nav-narrow:absolute nav-narrow:right-1.5 nav-narrow:top-[7px] nav-narrow:size-2 nav-narrow:overflow-hidden nav-narrow:bg-nav-accent nav-narrow:p-0 nav-narrow:text-transparent">
-            {counter}
-          </span>
-        )}
+        {content}
       </Link>
       {item.children && (
-        <div className={cn('pb-1.5 pl-3.5 pt-1 nav-narrow:hidden', !isCurrent && 'hidden')}>
-          <ul className="sub-menu border-l border-nav-branch pl-2.5">
-            {item.children.map((sub) => {
-              const isPage = place?.page === sub;
-              return (
-                <li key={sub.href} className={cn(isPage && 'current-menu-item')}>
-                  <Link
-                    href={sub.href}
-                    aria-current={isPage ? 'page' : undefined}
-                    className={cn(
-                      'flex h-8 items-center whitespace-nowrap rounded-6 pl-2 text-12.5 font-medium -outline-offset-2',
-                      isPage ? 'text-nav-accent' : 'text-nav-text transition-colors hover:text-white',
-                    )}
-                  >
-                    {sub.title}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <>
+          <button
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls={id}
+            onClick={toggle}
+            className={cn(className, 'flex nav-narrow:hidden')}
+          >
+            {content}
+            <Icon
+              name="chevronDown"
+              size={12}
+              stroke={1}
+              className={cn('transition-transform duration-200', isOpen && 'rotate-180')}
+            />
+          </button>
+          <SubMenuBox id={id} isOpen={isOpen} className="nav-narrow:hidden">
+            <div className="pb-1.5 pl-3.5 pt-1">
+              <ul className="sub-menu border-l border-nav-branch pl-2.5">
+                {item.children.map((sub) => {
+                  const isPage = place?.page === sub;
+                  return (
+                    <li key={sub.href} className={cn(isPage && 'current-menu-item')}>
+                      <Link
+                        href={sub.href}
+                        aria-current={isPage ? 'page' : undefined}
+                        className={cn(
+                          'flex h-8 items-center whitespace-nowrap rounded-6 pl-2 text-12.5 font-medium -outline-offset-2',
+                          isPage ? 'text-nav-accent' : 'text-nav-text transition-colors hover:text-white',
+                        )}
+                      >
+                        {sub.title}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </SubMenuBox>
+        </>
       )}
     </li>
   );

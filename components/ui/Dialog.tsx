@@ -9,31 +9,45 @@ type DialogProps = {
   /** id of the heading inside, or a plain label. */
   labelledBy?: string;
   label?: string;
+  /** Opened by a tap: focus goes to the window, so its first button has no focus frame. */
+  hasQuietFocus?: boolean;
   className?: string;
   children: ReactNode;
 };
 
 /** Base for windows, the bottom panel and the mobile menu: Escape, click outside, focus return. */
-export function Dialog({ isOpen, onClose, labelledBy, label, className, children }: DialogProps) {
+export function Dialog({
+  isOpen,
+  onClose,
+  labelledBy,
+  label,
+  hasQuietFocus = false,
+  className,
+  children,
+}: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (isOpen && !dialog.open) dialog.showModal();
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+      if (hasQuietFocus) dialog.focus();
+    }
     if (!isOpen && dialog.open) dialog.close();
-  }, [isOpen]);
+  }, [isOpen, hasQuietFocus]);
 
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       aria-labelledby={labelledBy}
       aria-label={label}
       onClose={onClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
-      className={cn('dialog', className)}
+      className={cn('dialog outline-none', className)}
     >
       {isOpen && children}
     </dialog>

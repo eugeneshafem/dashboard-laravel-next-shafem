@@ -2,17 +2,19 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { Dialog } from '@/components/ui/Dialog';
-import { MENU, type CounterKey } from '@/config/menu';
+import { MENU, type CounterKey, type MenuItem } from '@/config/menu';
 import { SETTINGS } from '@/config/settings';
 import { TEXT } from '@/config/texts';
+import { useSubMenu } from '@/hooks/useSubMenu';
 import { cn } from '@/lib/cn';
-import { findPlace } from '@/lib/menu';
+import { findPlace, type MenuPlace } from '@/lib/menu';
 import type { User } from '@/types/user';
 import { Avatar } from './Avatar';
 import { LogoutButton } from './LogoutButton';
+import { SubMenuBox } from './SubMenuBox';
 
 type MobileHeaderProps = { user: User; counters: Record<CounterKey, number> };
 
@@ -48,6 +50,7 @@ const ICON_BUTTON = 'flex size-11 shrink-0 items-center justify-center rounded-8
 
 function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname: string }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isTapped, setIsTapped] = useState(false);
   const place = findPlace(pathname);
   const close = () => setIsOpen(false);
 
@@ -58,15 +61,21 @@ function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname
         aria-label={TEXT.menu}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        onClick={() => setIsOpen(true)}
+        onClick={(event) => {
+          // Enter and Space give 0 clicks.
+          setIsTapped(event.detail > 0);
+          setIsOpen(true);
+        }}
         className={ICON_BUTTON}
       >
-        <Icon name="menu" />
+        {/* CLIENT: bigger than in the design */}
+        <Icon name="menu" size={30} stroke={1.8} />
       </button>
       <Dialog
         isOpen={isOpen}
         onClose={close}
         label={TEXT.mainMenu}
+        hasQuietFocus={isTapped}
         className="mobile-menu m-0 h-dvh max-h-none w-full max-w-none bg-nav text-white open:animate-[fadeIn_200ms]"
       >
         <div className="flex min-h-full flex-col px-2">
@@ -88,47 +97,14 @@ function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname
                   </p>
                   <ul>
                     {group.items.map((item) => {
-                      const isCurrent = place?.item === item;
-                      const counter = item.counter && counters[item.counter];
                       return (
-                        <li key={item.href}>
-                          <Link
-                            href={item.href}
-                            onClick={close}
-                            aria-current={isCurrent && !item.children ? 'page' : undefined}
-                            className={cn(
-                              'flex h-[46px] items-center gap-3.5 rounded-8 px-3.5 text-15 font-medium -outline-offset-2',
-                              isCurrent ? 'bg-nav-active-mobile text-nav-accent' : 'text-nav-text',
-                            )}
-                          >
-                            <Icon name={item.icon} />
-                            <span className="grow">{item.title}</span>
-                            {Boolean(counter) && (
-                              <span className="flex h-6 min-w-6 items-center justify-center rounded-12 bg-nav-counter-mobile px-1.5 text-12 font-semibold text-nav-accent">
-                                {counter}
-                              </span>
-                            )}
-                          </Link>
-                          {item.children && isCurrent && (
-                            <ul className="sub-menu pb-1 pl-[46px] pt-0.5">
-                              {item.children.map((sub) => (
-                                <li key={sub.href}>
-                                  <Link
-                                    href={sub.href}
-                                    onClick={close}
-                                    aria-current={place?.page === sub ? 'page' : undefined}
-                                    className={cn(
-                                      'flex h-[38px] items-center text-14 font-medium -outline-offset-2',
-                                      place?.page === sub ? 'text-nav-accent' : 'text-nav-text',
-                                    )}
-                                  >
-                                    {sub.title}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </li>
+                        <MobileItem
+                          key={item.href}
+                          item={item}
+                          place={place}
+                          counter={item.counter && counters[item.counter]}
+                          onNavigate={close}
+                        />
                       );
                     })}
                   </ul>
@@ -147,5 +123,70 @@ function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname
         </div>
       </Dialog>
     </>
+  );
+}
+
+type MobileItemProps = { item: MenuItem; place?: MenuPlace; counter?: number; onNavigate: () => void };
+
+function MobileItem({ item, place, counter, onNavigate }: MobileItemProps) {
+  const id = useId();
+  const isCurrent = place?.item === item;
+  const { isOpen, toggle } = useSubMenu(isCurrent);
+  const className = cn(
+    'mobile-menu__link flex h-[46px] w-full items-center gap-3.5 rounded-8 px-3.5 text-left text-15 font-medium -outline-offset-2',
+    isCurrent ? 'bg-nav-active-mobile text-nav-accent' : 'text-nav-text',
+  );
+  const content = (
+    <>
+      <Icon name={item.icon} />
+      <span className="grow">{item.title}</span>
+      {Boolean(counter) && (
+        <span className="flex h-6 min-w-6 items-center justify-center rounded-12 bg-nav-counter-mobile px-1.5 text-12 font-semibold text-nav-accent">
+          {counter}
+        </span>
+      )}
+    </>
+  );
+
+  if (!item.children) {
+    return (
+      <li>
+        <Link href={item.href} onClick={onNavigate} aria-current={isCurrent ? 'page' : undefined} className={className}>
+          {content}
+        </Link>
+      </li>
+    );
+  }
+  return (
+    <li>
+      <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={toggle} className={className}>
+        {content}
+        <Icon
+          name="chevronDown"
+          size={16}
+          stroke={1.35}
+          className={cn('transition-transform duration-200', isOpen && 'rotate-180')}
+        />
+      </button>
+      <SubMenuBox id={id} isOpen={isOpen}>
+        <ul className="sub-menu pb-1 pl-[46px] pt-0.5">
+          {item.children.map((sub) => (
+            <li key={sub.href}>
+              <Link
+                href={sub.href}
+                onClick={onNavigate}
+                aria-current={place?.page === sub ? 'page' : undefined}
+                className={cn(
+                  'flex h-[38px] items-center text-14 font-medium -outline-offset-2',
+                  place?.page === sub ? 'text-nav-accent' : 'text-nav-text',
+                )}
+              >
+                {sub.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </SubMenuBox>
+    </li>
   );
 }

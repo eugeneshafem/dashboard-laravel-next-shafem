@@ -22,7 +22,22 @@ test('меню: переход без перезагрузки, активный
     if (!isDesktop(page.viewportSize()?.width)) await page.getByRole('button', { name: 'Меню', exact: true }).click();
   };
   await open();
-  await page.getByRole('link', { name: 'Товари', exact: true }).click();
+  const width = page.viewportSize()?.width ?? 0;
+  if (isDesktop(width) && width < 1460) {
+    await page.getByRole('link', { name: 'Товари', exact: true }).click();
+  } else {
+    // Пункт с вложенными страницами раскрывается, а не открывает раздел
+    const item = page.getByRole('button', { name: 'Товари', exact: true });
+    const sub = page.getByRole('link', { name: 'Усі товари', exact: true });
+    await expect(sub).toBeHidden();
+    await item.click();
+    await expect(sub).toBeVisible();
+    await expect(page).toHaveURL('/orders');
+    await item.click();
+    await expect(sub).toBeHidden();
+    await item.click();
+    await sub.click();
+  }
   await expect(page).toHaveURL('/products');
   await expect(page.locator('main h1')).toHaveText('Товари');
   await expect(page.locator('dialog[open]')).toHaveCount(0);
@@ -53,6 +68,22 @@ test('мобильное меню закрывается по Escape и возв
   await page.keyboard.press('Escape');
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await expect(button).toBeFocused();
+});
+
+test('мобильное меню: после нажатия у крестика нет рамки, с клавиатуры есть', async ({ page }) => {
+  test.skip(isDesktop(page.viewportSize()?.width), 'только телефон');
+  await page.goto('/orders');
+  const button = page.getByRole('button', { name: 'Меню', exact: true });
+  const close = page.locator('dialog[open]').getByRole('button', { name: 'Закрити' });
+  const hasFrame = () => close.evaluate((el) => el.matches(':focus-visible'));
+  await button.click();
+  await expect(close).toBeVisible();
+  expect(await hasFrame()).toBe(false);
+  await close.click();
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(close).toBeVisible();
+  expect(await hasFrame()).toBe(true);
 });
 
 test('фильтр, поиск и страницы хранятся в адресе', async ({ page }) => {
