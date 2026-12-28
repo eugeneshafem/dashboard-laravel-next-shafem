@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { MENU, type CounterKey, type MenuGroup, type MenuItem } from '@/config/menu';
 import { TEXT } from '@/config/texts';
@@ -52,21 +52,17 @@ type GroupProps = {
 
 function Group({ group, hasDivider, place, counters }: GroupProps) {
   const id = useId();
-  const [isOpen, setIsOpen] = useState(true);
   return (
     <li className="flex flex-col gap-0.5 nav-narrow:gap-1">
       {hasDivider && <span className="mx-auto hidden h-px w-8 bg-nav-divider nav-narrow:block" />}
-      <button
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls={id}
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex h-[26px] items-center justify-between rounded-6 px-3 text-10 font-semibold uppercase tracking-[0.12em] text-nav-label -outline-offset-2 nav-narrow:hidden"
+      {/* CLIENT: a plain caption, the group does not fold */}
+      <p
+        id={id}
+        className="flex h-[26px] items-center px-3 text-10 font-semibold uppercase tracking-[0.12em] text-nav-label nav-narrow:hidden"
       >
         {group.title}
-        <Icon name="chevronDown" size={12} stroke={1} className={cn('transition-transform', !isOpen && '-rotate-90')} />
-      </button>
-      <ul id={id} className={cn('flex flex-col gap-0.5 nav-narrow:flex nav-narrow:gap-1', !isOpen && 'hidden')}>
+      </p>
+      <ul aria-labelledby={id} className="flex flex-col gap-0.5 nav-narrow:gap-1">
         {group.items.map((item) => (
           <Item key={item.href} item={item} place={place} counter={item.counter && counters[item.counter]} />
         ))}
