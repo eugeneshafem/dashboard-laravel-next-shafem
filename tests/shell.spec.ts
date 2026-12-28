@@ -46,6 +46,22 @@ test('меню: переход без перезагрузки, активный
   await expect(page.locator('.current-menu-ancestor, dialog[open]').first()).toContainText('Товари');
 });
 
+test('меню: «Замовлення» активное, но свёрнутое, раскрытое вручную не сворачивается', async ({ page }) => {
+  const width = page.viewportSize()?.width ?? 0;
+  test.skip(isDesktop(width) && width < 1460, 'в узком меню нет вложенных списков');
+  await page.goto('/orders');
+  if (!isDesktop(width)) await page.getByRole('button', { name: 'Меню', exact: true }).click();
+  const item = page.getByRole('button', { name: /^Замовлення/ }).filter({ visible: true });
+  const sub = page.getByRole('link', { name: 'Статуси', exact: true });
+  await expect(item).toHaveAttribute('aria-expanded', 'false');
+  await expect(item).toHaveClass(/text-nav-accent/);
+  await expect(sub).toBeHidden();
+  await item.click();
+  await sub.click();
+  await expect(page).toHaveURL('/orders/statuses');
+  if (isDesktop(width)) await expect(sub).toBeVisible();
+});
+
 test('ширина меню запоминается', async ({ page }) => {
   test.skip(!isDesktop(page.viewportSize()?.width), 'только ПК');
   await page.goto('/orders');

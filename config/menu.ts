@@ -14,6 +14,8 @@ export type MenuItem = SubItem & {
   icon: IconName;
   counter?: CounterKey;
   children?: SubItem[];
+  /** The nested list is closed until it is pressed, even in the current section. */
+  isFolded?: boolean;
 };
 
 export type MenuGroup = { title: string; items: MenuItem[] };
@@ -27,6 +29,8 @@ export const MENU: MenuGroup[] = [
         href: '/orders',
         icon: 'cart',
         counter: 'orders',
+        // CLIENT: active on the first page, but closed
+        isFolded: true,
         children: [
           { title: 'Усі замовлення', href: '/orders', heading: 'Замовлення' },
           { title: 'Пакети ТТН', href: '/orders/ttn-batches' },

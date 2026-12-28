@@ -77,7 +77,7 @@ type ItemProps = { item: MenuItem; place?: MenuPlace; counter?: number };
 function Item({ item, place, counter }: ItemProps) {
   const id = useId();
   const isCurrent = place?.item === item;
-  const { isOpen, toggle } = useSubMenu(isCurrent);
+  const { isOpen, toggle } = useSubMenu(isCurrent, item.isFolded);
   const className = cn(
     'sidebar__link fill h-9 w-full items-center gap-3 rounded-8 px-3 text-left text-13 font-medium -outline-offset-2 [--fill:theme(colors.nav.hover)] nav-narrow:mx-auto nav-narrow:h-10 nav-narrow:w-11 nav-narrow:justify-center nav-narrow:px-0',
     isCurrent ? 'bg-nav-active text-nav-accent' : 'text-nav-text transition-[color,--fill-o] hover:text-white',

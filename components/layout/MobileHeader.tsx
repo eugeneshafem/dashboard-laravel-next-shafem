@@ -149,7 +149,7 @@ type MobileItemProps = { item: MenuItem; place?: MenuPlace; counter?: number; on
 function MobileItem({ item, place, counter, onNavigate }: MobileItemProps) {
   const id = useId();
   const isCurrent = place?.item === item;
-  const { isOpen, toggle } = useSubMenu(isCurrent);
+  const { isOpen, toggle } = useSubMenu(isCurrent, item.isFolded);
   const className = cn(
     'mobile-menu__link flex h-[46px] w-full items-center gap-3.5 rounded-8 px-3.5 text-left text-15 font-medium -outline-offset-2',
     isCurrent ? 'bg-nav-active-mobile text-nav-accent' : 'text-nav-text',
