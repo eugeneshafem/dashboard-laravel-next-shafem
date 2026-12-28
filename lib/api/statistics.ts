@@ -1,10 +1,13 @@
 // STUB: counts from data/statistics.ts. BACKEND: replace the body with a request to the Laravel API.
 import { DAYS, ONLINE, SALES, STAT_STATUSES } from '@/data/statistics';
-import { addDays, today } from '@/lib/dates';
+import { addDays } from '@/lib/dates';
 import type { Statistics } from '@/types/statistics';
 
+/** Today in the shop: the server clock runs on UTC. The Swedish format is 2026-12-28. */
+const shopToday = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Kyiv' });
+
 export async function getStatistics(): Promise<Statistics> {
-  const now = today();
+  const now = shopToday();
   return {
     online: ONLINE,
     days: DAYS.map(([revenue, visitors, orders], index) => ({
