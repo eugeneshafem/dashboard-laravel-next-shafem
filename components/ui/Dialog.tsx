@@ -43,7 +43,10 @@ export function Dialog({
       tabIndex={-1}
       aria-labelledby={labelledBy}
       aria-label={label}
-      onClose={onClose}
+      onClose={(event) => {
+        // The event comes late: by then the window may be open again.
+        if (!event.currentTarget.open) onClose();
+      }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

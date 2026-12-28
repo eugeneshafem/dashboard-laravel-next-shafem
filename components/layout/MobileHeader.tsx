@@ -79,7 +79,8 @@ function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname
         className="mobile-menu m-0 h-dvh max-h-none w-full max-w-none bg-nav text-white open:animate-[fadeIn_200ms]"
       >
         <div className="flex min-h-full flex-col px-2">
-          <div className="flex h-[60px] shrink-0 items-center gap-2.5 pl-2 pr-1">
+          {/* The cross stands exactly where the menu button is in the header. */}
+          <div className="-mr-0.5 flex h-[60px] shrink-0 items-center gap-2.5 border-b border-transparent pl-2">
             <Icon name="logo" />
             <span className="grow">
               <SiteName versionClass="text-nav-note" />

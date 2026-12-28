@@ -70,6 +70,17 @@ test('мобильное меню закрывается по Escape и возв
   await expect(button).toBeFocused();
 });
 
+test('мобильное меню: крестик на месте бургера', async ({ page }) => {
+  test.skip(isDesktop(page.viewportSize()?.width), 'только телефон');
+  await page.goto('/orders');
+  const button = page.getByRole('button', { name: 'Меню', exact: true });
+  const before = await button.boundingBox();
+  await button.click();
+  const close = page.locator('dialog[open]').getByRole('button', { name: 'Закрити' });
+  await expect(close).toBeVisible();
+  expect(await close.boundingBox()).toEqual(before);
+});
+
 test('мобильное меню: после нажатия у крестика нет рамки, с клавиатуры есть', async ({ page }) => {
   test.skip(isDesktop(page.viewportSize()?.width), 'только телефон');
   await page.goto('/orders');
