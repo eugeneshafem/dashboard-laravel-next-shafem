@@ -19,6 +19,8 @@ export type PanelUser = {
   phone: string;
   /** Id of the role; empty for a new user. */
   role: string;
+  /** The main administrator: the only user who cannot be deleted, switched off or get another role. */
+  isMain?: boolean;
   isOn: boolean;
   /** Empty until the first visit. */
   lastLogin?: Moment;

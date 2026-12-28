@@ -7,7 +7,7 @@ import { TextField } from '@/components/ui/Field';
 import { Select } from '@/components/ui/Select';
 import { Toggle } from '@/components/ui/Toggle';
 import { useRecordForm } from '@/hooks/useRecordForm';
-import { ADMIN_ROLE, isLastAdmin, loginLabel, userName } from '@/lib/access';
+import { loginLabel, userName } from '@/lib/access';
 import { formatMoment } from '@/lib/dates';
 import { isEmail } from '@/lib/validate';
 import type { PanelUser, Role } from '@/types/access';
@@ -35,7 +35,6 @@ export function UserEditor({ user, users, roles }: UserEditorProps) {
   const state = useRecordForm<Form>({ ...user, name: userName(user), password: '', repeat: '' });
   const { form } = state;
   const [isChecked, setIsChecked] = useState(false);
-  const isLocked = isLastAdmin(user, users);
   const change = (values: Partial<Form>) => state.change({ ...values, name: userName({ ...form, ...values }) });
 
   function check({ firstName, email, role, password, repeat }: Form): Errors {
@@ -78,7 +77,7 @@ export function UserEditor({ user, users, roles }: UserEditorProps) {
       options={roles.map((role) => ({ value: role.id, label: role.name }))}
       value={form.role}
       error={errors.role}
-      disabled={isLocked}
+      disabled={user.isMain}
       onChange={(role) => change({ role })}
     />
   );
@@ -88,7 +87,7 @@ export function UserEditor({ user, users, roles }: UserEditorProps) {
       hasMobileTitle={!id}
       list="/access"
       id={id || undefined}
-      isPermanent={user.role === ADMIN_ROLE}
+      isPermanent={user.isMain}
       words={{
         create: 'Новий користувач',
         saved: 'Користувача збережено',
@@ -124,7 +123,7 @@ export function UserEditor({ user, users, roles }: UserEditorProps) {
           <Card isTight title="Статус" className="order-1 xl:order-none">
             <Toggle
               isOn={form.isOn}
-              disabled={isLocked}
+              disabled={user.isMain}
               onChange={(isOn) => change({ isOn })}
               label={form.isOn ? 'Увімкнено' : 'Вимкнено'}
               text={form.isOn ? 'Може входити в панель' : 'Не може входити в панель'}

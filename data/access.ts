@@ -2,21 +2,23 @@
 import type { PanelUser, Role } from '@/types/access';
 import type { Author } from '@/types/history';
 
-const OLENA: Author = { name: 'Олена Мороз', gender: 'female' };
+/** CLIENT: the main administrator. */
+const MAIN: Author = { name: 'Євген Мальцев', gender: 'male' };
 
 /** The word TODAY is replaced with the current date in lib/api/access.ts. */
 export const USERS: PanelUser[] = [
   {
     id: '1',
-    firstName: 'Олена',
-    lastName: 'Мороз',
-    gender: 'female',
-    email: 'olena.moroz@example.com',
+    firstName: 'Євген',
+    lastName: 'Мальцев',
+    gender: 'male',
+    email: 'yevhen.maltsev@example.com',
     phone: '+380 67 000 11 20',
     role: 'admin',
+    isMain: true,
     isOn: true,
     lastLogin: 'TODAYT09:12',
-    addedBy: OLENA,
+    addedBy: MAIN,
     addedAt: '2026-10-01T09:00',
   },
   {
@@ -29,7 +31,7 @@ export const USERS: PanelUser[] = [
     role: 'manager',
     isOn: true,
     lastLogin: 'TODAYT08:47',
-    addedBy: OLENA,
+    addedBy: MAIN,
     addedAt: '2026-10-05T10:15',
   },
   {
@@ -42,7 +44,7 @@ export const USERS: PanelUser[] = [
     role: 'content',
     isOn: true,
     lastLogin: '2026-12-24T17:30',
-    addedBy: OLENA,
+    addedBy: MAIN,
     addedAt: '2026-10-05T10:40',
   },
   {
@@ -55,7 +57,7 @@ export const USERS: PanelUser[] = [
     role: 'manager',
     isOn: false,
     lastLogin: '2026-11-02T11:05',
-    addedBy: OLENA,
+    addedBy: MAIN,
     addedAt: '2026-10-12T12:20',
   },
 ];

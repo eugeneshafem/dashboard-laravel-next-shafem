@@ -1,1 +1,1 @@
-export type User = { name: string; initials: string; role: string };
+export type User = { name: string; role: string };

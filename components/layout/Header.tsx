@@ -11,7 +11,7 @@ export function Header({ user }: { user: User }) {
       <BackLink />
       <div className="ml-auto flex items-center gap-3">
         <span className="pr-2 text-12 font-medium text-ink-secondary nav-narrow:hidden">{SETTINGS.version}</span>
-        <Avatar initials={user.initials} className="size-[34px]" />
+        <Avatar className="size-[34px]" />
         <div className="flex flex-col gap-px">
           <span className="text-13 font-semibold leading-[16px]">{user.name}</span>
           <span className="text-11.5 leading-[14px] text-ink-secondary">{user.role}</span>

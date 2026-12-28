@@ -88,21 +88,19 @@ export function accessLines({ id, rights }: Role): { title: string; text?: strin
 export const userName = ({ firstName, lastName }: Pick<PanelUser, 'firstName' | 'lastName'>) =>
   `${firstName.trim()} ${lastName.trim()}`.trim();
 
-export const userInitials = ({ firstName, lastName }: Pick<PanelUser, 'firstName' | 'lastName'>) =>
-  `${firstName.trim().charAt(0)}${lastName.trim().charAt(0)}`.toUpperCase();
-
 /** «Сьогодні, 09:12» or «24.12.2026, 17:30» */
 export function loginLabel({ lastLogin }: PanelUser) {
   if (!lastLogin) return '—';
   return lastLogin.startsWith(shopToday()) ? `Сьогодні, ${formatTime(lastLogin)}` : formatMoment(lastLogin, ', ');
 }
 
-/** The panel must keep at least one administrator. */
-export const isLastAdmin = (user: PanelUser, users: PanelUser[]) =>
-  user.role === ADMIN_ROLE && users.filter(({ role }) => role === ADMIN_ROLE).length === 1;
-
+/** Roles as coloured marks: the administrator is green, the others are grey. */
 export const toRoleOptions = (roles: Role[]) =>
-  roles.map(({ id, name }) => ({ value: id, label: name, tone: 'neutral' as const }));
+  roles.map(({ id, name }) => ({
+    value: id,
+    label: name,
+    tone: id === ADMIN_ROLE ? ('accent' as const) : ('neutral' as const),
+  }));
 
 export const emptyUser = (): PanelUser => ({
   id: '',

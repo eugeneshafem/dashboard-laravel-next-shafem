@@ -24,13 +24,12 @@ export function MobileHeader(props: MobileHeaderProps) {
   const pathname = usePathname();
   return (
     <header className="mobile-header sticky top-0 z-100 flex h-[60px] items-center gap-2.5 border-b border-line bg-white px-4 lg:hidden print:hidden">
-      <Avatar initials={props.user.initials} className="size-9" />
       <Link
         href="/orders"
         aria-label={`${SETTINGS.siteName}, на головну`}
         className="flex min-w-0 grow items-center gap-2.5"
       >
-        <Icon name="logo" />
+        <Avatar className="size-9" />
         <SiteName versionClass="text-ink-secondary" />
       </Link>
       <MobileMenu key={pathname} pathname={pathname} {...props} />
@@ -132,7 +131,7 @@ function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname
             </ul>
           </nav>
           <div className="mt-auto flex items-center gap-3 pb-5 pl-3.5 pr-1.5 pt-3.5">
-            <Avatar initials={user.initials} className="size-9" />
+            <Avatar className="size-9" />
             <div className="flex grow flex-col gap-0.5">
               <span className="text-14 font-semibold leading-[17px]">{user.name}</span>
               <span className="text-12 leading-[15px] text-nav-note">{user.role}</span>

@@ -1,15 +1,18 @@
+import { Icon } from '@/components/icons/Icon';
 import { cn } from '@/lib/cn';
 
-export function Avatar({ initials, className }: { initials: string; className?: string }) {
+/** CLIENT: the logo in a light green circle instead of the initials of the user. */
+export function Avatar({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        'avatar flex shrink-0 items-center justify-center rounded-full bg-accent-light text-12 font-bold text-accent-text',
+        'avatar flex shrink-0 items-center justify-center rounded-full bg-accent-light text-accent-text',
         className,
       )}
     >
-      {initials}
+      {/* The outline makes the thin lines of the logo readable at this size */}
+      <Icon name="logo" size={22} className="translate-y-px overflow-visible stroke-current [stroke-width:1.1]" />
     </span>
   );
 }

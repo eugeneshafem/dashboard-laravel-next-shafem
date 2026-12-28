@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { Avatar } from '@/components/layout/Avatar';
 import { Badge, StatusButton, StatusSelect } from '@/components/ui/Badge';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
@@ -13,7 +12,7 @@ import { SheetOptions } from '@/components/ui/SheetList';
 import { useToast } from '@/components/ui/Toasts';
 import { Toggle } from '@/components/ui/Toggle';
 import { TEXT } from '@/config/texts';
-import { ADMIN_ROLE, isLastAdmin, loginLabel, toRoleOptions, userInitials, userName } from '@/lib/access';
+import { loginLabel, toRoleOptions, userName } from '@/lib/access';
 import { patchItem } from '@/lib/list';
 import type { PanelUser, Role } from '@/types/access';
 import type { Column } from '@/types/table';
@@ -47,7 +46,7 @@ export function UsersTable({ users, setUsers, roles }: UsersTableProps) {
   const toggle = (user: PanelUser) => (
     <Toggle
       isOn={user.isOn}
-      disabled={isLastAdmin(user, users)}
+      disabled={user.isMain}
       onChange={(isOn) => setUsers(patchItem(users, user.id, { isOn }))}
       ariaLabel={`Може входити в панель: ${userName(user)}`}
     />
@@ -61,7 +60,7 @@ export function UsersTable({ users, setUsers, roles }: UsersTableProps) {
         label={`${TEXT.edit}: ${userName(user)}`}
         href={`/access/${user.id}`}
       />
-      {user.role !== ADMIN_ROLE && (
+      {!user.isMain && (
         <IconButton
           icon="trash"
           iconSize={iconSize}
@@ -81,12 +80,7 @@ export function UsersTable({ users, setUsers, roles }: UsersTableProps) {
       isFluid: true,
       pin: 'left',
       className: 'pl-5',
-      cell: (user) => (
-        <div className="flex items-center gap-2">
-          <Avatar initials={userInitials(user)} className="size-9" />
-          <span className="truncate font-medium">{userName(user)}</span>
-        </div>
-      ),
+      cell: (user) => <span className="block truncate font-medium">{userName(user)}</span>,
     },
     {
       key: 'email',
@@ -108,7 +102,7 @@ export function UsersTable({ users, setUsers, roles }: UsersTableProps) {
       width: 220,
       className: 'pl-2.5',
       cell: (user) =>
-        isLastAdmin(user, users) ? (
+        user.isMain ? (
           <Badge tone="accent" className="lg:h-[25px] lg:px-2.5 lg:text-12">
             {roleOf(user).label}
           </Badge>
@@ -128,7 +122,7 @@ export function UsersTable({ users, setUsers, roles }: UsersTableProps) {
       title: 'Статус',
       width: 68,
       className: 'pl-2.5',
-      cell: (user) => !isLastAdmin(user, users) && toggle(user),
+      cell: (user) => !user.isMain && toggle(user),
     },
     {
       key: 'actions',
@@ -154,13 +148,12 @@ export function UsersTable({ users, setUsers, roles }: UsersTableProps) {
             title={userName(user)}
             heading={<span className={user.isOn ? undefined : 'text-ink-secondary'}>{userName(user)}</span>}
             subtitle={user.email}
-            logo={<Avatar initials={userInitials(user)} className="mr-0.5 size-10 !text-13" />}
             rows={[
               { label: 'Телефон', value: <PhoneLink phone={user.phone} /> },
               { label: 'Останній вхід', value: loginLabel(user) },
               {
                 label: 'Роль',
-                value: isLastAdmin(user, users) ? (
+                value: user.isMain ? (
                   <Badge tone="accent" className="!h-[23px] !text-12.5">
                     {roleOf(user).label}
                   </Badge>
