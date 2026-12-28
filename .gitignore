@@ -20,3 +20,6 @@ playwright-report/
 .claude/settings.local.json
 
 .DS_Store
+
+# временные файлы проверок
+pw.tmp*
