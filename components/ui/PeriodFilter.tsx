@@ -28,10 +28,9 @@ export function periodLabel(period: Period): string {
 }
 
 /** First and last day of the period; undefined means the whole period. */
-export function periodRange(period: Period): Required<DateRange> | undefined {
+export function periodRange(period: Period, to = today()): Required<DateRange> | undefined {
   if ('from' in period) return period;
   if (!period.preset) return undefined;
-  const to = today();
   return { from: period.preset === 'today' ? to : addDays(to, 1 - Number(period.preset)), to };
 }
 

@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { Icon } from '@/components/icons/Icon';
 import { SETTINGS } from '@/config/settings';
 import { TEXT } from '@/config/texts';
@@ -8,6 +7,7 @@ import { useUrlState } from '@/hooks/useUrlState';
 import { cn } from '@/lib/cn';
 import { OptionList } from './OptionList';
 import { Popover } from './Popover';
+import { UrlLink } from './UrlLink';
 
 type PaginationProps = {
   total: number;
@@ -49,12 +49,13 @@ export function Pagination({ total, page, pageSize, selected = 0 }: PaginationPr
         {label}
       </span>
     ) : (
-      <Link
+      <UrlLink
+        isToTop
         href={hrefOf(target)}
         className={cn(BOX, 'fill bg-white px-[13px] font-medium [--fill:theme(colors.surface.hover)]')}
       >
         {label}
-      </Link>
+      </UrlLink>
     );
 
   return (
@@ -107,7 +108,8 @@ export function Pagination({ total, page, pageSize, selected = 0 }: PaginationPr
                 …
               </span>
             ) : (
-              <Link
+              <UrlLink
+                isToTop
                 key={n}
                 href={hrefOf(n)}
                 aria-current={n === page ? 'page' : undefined}
@@ -122,7 +124,7 @@ export function Pagination({ total, page, pageSize, selected = 0 }: PaginationPr
                 )}
               >
                 {n}
-              </Link>
+              </UrlLink>
             ),
           )}
           {step(TEXT.next, page + 1)}

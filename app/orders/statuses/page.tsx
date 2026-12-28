@@ -1,18 +1,19 @@
+import { Suspense } from 'react';
 import { StatusesTable } from '@/components/sections/statuses/StatusesTable';
 import { Button } from '@/components/ui/Button';
 import { PageHead } from '@/components/ui/PageHead';
-import { getStatuses, toStatusKind } from '@/lib/api/statuses';
+import { TableSkeleton } from '@/components/ui/TableSkeleton';
+import { UrlTabPanel } from '@/components/ui/UrlTabPanel';
+import { getStatuses } from '@/lib/api/statuses';
 import { menuMetadata, pageCrumbs } from '@/lib/menu';
+import type { StatusKind } from '@/types/statuses';
 
 const HREF = '/orders/statuses';
+const KINDS: StatusKind[] = ['order', 'payment', 'ttn'];
 
 export const metadata = menuMetadata(HREF);
 
-type Props = { searchParams: Promise<{ kind?: string | string[] }> };
-
-export default async function StatusesPage({ searchParams }: Props) {
-  const kind = toStatusKind((await searchParams).kind);
-  const statuses = await getStatuses(kind);
+async function StatusesPanel({ kind }: { kind: StatusKind }) {
   const addHref = `${HREF}/new${kind === 'order' ? '' : `?kind=${kind}`}`;
   return (
     <>
@@ -34,7 +35,18 @@ export default async function StatusesPage({ searchParams }: Props) {
           )
         }
       />
-      <StatusesTable key={kind} kind={kind} initialStatuses={statuses} addHref={addHref} />
+      <StatusesTable kind={kind} initialStatuses={await getStatuses(kind)} addHref={addHref} />
     </>
+  );
+}
+
+export default function StatusesPage() {
+  return (
+    <Suspense fallback={<TableSkeleton />}>
+      <UrlTabPanel
+        param="kind"
+        panels={KINDS.map((kind) => ({ value: kind, content: <StatusesPanel kind={kind} /> }))}
+      />
+    </Suspense>
   );
 }

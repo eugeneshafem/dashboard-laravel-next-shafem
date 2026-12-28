@@ -38,6 +38,7 @@ const EXTRA: string[] = [
   '/blog/new?copy=23',
   '/blog/tags/choice',
   '/blog/tags/baths',
+  '/statistics?period=30',
   '/pages/home',
   '/pages/home?tab=banner',
   '/pages/home?tab=advantages',

@@ -1,6 +1,6 @@
 'use client';
 
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 
 type Updates = Record<string, string | number | null | undefined>;
 
@@ -8,7 +8,6 @@ type Updates = Record<string, string | number | null | undefined>;
 export function useUrlState() {
   const params = useSearchParams();
   const pathname = usePathname();
-  const router = useRouter();
 
   /** Address with the changes applied. An empty value removes the key; any change except the page resets it to 1. */
   function hrefWith(updates: Updates, current: string = params.toString()) {
@@ -26,6 +25,6 @@ export function useUrlState() {
     params,
     hrefWith,
     /** Reads the address at the moment of the call: a delayed search must not undo a tab pressed meanwhile. */
-    update: (updates: Updates) => router.replace(hrefWith(updates, window.location.search), { scroll: false }),
+    update: (updates: Updates) => window.history.replaceState(null, '', hrefWith(updates, window.location.search)),
   };
 }

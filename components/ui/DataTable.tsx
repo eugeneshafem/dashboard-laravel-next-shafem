@@ -1,12 +1,12 @@
 'use client';
 
-import Link from 'next/link';
 import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { TEXT } from '@/config/texts';
 import type { Selection } from '@/hooks/useSelection';
 import { cn } from '@/lib/cn';
 import type { Column, Sort } from '@/types/table';
 import { Checkbox } from './Checkbox';
+import { UrlLink } from './UrlLink';
 
 type DataTableProps<Row> = {
   /** Table name for screen readers. */
@@ -30,6 +30,8 @@ type DataTableProps<Row> = {
   };
   /** The same row on a phone. */
   card: (row: Row) => ReactNode;
+  /** Grey row at the bottom: sums of the columns. */
+  total?: Row;
   /** Shown instead of the rows when there are none. */
   empty?: ReactNode;
   /** Row height in px from the design of the page. */
@@ -58,6 +60,7 @@ export function DataTable<Row>({
   sortHref,
   expanded,
   card,
+  total,
   empty,
   rowHeight = 56,
   isRoomy,
@@ -108,7 +111,7 @@ export function DataTable<Row>({
   const checkClass = cn(
     isRoomy ? 'pl-5' : 'pl-3.5',
     'align-middle',
-    columns[0].pin === 'left' && 'sticky left-0 z-2 bg-inherit',
+    columns[0].pin === 'left' ? 'sticky left-0 z-2 bg-inherit' : 'relative',
   );
 
   if (!rows.length && empty) return <>{empty}</>;
@@ -136,6 +139,7 @@ export function DataTable<Row>({
                 {selection && (
                   <th scope="col" className={checkClass}>
                     <Checkbox
+                      isCell
                       aria-label={TEXT.selectAll}
                       checked={ids.length > 0 && ids.every(selection.has)}
                       isMixed={ids.some(selection.has) && !ids.every(selection.has)}
@@ -160,12 +164,12 @@ export function DataTable<Row>({
                       )}
                     >
                       {column.sortable && sortHref ? (
-                        <Link href={sortHref(column.key)} scroll={false} className="whitespace-nowrap">
+                        <UrlLink href={sortHref(column.key)} className="whitespace-nowrap">
                           {column.title}{' '}
                           <span aria-hidden="true" className="text-ink-muted">
                             {isSorted ? (sort.direction === 'asc' ? '↑' : '↓') : '↑↓'}
                           </span>
-                        </Link>
+                        </UrlLink>
                       ) : (
                         column.title
                       )}
@@ -197,6 +201,7 @@ export function DataTable<Row>({
                         <td className={checkClass}>
                           {!isLocked?.(row) && (
                             <Checkbox
+                              isCell
                               aria-label={`Вибрати ${rowName(row)}`}
                               checked={isSelected}
                               onChange={() => selection.toggle(id)}
@@ -234,6 +239,28 @@ export function DataTable<Row>({
                 );
               })}
             </tbody>
+            {total && (
+              <tfoot>
+                <tr
+                  className="bg-surface-switch font-semibold [&>td]:border-t [&>td]:border-line"
+                  style={{ height: rowHeight }}
+                >
+                  {columns.map((column) => (
+                    <td
+                      key={column.key}
+                      className={cn(
+                        'px-2 align-middle',
+                        column.align === 'right' && 'text-right',
+                        column.className,
+                        '!font-semibold',
+                      )}
+                    >
+                      {column.cell(total)}
+                    </td>
+                  ))}
+                </tr>
+              </tfoot>
+            )}
           </table>
         </div>
       </div>
@@ -246,6 +273,7 @@ export function DataTable<Row>({
             {card(row)}
           </li>
         ))}
+        {total && <li>{card(total)}</li>}
       </ul>
     </div>
   );

@@ -1,10 +1,10 @@
 'use client';
 
-import Link from 'next/link';
 import { useUrlState } from '@/hooks/useUrlState';
 import { cn } from '@/lib/cn';
 import type { Language } from '@/types/language';
 import { Icon } from '../icons/Icon';
+import { UrlLink } from './UrlLink';
 
 export type Tab<Value extends string = string> = { value: Value; label: string };
 
@@ -30,14 +30,13 @@ export function UrlTabs({ param, tabs, label, isCompact, isLarge }: UrlTabsProps
       {tabs.map((tab, index) => {
         const isCurrent = tab.value === current;
         return (
-          <Link
+          <UrlLink
             key={tab.value}
             href={hrefWith({ [param]: index ? tab.value : null })}
-            scroll={false}
             aria-current={isCurrent ? 'true' : undefined}
             className={cn(
               'flex items-center rounded-7 px-3.5 font-medium max-lg:h-9 max-lg:px-[13px] max-lg:text-13.5',
-              isLarge ? 'h-[34px] text-13 max-lg:!px-3' : 'h-[30px] text-12.5',
+              isLarge ? 'h-[34px] text-13 max-lg:!px-[11px]' : 'h-[30px] text-12.5',
               isLarge && isCurrent && 'font-semibold',
               isCurrent
                 ? 'bg-white text-ink shadow-tab max-lg:font-semibold max-lg:shadow-none'
@@ -45,7 +44,7 @@ export function UrlTabs({ param, tabs, label, isCompact, isLarge }: UrlTabsProps
             )}
           >
             {tab.label}
-          </Link>
+          </UrlLink>
         );
       })}
     </nav>
