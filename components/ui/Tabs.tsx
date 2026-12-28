@@ -17,10 +17,12 @@ type UrlTabsProps = {
   label: string;
   /** On a phone takes only the width of the names. */
   isCompact?: boolean;
+  /** Higher tabs of an edit page. */
+  isLarge?: boolean;
 };
 
 /** Tabs above a table. The choice is kept in the address. */
-export function UrlTabs({ param, tabs, label, isCompact }: UrlTabsProps) {
+export function UrlTabs({ param, tabs, label, isCompact, isLarge }: UrlTabsProps) {
   const { params, hrefWith } = useUrlState();
   const current = params.get(param) ?? tabs[0].value;
   return (
@@ -34,7 +36,9 @@ export function UrlTabs({ param, tabs, label, isCompact }: UrlTabsProps) {
             scroll={false}
             aria-current={isCurrent ? 'true' : undefined}
             className={cn(
-              'flex h-[30px] items-center rounded-7 px-3.5 text-12.5 font-medium max-lg:h-9 max-lg:px-[13px] max-lg:text-13.5',
+              'flex items-center rounded-7 px-3.5 font-medium max-lg:h-9 max-lg:px-[13px] max-lg:text-13.5',
+              isLarge ? 'h-[34px] text-13 max-lg:!px-3' : 'h-[30px] text-12.5',
+              isLarge && isCurrent && 'font-semibold',
               isCurrent
                 ? 'bg-white text-ink shadow-tab max-lg:font-semibold max-lg:shadow-none'
                 : 'text-ink-tab transition-colors hover:text-ink max-lg:text-ink-medium',

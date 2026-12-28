@@ -20,6 +20,8 @@ type NameUrlCardProps = {
   children?: ReactNode;
   /** The address stands under the name on a computer too. */
   isStacked?: boolean;
+  /** The home page: its address is always the same. */
+  isUrlFixed?: boolean;
   className?: string;
 };
 
@@ -35,12 +37,14 @@ export function NameUrlCard({
   onSlug,
   children,
   isStacked,
+  isUrlFixed,
   className,
 }: NameUrlCardProps) {
   const address = `${SETTINGS.shopUrl}/${language === 'uk' ? 'ua' : language}/${folder}`;
   const url = {
     label: 'URL',
-    placeholder: 'створиться з назви',
+    placeholder: isUrlFixed ? undefined : 'створиться з назви',
+    readOnly: isUrlFixed,
     value: slug,
     onChange: (event: { target: { value: string } }) => onSlug(event.target.value.replace(/\s+/g, '-')),
   };

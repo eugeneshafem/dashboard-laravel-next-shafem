@@ -16,9 +16,9 @@ export const promoGroup = ({ groups }: Pick<PromoCode, 'groups'>) => (groups.len
 export const promoGroupLabel = (code: PromoCode) =>
   PROMO_GROUPS.find(({ value }) => value === promoGroup(code))?.label ?? '';
 
-export const DISCOUNT_TYPES: { value: PromoCode['discount']['type']; label: string; unit: string }[] = [
-  { value: 'percent', label: 'Відсоток, %', unit: '%' },
-  { value: 'sum', label: 'Сума, ₴', unit: '₴' },
+export const DISCOUNT_TYPES: { value: PromoCode['discount']['type']; label: string }[] = [
+  { value: 'percent', label: 'Відсоток, %' },
+  { value: 'sum', label: 'Сума' },
 ];
 
 /** «−10 %», «−500 ₴» */

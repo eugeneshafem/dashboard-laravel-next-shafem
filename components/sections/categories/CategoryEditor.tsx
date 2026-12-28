@@ -2,11 +2,10 @@
 
 import { NameUrlCard } from '@/components/sections/catalog/NameUrlCard';
 import { RecordPage } from '@/components/sections/catalog/RecordPage';
-import { SeoCard } from '@/components/sections/catalog/SeoCard';
+import { SeoTextCards } from '@/components/sections/catalog/SeoTextCards';
 import { StatusCard } from '@/components/sections/catalog/StatusCard';
 import { Card } from '@/components/ui/Card';
 import { PhotoField } from '@/components/ui/PhotoField';
-import { RichEditor } from '@/components/ui/RichEditor';
 import { Select } from '@/components/ui/Select';
 import { useRecordForm } from '@/hooks/useRecordForm';
 import { parentOptions, removeCategoryText } from '@/lib/categoryTree';
@@ -25,14 +24,6 @@ export function CategoryEditor({ id, initialForm, categories, productCount }: Ca
   const state = useRecordForm(initialForm);
   const { form, change, language } = state;
 
-  const editor = (label: string) => (
-    <RichEditor
-      label={label}
-      value={form.text[language]}
-      onChange={(html) => change({ text: { ...form.text, [language]: html } })}
-      mobileMinHeight={300}
-    />
-  );
   const parent = {
     options: parentOptions(categories, id),
     value: form.parentId ?? '',
@@ -70,19 +61,16 @@ export function CategoryEditor({ id, initialForm, categories, productCount }: Ca
           >
             <Select label="Батьківська категорія" {...parent} className="lg:hidden" />
           </NameUrlCard>
-          <Card isTight title="SEO текст" className="order-4 lg:hidden">
-            {editor('Текст')}
-          </Card>
-          <SeoCard
+          <SeoTextCards
             title={form.seoTitle[language]}
             onTitle={(value) => change({ seoTitle: { ...form.seoTitle, [language]: value } })}
             description={form.seoDescription[language]}
             onDescription={(value) => change({ seoDescription: { ...form.seoDescription, [language]: value } })}
-            descriptionField="SEO текст"
+            text={form.text[language]}
+            onText={(html) => change({ text: { ...form.text, [language]: html } })}
+            textClassName="order-4"
             className="order-5 xl:order-none"
-          >
-            <div className="mt-2 max-lg:hidden">{editor('SEO текст')}</div>
-          </SeoCard>
+          />
         </div>
         <div className="contents w-[320px] shrink-0 flex-col gap-5 xl:flex xxl:w-[400px]">
           <StatusCard

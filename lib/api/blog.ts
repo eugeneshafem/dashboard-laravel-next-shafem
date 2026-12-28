@@ -3,7 +3,8 @@ import { AUTHORS, POSTS, POST_DETAILS, TAGS, TAG_DETAILS } from '@/data/blog';
 import { emptyPost, emptyTag } from '@/lib/blogForm';
 import { copyRecord } from '@/lib/catalogRecord';
 import { seo, toSlug } from '@/lib/productForm';
-import type { Author, Post, PostForm, PostHistory, PostTag, TagForm } from '@/types/blog';
+import type { Post, PostForm, PostTag, TagForm } from '@/types/blog';
+import type { Author, RecordHistory } from '@/types/history';
 
 /** Articles, the newest first. */
 export async function getPosts(): Promise<Post[]> {
@@ -24,7 +25,7 @@ export async function getTagCounts(): Promise<Record<string, number>> {
 }
 
 /** STUB: a scheduled article was written before its publication. */
-function historyOf({ author, publishedAt }: Post): PostHistory {
+function historyOf({ author, publishedAt }: Post): RecordHistory {
   const by = AUTHORS.find(({ name }) => name === author) ?? AUTHORS[0];
   const at = `${publishedAt > '2026-12-24' ? '2026-12-24' : publishedAt}T10:00`;
   return { addedBy: by, addedAt: at, changedBy: by, changedAt: at };

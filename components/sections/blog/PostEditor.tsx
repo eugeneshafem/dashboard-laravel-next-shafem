@@ -1,20 +1,21 @@
 'use client';
 
+import { HistoryCard } from '@/components/sections/catalog/HistoryCard';
 import { NameUrlCard } from '@/components/sections/catalog/NameUrlCard';
 import { RecordPage } from '@/components/sections/catalog/RecordPage';
 import { SeoCard } from '@/components/sections/catalog/SeoCard';
 import { StatusCard } from '@/components/sections/catalog/StatusCard';
 import { CategoryPicker } from '@/components/sections/categories/CategoryPicker';
-import { Card, DataRows } from '@/components/ui/Card';
+import { Card } from '@/components/ui/Card';
 import { DateField } from '@/components/ui/DateField';
 import { PhotoField } from '@/components/ui/PhotoField';
 import { RichEditor } from '@/components/ui/RichEditor';
 import { Select } from '@/components/ui/Select';
 import { SETTINGS } from '@/config/settings';
 import { useRecordForm } from '@/hooks/useRecordForm';
-import { formatMoment } from '@/lib/dates';
 import { toSlug, translatedLanguages } from '@/lib/productForm';
-import type { Author, PostForm, PostHistory, PostTag } from '@/types/blog';
+import type { PostForm, PostTag } from '@/types/blog';
+import type { Author } from '@/types/history';
 
 type PostEditorProps = {
   /** Empty for a new article. */
@@ -24,13 +25,6 @@ type PostEditorProps = {
   authors: Author[];
   isCopy?: boolean;
 };
-
-const historyRows = ({ addedBy, addedAt, changedBy, changedAt }: PostHistory) => [
-  { label: addedBy.gender === 'female' ? 'Додала' : 'Додав', value: addedBy.name },
-  { label: 'Додано', value: formatMoment(addedAt, ', ') },
-  { label: changedBy.gender === 'female' ? 'Змінила' : 'Змінив', value: changedBy.name },
-  { label: 'Змінено', value: formatMoment(changedAt, ', ') },
-];
 
 /** Page of an article: a saved one, a new one and a copy. */
 export function PostEditor({ id, initialForm, tags, authors, isCopy }: PostEditorProps) {
@@ -148,11 +142,7 @@ export function PostEditor({ id, initialForm, tags, authors, isCopy }: PostEdito
               className="max-lg:[&_.border-dashed]:h-[132px] max-lg:[&_img]:h-[200px] max-lg:[&_svg]:!block"
             />
           </Card>
-          {id && form.history && (
-            <Card isTight title="Історія" className="order-8 xl:order-none lg:[&_.data-rows]:gap-3.5">
-              <DataRows rows={historyRows(form.history)} />
-            </Card>
-          )}
+          {id && form.history && <HistoryCard history={form.history} className="order-8 xl:order-none" />}
         </div>
       </div>
     </RecordPage>

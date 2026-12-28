@@ -3,10 +3,12 @@
 /** Copy of the row with the live state of its fields: cloneNode keeps only the attributes. */
 function copyRow(row: HTMLElement): HTMLElement {
   const copy = row.cloneNode(true) as HTMLElement;
-  const fields = row.querySelectorAll('input');
-  copy.querySelectorAll('input').forEach((field, index) => {
-    field.value = fields[index].value;
-    field.checked = fields[index].checked;
+  const fields = row.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea');
+  copy.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea').forEach((field, index) => {
+    const source = fields[index];
+    // A file field does not let its value be set
+    if (field.type !== 'file') field.value = source.value;
+    if ('checked' in field && 'checked' in source) field.checked = source.checked;
     // A radio button with the same name would switch off the real one
     field.removeAttribute('name');
   });

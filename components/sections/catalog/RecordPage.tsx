@@ -50,6 +50,8 @@ type RecordPageProps = {
   /** Checks and stores the form. false: there are errors. */
   onSave: () => boolean;
   removeText?: string;
+  /** The record cannot be deleted: the home page. */
+  isPermanent?: boolean;
   children: ReactNode;
 };
 
@@ -66,6 +68,7 @@ export function RecordPage({
   hasMobileTitle,
   onSave,
   removeText,
+  isPermanent,
   children,
 }: RecordPageProps) {
   const router = useRouter();
@@ -102,11 +105,12 @@ export function RecordPage({
 
   const buttons = (
     <>
-      {id ? (
+      {id && !isPermanent && (
         <Button variant="danger" icon="trash" onClick={() => setOpened('remove')}>
           {TEXT.remove}
         </Button>
-      ) : (
+      )}
+      {!id && (
         <Button variant="secondary" href={list}>
           {TEXT.cancel}
         </Button>

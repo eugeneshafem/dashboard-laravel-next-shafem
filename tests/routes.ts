@@ -38,6 +38,17 @@ const EXTRA: string[] = [
   '/blog/new?copy=23',
   '/blog/tags/choice',
   '/blog/tags/baths',
+  '/pages/home',
+  '/pages/home?tab=banner',
+  '/pages/home?tab=advantages',
+  '/pages/home?tab=products',
+  '/pages/home?tab=about',
+  '/pages/home?tab=faq',
+  '/pages/home?tab=seo',
+  '/pages/delivery',
+  '/pages/delivery?tab=faq',
+  '/pages/wholesale',
+  '/pages/new?copy=home',
 ];
 
 function walk(dir: string): string[] {

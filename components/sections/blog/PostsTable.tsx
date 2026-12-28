@@ -33,7 +33,8 @@ import { formatDate, today } from '@/lib/dates';
 import { plural } from '@/lib/format';
 import { patchItem } from '@/lib/list';
 import { pageCrumbs } from '@/lib/menu';
-import type { Author, Post, PostTag } from '@/types/blog';
+import type { Post, PostTag } from '@/types/blog';
+import type { Author } from '@/types/history';
 import type { Column } from '@/types/table';
 
 type PostsTableProps = { initialPosts: Post[]; tags: PostTag[]; authors: Author[] };

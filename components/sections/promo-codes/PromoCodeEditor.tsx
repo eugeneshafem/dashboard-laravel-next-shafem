@@ -126,7 +126,8 @@ export function PromoCodeEditor({ code, takenCodes }: PromoCodeEditorProps) {
                 label="Розмір знижки"
                 placeholder="0"
                 inputMode="numeric"
-                unit={DISCOUNT_TYPES.find(({ value }) => value === discount.type)?.unit}
+                // CLIENT: a sum has no currency sign
+                unit={discount.type === 'percent' ? '%' : undefined}
                 value={discount.value ? formatNumber(discount.value) : ''}
                 error={errors.discount}
                 onChange={(event) => change({ discount: { ...discount, value: parseNumber(event.target.value) } })}
@@ -140,12 +141,7 @@ export function PromoCodeEditor({ code, takenCodes }: PromoCodeEditorProps) {
               onChange={({ from, to }) => change({ from, to })}
             />
             <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-3 max-lg:gap-x-3">
-              <TextField
-                label="Мінімальна сума замовлення"
-                unit="₴"
-                {...limit('minSum')}
-                className="max-lg:col-span-2"
-              />
+              <TextField label="Мінімальна сума замовлення" {...limit('minSum')} className="max-lg:col-span-2" />
               <TextField label="Кількість використань" {...limit('limit')} className="[&>label]:whitespace-nowrap" />
               <TextField label="На одного покупця" {...limit('perCustomer')} />
             </div>

@@ -1,7 +1,7 @@
 import type { SeoValue } from '@/components/ui/SeoTagField';
 import type { IsoDate } from '@/lib/dates';
 import type { Translated } from './catalog';
-import type { Moment } from './orders';
+import type { RecordHistory } from './history';
 import type { ByLanguage } from './product-form';
 
 /** Tag of the articles. */
@@ -14,8 +14,6 @@ export type TagForm = Omit<PostTag, 'name'> & {
   seoTitle: ByLanguage<SeoValue>;
   seoDescription: ByLanguage<SeoValue>;
 };
-
-export type Author = { name: string; gender: 'female' | 'male' };
 
 /** Article in the list. */
 export type Post = {
@@ -31,8 +29,6 @@ export type Post = {
   isDraft: boolean;
 };
 
-export type PostHistory = { addedBy: Author; addedAt: Moment; changedBy: Author; changedAt: Moment };
-
 /** Everything the article page edits. */
 export type PostForm = Omit<Post, 'name'> & {
   name: ByLanguage;
@@ -42,5 +38,5 @@ export type PostForm = Omit<Post, 'name'> & {
   seoTitle: ByLanguage<SeoValue>;
   seoDescription: ByLanguage<SeoValue>;
   /** Empty until the article is saved. */
-  history?: PostHistory;
+  history?: RecordHistory;
 };

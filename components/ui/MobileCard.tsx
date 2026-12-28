@@ -13,6 +13,8 @@ type MobileCardProps = {
   subtitle?: ReactNode;
   /** Mark next to the title. */
   mark?: ReactNode;
+  /** The mark stands under the title. */
+  isMarkBelow?: boolean;
   /** Status in the top right corner. */
   status?: ReactNode;
   note?: ReactNode;
@@ -41,6 +43,7 @@ export function MobileCard({
   heading,
   subtitle,
   mark,
+  isMarkBelow,
   status,
   note,
   photo,
@@ -105,8 +108,8 @@ export function MobileCard({
           {handle}
           {onSelect && <Checkbox aria-label={`Вибрати ${title}`} checked={isSelected ?? false} onChange={onSelect} />}
           {logo}
-          <div className="flex min-w-0 grow items-center gap-2">
-            <div className="min-w-0">
+          <div className={cn('flex min-w-0 grow gap-2', isMarkBelow ? 'flex-col items-start !gap-1' : 'items-center')}>
+            <div className="min-w-0 max-w-full">
               <h2 className="truncate text-16 font-semibold leading-[20px]">{heading ?? title}</h2>
               {subtitle && <p className="truncate pt-0.5 text-13 leading-[16px] text-ink-secondary">{subtitle}</p>}
             </div>

@@ -17,6 +17,8 @@ type DataTableProps<Row> = {
   /** Row name for the checkbox: «№10482». */
   rowName: (row: Row) => string;
   selection?: Selection;
+  /** Rows without a checkbox: the home page. */
+  isLocked?: (row: Row) => boolean;
   sort?: Sort;
   /** Address of the same page with another sorting. */
   sortHref?: (key: string) => string;
@@ -51,6 +53,7 @@ export function DataTable<Row>({
   rowId,
   rowName,
   selection,
+  isLocked,
   sort,
   sortHref,
   expanded,
@@ -66,7 +69,7 @@ export function DataTable<Row>({
   const scroller = useRef<HTMLDivElement>(null);
   const checkWidth = selection ? (isRoomy ? 50 : 44) : 0;
   const minWidth = columns.reduce((sum, column) => sum + column.width, checkWidth);
-  const ids = rows.map(rowId);
+  const ids = rows.filter((row) => !isLocked?.(row)).map(rowId);
 
   // Shadows of the pinned columns appear only when something is hidden under them.
   useEffect(() => {
@@ -134,7 +137,7 @@ export function DataTable<Row>({
                   <th scope="col" className={checkClass}>
                     <Checkbox
                       aria-label={TEXT.selectAll}
-                      checked={rows.length > 0 && ids.every(selection.has)}
+                      checked={ids.length > 0 && ids.every(selection.has)}
                       isMixed={ids.some(selection.has) && !ids.every(selection.has)}
                       onChange={() => selection.toggleAll(ids)}
                     />
@@ -192,11 +195,13 @@ export function DataTable<Row>({
                     >
                       {selection && (
                         <td className={checkClass}>
-                          <Checkbox
-                            aria-label={`Вибрати ${rowName(row)}`}
-                            checked={isSelected}
-                            onChange={() => selection.toggle(id)}
-                          />
+                          {!isLocked?.(row) && (
+                            <Checkbox
+                              aria-label={`Вибрати ${rowName(row)}`}
+                              checked={isSelected}
+                              onChange={() => selection.toggle(id)}
+                            />
+                          )}
                         </td>
                       )}
                       {columns.map((column, index) => {

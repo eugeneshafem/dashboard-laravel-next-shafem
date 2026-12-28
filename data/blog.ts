@@ -1,5 +1,6 @@
 // STUB: articles and tags until the Laravel API is ready. The first ten articles are from the design.
-import type { Author, Post, PostForm, PostTag, TagForm } from '@/types/blog';
+import type { Post, PostForm, PostTag, TagForm } from '@/types/blog';
+import type { Author } from '@/types/history';
 
 export const AUTHORS: Author[] = [
   { name: 'Олена Мороз', gender: 'female' },
