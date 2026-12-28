@@ -85,6 +85,16 @@ tailwind.config.ts   цвета, размеры, тени
 
 Данные: `data/customers.ts` — 12 покупателей из макета, остальные 236 созданы, чтобы совпали числа во вкладках. Старые заказы покупателей созданы там же, их страницы собирает `lib/api/orders.ts` (`pastOrder`, при подключении API удалить).
 
+### Маркетинг
+
+| Адрес | Что это | Где код |
+| --- | --- | --- |
+| `/promo-codes` | промокоды: вкладки, поиск, группа, включение прямо в списке | `sections/promo-codes/PromoCodesTable.tsx` |
+| `/promo-codes/WINTER10`, `/promo-codes/new` | промокод: скидка, условия, группы, использование; новый с кнопкой «Згенерувати» | `sections/promo-codes/PromoCodeEditor.tsx` |
+| `/newsletter` | подписчики: поиск, период, удаление, выгрузка (пока заглушка) | `sections/newsletter` |
+
+Данные: `data/promo-codes.ts`, `data/newsletter.ts` (12 подписчиков из макета, остальные созданы, чтобы совпало число 1284). Два поля дат с общим календарём — `ui/DateRangeFields.tsx`.
+
 ### Данные раздела «Замовлення»
 
 Данные: `data/orders.ts`, `batches.ts`, `statuses.ts`, `products.ts`, `delivery.ts`, `notifications.ts`; доступ только через `lib/api/*`. Все изменения живут до перезагрузки страницы.

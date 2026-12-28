@@ -291,16 +291,8 @@ export function CustomersTable({ initialCustomers }: { initialCustomers: Custome
         card={(customer) => (
           <MobileCard
             title={customerTitle(customer)}
-            heading={
-              <>
-                {fullName(customer) || '—'}
-                {customer.company && (
-                  <span className="block truncate pt-0.5 text-13 font-normal leading-[16px] text-ink-secondary">
-                    {customer.company}
-                  </span>
-                )}
-              </>
-            }
+            heading={fullName(customer) || '—'}
+            subtitle={customer.company}
             status={
               <StatusButton
                 isLarge

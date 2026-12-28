@@ -9,6 +9,8 @@ type MobileCardProps = {
   title: string;
   /** Shown instead of the title, for example a badge. */
   heading?: ReactNode;
+  /** Grey line right under the title: company, description. */
+  subtitle?: ReactNode;
   /** Mark next to the title. */
   mark?: ReactNode;
   /** Status in the top right corner. */
@@ -35,6 +37,7 @@ type MobileCardProps = {
 export function MobileCard({
   title,
   heading,
+  subtitle,
   mark,
   status,
   note,
@@ -81,7 +84,10 @@ export function MobileCard({
           {onSelect && <Checkbox aria-label={`Вибрати ${title}`} checked={isSelected ?? false} onChange={onSelect} />}
           {logo}
           <div className="flex min-w-0 grow items-center gap-2">
-            <h2 className="min-w-0 truncate text-16 font-semibold leading-[20px]">{heading ?? title}</h2>
+            <div className="min-w-0">
+              <h2 className="truncate text-16 font-semibold leading-[20px]">{heading ?? title}</h2>
+              {subtitle && <p className="truncate pt-0.5 text-13 leading-[16px] text-ink-secondary">{subtitle}</p>}
+            </div>
             {mark}
           </div>
           {status}

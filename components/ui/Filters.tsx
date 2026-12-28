@@ -149,10 +149,12 @@ type SelectionActionsProps = {
   onClear: () => void;
   /** Only the icon on the red button. */
   isCompact?: boolean;
+  /** «Видалити (2)»: for the tables without «Масові дії». */
+  count?: number;
 };
 
 /** Red «Видалити» and the cross that appear next to «Масові дії» while rows are selected. */
-export function SelectionActions({ onRemove, onClear, isCompact }: SelectionActionsProps) {
+export function SelectionActions({ onRemove, onClear, isCompact, count }: SelectionActionsProps) {
   return (
     <>
       {onRemove && isCompact && (
@@ -167,7 +169,7 @@ export function SelectionActions({ onRemove, onClear, isCompact }: SelectionActi
       )}
       {onRemove && !isCompact && (
         <Button variant="danger" icon="trash" onClick={onRemove}>
-          {TEXT.remove}
+          {count ? `${TEXT.remove} (${count})` : TEXT.remove}
         </Button>
       )}
       <button
