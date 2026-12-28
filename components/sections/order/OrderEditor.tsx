@@ -189,7 +189,7 @@ export function OrderEditor({
       <RecordHead
         isSticky
         crumbs={pageCrumbs('/orders', `№${order.id}`)}
-        back={{ title: 'Замовлення', href: '/orders' }}
+        backHref="/orders"
         title={`Замовлення №${order.id}`}
         badges={
           <>

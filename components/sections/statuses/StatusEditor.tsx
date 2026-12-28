@@ -57,7 +57,7 @@ export function StatusEditor({ initialStatus, statuses, isNew }: StatusEditorPro
     <>
       <EditHead
         crumbs={pageCrumbs(LIST, isNew ? 'Новий статус' : initialStatus.name.uk)}
-        back={{ title: 'Статуси', href: listHref }}
+        backHref={listHref}
         actions={
           <>
             {removeButton}

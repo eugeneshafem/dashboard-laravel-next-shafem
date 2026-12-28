@@ -105,7 +105,7 @@ export function BatchView({ initialBatch, linkedIds }: BatchViewProps) {
     <>
       <RecordHead
         crumbs={pageCrumbs(LIST, `№${id}`)}
-        back={{ title: 'Пакети ТТН', href: LIST }}
+        backHref={LIST}
         title={`Пакет ТТН №${id}`}
         badges={<StateBadge state={BATCH_STATES[state]} />}
         meta={[formatDay(batch.createdAt), formatTime(batch.createdAt), batch.author]}

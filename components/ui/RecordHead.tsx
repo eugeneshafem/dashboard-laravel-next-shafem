@@ -3,13 +3,14 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '@/components/icons/Icon';
+import { TEXT } from '@/config/texts';
 import { cn } from '@/lib/cn';
 import { Breadcrumbs, type Crumb } from './PageHead';
 
 type RecordHeadProps = {
   crumbs: Crumb[];
   /** Section the record belongs to: link above the heading on a phone. */
-  back: { title: string; href: string };
+  backHref: string;
   title: string;
   badges?: ReactNode;
   /** Line under the heading: date, time, author. */
@@ -21,14 +22,14 @@ type RecordHeadProps = {
   isSticky?: boolean;
 };
 
-export function MobileBack({ title, href }: RecordHeadProps['back']) {
+export function MobileBack({ href }: { href: string }) {
   return (
     <Link
       href={href}
       className="mobile-back -mt-2.5 flex h-10 w-fit items-center gap-2 text-14 font-medium text-ink-medium lg:hidden print:hidden"
     >
       <Icon name="chevronLeft" size={16} />
-      {title}
+      {TEXT.back}
     </Link>
   );
 }
@@ -36,7 +37,7 @@ export function MobileBack({ title, href }: RecordHeadProps['back']) {
 /** Top of a record page: order, TTN batch. */
 export function RecordHead({
   crumbs,
-  back,
+  backHref,
   title,
   badges,
   meta: [date, time, author],
@@ -59,7 +60,7 @@ export function RecordHead({
 
   return (
     <>
-      <MobileBack {...back} />
+      <MobileBack href={backHref} />
       {isSticky && (
         <div className="sticky top-[62px] z-20 -mx-6 -mb-[18px] h-0 max-lg:hidden print:hidden">
           <div

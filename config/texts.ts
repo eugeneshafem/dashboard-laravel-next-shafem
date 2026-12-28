@@ -26,6 +26,8 @@ export const TEXT = {
   narrowMenu: 'Згорнути меню',
   wideMenu: 'Розгорнути меню',
   logout: 'Вийти',
+  // CLIENT: one caption for all sections instead of the section name from the design
+  back: 'Повернутися назад',
   // STUB: these screens are not in the design, the wording is ours
   notFoundTitle: 'Сторінку не знайдено',
   notFoundText: 'Перевірте адресу або поверніться до замовлень.',
