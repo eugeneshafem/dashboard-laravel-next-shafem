@@ -76,6 +76,15 @@ tailwind.config.ts   цвета, размеры, тени
 
 Данные: `data/catalog.ts` (10 товаров из макета, остальные 179 созданы так, чтобы совпали числа в фильтре категорий) и `data/categories.ts`. Дерево категорий читает `lib/categoryTree.ts`, список с галочками — `sections/categories/CategoryPicker.tsx`. Страница товара: `data/product-form.ts` (полностью заполнен AQ-1042), `data/attributes.ts` (характеристики и опции), сборка формы — `lib/productForm.ts`. Рамка страниц категории, характеристики, опции и бренда (языки, копия, удаление, сохранение) — `sections/catalog/RecordPage.tsx`, состояние формы — `hooks/useRecordForm.ts`.
 
+### Покупці
+
+| Адрес | Что это | Где код |
+| --- | --- | --- |
+| `/customers` | список: поиск, период регистрации, сортировка, смена группы у одного и у выбранных | `sections/customers/CustomersTable.tsx` |
+| `/customers/28`, `/customers/new` | покупатель: данные, адрес, группа, пароль, заказы; новый покупатель | `sections/customers/CustomerEditor.tsx`, `CustomerOrders.tsx` |
+
+Данные: `data/customers.ts` — 12 покупателей из макета, остальные 236 созданы, чтобы совпали числа во вкладках. Старые заказы покупателей созданы там же, их страницы собирает `lib/api/orders.ts` (`pastOrder`, при подключении API удалить).
+
 ### Данные раздела «Замовлення»
 
 Данные: `data/orders.ts`, `batches.ts`, `statuses.ts`, `products.ts`, `delivery.ts`, `notifications.ts`; доступ только через `lib/api/*`. Все изменения живут до перезагрузки страницы.

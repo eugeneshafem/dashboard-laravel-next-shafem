@@ -20,6 +20,8 @@ type Look = {
   tone?: 'default' | 'danger';
   /** Grey while the content under the button is open. */
   isPressed?: boolean;
+  /** Number of applied filters: green frame and a circle in the corner. */
+  count?: number;
   className?: string;
 };
 
@@ -34,17 +36,28 @@ export function IconButton({
   iconSize = 16,
   tone = 'default',
   isPressed,
+  count,
   className,
   ...rest
 }: IconButtonProps) {
   const classes = cn(
-    'icon-btn fill inline-flex shrink-0 items-center justify-center rounded-8 border border-line-field disabled:opacity-50 [--fill:theme(colors.surface.hover)]',
+    'icon-btn fill inline-flex shrink-0 items-center justify-center rounded-8 border disabled:opacity-50 [--fill:theme(colors.surface.hover)]',
     isPressed ? 'bg-surface-switch' : 'bg-white',
     tone === 'danger' ? 'text-danger' : 'text-ink',
     SIZES[size],
+    count ? 'relative border-accent' : 'border-line-field',
     className,
   );
-  const content = <Icon name={icon} size={iconSize} />;
+  const content = (
+    <>
+      <Icon name={icon} size={iconSize} />
+      {Boolean(count) && (
+        <span className="absolute -right-[9px] -top-[9px] flex size-5 items-center justify-center rounded-full bg-accent text-11 font-bold text-white">
+          {count}
+        </span>
+      )}
+    </>
+  );
 
   if (rest.href !== undefined) {
     return (

@@ -27,6 +27,10 @@ const EXTRA: string[] = [
   '/products/reviews/207',
   '/products/reviews/new?copy=208',
   '/products/import-export?tab=journal',
+  '/customers/221',
+  '/customers/28',
+  '/customers/246',
+  '/orders/10312',
 ];
 
 function walk(dir: string): string[] {

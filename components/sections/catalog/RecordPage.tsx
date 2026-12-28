@@ -21,7 +21,7 @@ export type PageWords = {
   create: string;
   saved: string;
   removed: string;
-  /** «Видалити характеристику» — the name follows. */
+  /** «Видалити характеристику» — the name follows. With a question mark at the end the name is not added. */
   remove: string;
   /** «Характеристику скопійовано». Without it the record has no copies. */
   copied?: string;
@@ -129,7 +129,7 @@ export function RecordPage({
           showToast(words.removed);
           router.push(list);
         }}
-        title={`${words.remove} «${name}»?`}
+        title={words.remove.endsWith('?') ? words.remove : `${words.remove} «${name}»?`}
         text={removeText}
       />
       <CopyWindow

@@ -93,14 +93,16 @@ export function PeriodPanel({ value, onChange }: PeriodPanelProps) {
   );
 }
 
+/** «Реєстрація: увесь період», «Реєстрація: 08.12 – 24.12.2026» */
+export const titledPeriod = (title: string, period: Period) => {
+  const label = periodLabel(period);
+  return `${title}: ${label[0].toLowerCase()}${label.slice(1)}`;
+};
+
 export function PeriodFilter({ value, onChange, title }: PeriodPanelProps & { title?: string }) {
-  const label = periodLabel(value);
+  const label = title ? titledPeriod(title, value) : periodLabel(value);
   return (
-    <Popover
-      kind="dialog"
-      label="Період"
-      trigger={(props) => <FilterButton trigger={props}>{title ? `${title}: ${label}` : label}</FilterButton>}
-    >
+    <Popover kind="dialog" label="Період" trigger={(props) => <FilterButton trigger={props}>{label}</FilterButton>}>
       {(close) => (
         <PeriodPanel
           key={JSON.stringify(value)}

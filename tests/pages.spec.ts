@@ -1,5 +1,5 @@
 // Общие проверки каждой страницы на каждой ширине из playwright.config.ts.
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page, type ElementHandle } from '@playwright/test';
 import { ROUTES } from './routes';
 
 async function open(page: Page, route: string) {
@@ -65,10 +65,10 @@ for (const route of ROUTES) {
       test.skip(vw < 1000, 'hover только на ПК (lg)');
       await open(page, route);
       const targets = page.locator('main a:visible, main button:visible, header a:visible, header button:visible');
-      const count = Math.min(await targets.count(), 40);
+      // Список фиксируем сразу: при наведении страница прокручивается, и часть кнопок (плавающая шапка) исчезает
+      const elements = ((await targets.elementHandles()) as ElementHandle<HTMLElement>[]).slice(0, 40);
       const bad: string[] = [];
-      for (let i = 0; i < count; i++) {
-        const el = targets.nth(i);
+      for (const el of elements) {
         await el.hover({ timeout: 2000 }).catch(() => null);
         const props = await el.evaluate((node) =>
           node
