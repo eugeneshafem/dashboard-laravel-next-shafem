@@ -14,7 +14,7 @@ export const SHOP_SETTINGS: SettingsForm = {
     { id: '1', value: '+380 44 000 12 34' },
     { id: '2', value: '+380 67 000 12 34' },
   ],
-  emails: [{ id: '1', value: 'info@example.com' }],
+  emails: [{ id: '1', value: 'contact.shafem@gmail.com' }],
   socials: [
     { id: '1', network: 'instagram', url: 'https://instagram.com/example' },
     { id: '2', network: 'facebook', url: 'https://facebook.com/example' },

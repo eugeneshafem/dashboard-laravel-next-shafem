@@ -12,7 +12,7 @@ export const USERS: PanelUser[] = [
     firstName: 'Shafem',
     lastName: 'admin',
     gender: 'male',
-    email: 'admin@example.com',
+    email: 'contact.shafem@gmail.com',
     phone: '+380 67 000 11 20',
     role: 'admin',
     isMain: true,
