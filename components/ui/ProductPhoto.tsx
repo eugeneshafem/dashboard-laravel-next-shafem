@@ -14,6 +14,7 @@ export function ProductPhoto({ photo, size = 48, className }: ProductPhotoProps)
         alt=""
         width={size}
         height={size}
+        unoptimized={photo.startsWith('blob:')}
         className={cn(box, 'object-cover')}
         style={{ height: size }}
       />
@@ -24,7 +25,7 @@ export function ProductPhoto({ photo, size = 48, className }: ProductPhotoProps)
       className={cn(box, 'flex items-center justify-center bg-accent-light text-accent-text')}
       style={{ width: size, height: size }}
     >
-      <Icon name="noPhoto" />
+      <Icon name="noPhoto" size={size <= 32 ? 14 : undefined} />
     </span>
   );
 }

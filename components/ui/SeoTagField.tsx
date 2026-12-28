@@ -1,6 +1,6 @@
 'use client';
 
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { cn } from '@/lib/cn';
 
@@ -8,7 +8,7 @@ export type SeoTag = {
   key: string;
   label: string;
   /** Where the value comes from: «поле «Назва»». */
-  source: string;
+  source: ReactNode;
 };
 
 export type SeoValue = { tags: string[]; text: string };

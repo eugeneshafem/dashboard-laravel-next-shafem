@@ -6,7 +6,15 @@ const TITLE_TAGS: SeoTag[] = [
   { key: 'h1', label: 'H1', source: 'поле «Назва»' },
   { key: 'title', label: 'Title', source: 'поле «Назва»' },
   { key: 'short', label: 'Short description', source: 'поле «Короткий опис»' },
-  { key: 'site', label: 'Site name', source: 'назва із «Загальних налаштувань»' },
+  {
+    key: 'site',
+    label: 'Site name',
+    source: (
+      <>
+        <span className="max-lg:hidden">назва </span>із «Загальних налаштувань»
+      </>
+    ),
+  },
 ];
 
 type SeoCardProps = {

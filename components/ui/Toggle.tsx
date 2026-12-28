@@ -43,10 +43,12 @@ export function Toggle({ isOn, onChange, label, text, ariaLabel, disabled }: Tog
     <div className="toggle-row flex items-center gap-3">
       {button}
       <div className="flex flex-col gap-0.5">
-        <span id={id} className="text-13 font-semibold leading-[16px] max-lg:text-14">
+        <span id={id} className="text-13 font-semibold leading-[16px] max-lg:text-14 max-lg:leading-[17px]">
           {label}
         </span>
-        {text && <span className="text-12 leading-[15px] text-ink-secondary max-lg:text-13">{text}</span>}
+        {text && (
+          <span className="text-12 leading-[15px] text-ink-secondary max-lg:text-13 max-lg:leading-[16px]">{text}</span>
+        )}
       </div>
     </div>
   );

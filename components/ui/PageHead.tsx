@@ -51,7 +51,12 @@ type PageHeadProps = {
 export function PageHead({ crumbs, title, text, hasMobileText, isTight, actions, className }: PageHeadProps) {
   return (
     <div className={cn('page-head flex items-center justify-between gap-6', isTight && 'page-head--tight', className)}>
-      <div className={cn('flex min-w-0 flex-col gap-[5px]', hasMobileText && 'max-lg:gap-3.5')}>
+      <div
+        className={cn(
+          'flex min-w-0 flex-col gap-[5px]',
+          hasMobileText && (isTight ? 'max-lg:gap-[11px]' : 'max-lg:gap-3.5'),
+        )}
+      >
         <div className={cn('max-lg:hidden', isTight && '[&_ol]:leading-[16px]')}>
           <Breadcrumbs items={crumbs} />
         </div>
@@ -66,7 +71,8 @@ export function PageHead({ crumbs, title, text, hasMobileText, isTight, actions,
         {text && (
           <p
             className={cn(
-              'text-13 leading-[18px] text-ink-secondary',
+              'text-13 text-ink-secondary',
+              isTight ? 'leading-[16px]' : 'leading-[18px]',
               hasMobileText ? 'max-lg:text-14 max-lg:leading-[17px]' : 'max-lg:hidden',
             )}
           >
