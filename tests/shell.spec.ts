@@ -114,6 +114,22 @@ test('мобильное меню: после нажатия у крестика
   expect(await hasFrame()).toBe(true);
 });
 
+test('поиск: крестик очищает запрос и оставляет фокус в поле', async ({ page }) => {
+  await page.goto('/products');
+  const field = page.getByRole('searchbox').filter({ visible: true });
+  const clear = page.getByRole('button', { name: 'Очистити пошук' });
+  await expect(clear).toHaveCount(0);
+  await expect(async () => {
+    await field.fill('zzz');
+    await expect(page).toHaveURL('/products?q=zzz', { timeout: 1500 });
+  }).toPass();
+  await clear.click();
+  await expect(field).toHaveValue('');
+  await expect(field).toBeFocused();
+  await expect(page).toHaveURL('/products');
+  await expect(clear).toHaveCount(0);
+});
+
 test('фильтр, поиск и страницы хранятся в адресе', async ({ page }) => {
   test.skip(!isDesktop(page.viewportSize()?.width), 'только ПК');
   await page.goto('/ui-kit?page=2');

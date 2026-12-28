@@ -5,8 +5,8 @@ import { Icon } from '@/components/icons/Icon';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { Button } from '@/components/ui/Button';
 import { DragHandle } from '@/components/ui/DragHandle';
-import { FIELD_BOX, FIELD_TEXT } from '@/components/ui/Field';
 import { ProductPhoto } from '@/components/ui/ProductPhoto';
+import { SearchBox } from '@/components/ui/SearchBox';
 import { TEXT } from '@/config/texts';
 import { useDragSort } from '@/hooks/useDragSort';
 import { cn } from '@/lib/cn';
@@ -40,17 +40,7 @@ export function ProductPicker({ title, products, chosenIds, onChange }: ProductP
   const caption = `Вибрані (${chosen.length})`;
 
   const searchField = (extra: string): ReactNode => (
-    <label className={cn(FIELD_BOX, 'shrink-0', extra)}>
-      <Icon name="search" size={16} className="text-ink-secondary" />
-      <input
-        type="search"
-        value={search}
-        onChange={(event) => setSearch(event.target.value)}
-        placeholder="Знайти товар"
-        aria-label="Знайти товар"
-        className={cn(FIELD_TEXT, 'appearance-none')}
-      />
-    </label>
+    <SearchBox value={search} onChange={setSearch} placeholder="Знайти товар" className={cn('shrink-0', extra)} />
   );
   const nothing = !found.length && <li className="px-3 py-4 text-13 text-ink-secondary">{TEXT.emptyTitle}</li>;
 

@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { Button } from '@/components/ui/Button';
-import { FIELD_BOX, FIELD_TEXT } from '@/components/ui/Field';
 import { ProductPhoto } from '@/components/ui/ProductPhoto';
+import { SearchBox } from '@/components/ui/SearchBox';
 import { TEXT } from '@/config/texts';
 import { cn } from '@/lib/cn';
 import { formatPrice } from '@/lib/format';
@@ -55,17 +55,12 @@ export function AddProductWindow({ isOpen, onClose, products, usedIds, onDone }:
         </>
       }
     >
-      <label className={cn(FIELD_BOX, 'shrink-0 lg:!h-[38px]')}>
-        <Icon name="search" size={16} className="text-ink-secondary" />
-        <input
-          type="search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Назва або код товару"
-          aria-label="Назва або код товару"
-          className={cn(FIELD_TEXT, 'appearance-none')}
-        />
-      </label>
+      <SearchBox
+        value={search}
+        onChange={setSearch}
+        placeholder="Назва або код товару"
+        className="shrink-0 lg:!h-[38px]"
+      />
       <ul className="add-product__list -mx-5 -mb-4 lg:mt-0.5">
         {found.map((product) => {
           const isAdded = usedIds.includes(product.id) || added.includes(product);

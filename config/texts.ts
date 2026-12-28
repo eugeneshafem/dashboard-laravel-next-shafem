@@ -17,6 +17,7 @@ export const TEXT = {
   show: 'Показати',
   bulkActions: 'Масові дії',
   selectAll: 'Вибрати всі',
+  clearSearch: 'Очистити пошук',
   clearSelection: 'Зняти вибір',
   rows: 'Рядків',
   prev: 'Назад',

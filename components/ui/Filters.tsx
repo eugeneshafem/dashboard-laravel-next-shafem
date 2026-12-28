@@ -6,9 +6,9 @@ import { SETTINGS } from '@/config/settings';
 import { TEXT } from '@/config/texts';
 import { cn } from '@/lib/cn';
 import { Button } from './Button';
-import { FIELD_TEXT } from './Field';
 import { OptionList, PANEL, type Option } from './OptionList';
 import { Popover, type TriggerProps } from './Popover';
+import { SearchBox } from './SearchBox';
 
 type SearchFieldProps = {
   value: string;
@@ -17,7 +17,7 @@ type SearchFieldProps = {
   className?: string;
 };
 
-/** Search above a table. Reports the value after a short pause in typing. */
+/** Search above a table. Reports the value after a short pause in typing, an empty field at once. */
 export function SearchField({ value, onChange, placeholder, className }: SearchFieldProps) {
   const [text, setText] = useState(value);
   const [applied, setApplied] = useState(value);
@@ -33,21 +33,17 @@ export function SearchField({ value, onChange, placeholder, className }: SearchF
   function handleChange(next: string) {
     setText(next);
     window.clearTimeout(timer.current);
+    if (!next) return onChange('');
     timer.current = window.setTimeout(() => onChange(next.trim()), SETTINGS.searchDelay);
   }
 
   return (
-    <label className={cn('search-field field flex h-[38px] items-center gap-2.5 px-[13px] max-lg:h-11', className)}>
-      <Icon name="search" size={16} className="text-ink-secondary" />
-      <input
-        type="search"
-        value={text}
-        placeholder={placeholder}
-        aria-label={placeholder}
-        onChange={(event) => handleChange(event.target.value)}
-        className={cn(FIELD_TEXT, 'appearance-none text-ellipsis')}
-      />
-    </label>
+    <SearchBox
+      value={text}
+      onChange={handleChange}
+      placeholder={placeholder}
+      className={cn('search-field !h-[38px] max-lg:!h-11', className)}
+    />
   );
 }
 

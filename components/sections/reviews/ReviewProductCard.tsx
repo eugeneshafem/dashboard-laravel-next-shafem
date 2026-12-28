@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Card } from '@/components/ui/Card';
-import { TextField } from '@/components/ui/Field';
+import { FieldFrame } from '@/components/ui/Field';
 import { IconButton } from '@/components/ui/IconButton';
 import { PANEL } from '@/components/ui/OptionList';
 import { ProductPhoto } from '@/components/ui/ProductPhoto';
+import { SearchBox } from '@/components/ui/SearchBox';
 import { TEXT } from '@/config/texts';
 import { cn } from '@/lib/cn';
 import type { ReviewProduct } from '@/types/reviews';
@@ -22,6 +23,7 @@ type ReviewProductCardProps = {
 const MAX_FOUND = 20;
 
 export function ReviewProductCard({ products, productId, onChange, error, className }: ReviewProductCardProps) {
+  const errorId = useId();
   const [search, setSearch] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const product = products.find(({ id }) => id === productId);
@@ -48,19 +50,18 @@ export function ReviewProductCard({ products, productId, onChange, error, classN
           onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setIsOpen(false)}
           onKeyDown={(event) => event.key === 'Escape' && setIsOpen(false)}
         >
-          <TextField
-            type="search"
-            icon="search"
-            aria-label="Знайти товар"
-            placeholder="Знайти товар"
-            value={search}
-            error={error}
-            onChange={(event) => {
-              setSearch(event.target.value);
-              setIsOpen(true);
-            }}
-            inputClassName="appearance-none"
-          />
+          <FieldFrame error={error} errorId={errorId}>
+            <SearchBox
+              value={search}
+              onChange={(text) => {
+                setSearch(text);
+                setIsOpen(true);
+              }}
+              placeholder="Знайти товар"
+              isInvalid={Boolean(error)}
+              errorId={errorId}
+            />
+          </FieldFrame>
           {isOpen && (
             <ul
               className={cn(

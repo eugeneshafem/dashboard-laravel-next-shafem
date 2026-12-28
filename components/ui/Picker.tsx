@@ -11,6 +11,7 @@ import { Checkbox } from './Checkbox';
 import { FIELD_BOX, FIELD_TEXT } from './Field';
 import { OptionDot, PANEL, type Option } from './OptionList';
 import { Popover } from './Popover';
+import { SearchBox } from './SearchBox';
 
 export type PickerOption = Option & {
   /** Already in the form: grey row with «Додано». */
@@ -42,17 +43,12 @@ function PickerRows({ options, value, onSelect, hasSearch, chosen, look }: Picke
   return (
     <>
       {hasSearch && (
-        <label className={cn(FIELD_BOX, 'shrink-0', isMenu && 'mb-0.5 !h-9')}>
-          <Icon name="search" size={16} className="text-ink-secondary" />
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Знайти"
-            aria-label="Знайти"
-            className={cn(FIELD_TEXT, 'appearance-none')}
-          />
-        </label>
+        <SearchBox
+          value={search}
+          onChange={setSearch}
+          placeholder="Знайти"
+          className={cn('shrink-0', isMenu && 'mb-0.5 !h-9')}
+        />
       )}
       <ul className={cn(isMenu && 'flex max-h-[min(300px,45dvh)] flex-col gap-0.5 overflow-y-auto')}>
         {found.map((option) => {

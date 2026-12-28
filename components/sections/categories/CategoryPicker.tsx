@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { Checkbox } from '@/components/ui/Checkbox';
-import { FIELD_BOX, FIELD_TEXT } from '@/components/ui/Field';
+import { SearchBox } from '@/components/ui/SearchBox';
 import { TEXT } from '@/config/texts';
 import { cn } from '@/lib/cn';
 import { flattenTree } from '@/lib/categoryTree';
@@ -120,17 +120,12 @@ export function CategoryPicker({
         look === 'tags' && 'max-lg:gap-[7px]',
       )}
     >
-      <label className={cn(FIELD_BOX, 'shrink-0', look === 'menu' && '!h-9')}>
-        <Icon name="search" size={16} className="text-ink-secondary" />
-        <input
-          type="search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder={searchLabel}
-          aria-label={searchLabel}
-          className={cn(FIELD_TEXT, 'appearance-none')}
-        />
-      </label>
+      <SearchBox
+        value={search}
+        onChange={setSearch}
+        placeholder={searchLabel}
+        className={cn('shrink-0', look === 'menu' && '!h-9')}
+      />
       <ul
         className={cn(
           look === 'menu' && 'max-h-[min(420px,55dvh)] overflow-y-auto',
