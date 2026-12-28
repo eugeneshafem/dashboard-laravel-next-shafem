@@ -1,17 +1,19 @@
 'use client';
 
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { cn } from '@/lib/cn';
 
 type CheckboxProps = Omit<ComponentProps<'input'>, 'type' | 'children'> & {
   /** Part of the group is selected. */
   isMixed?: boolean;
+  /** Shift of the box in a tree. */
+  boxStyle?: CSSProperties;
   children?: ReactNode;
 };
 
 /** Without a visible caption pass aria-label. */
-export function Checkbox({ isMixed = false, children, className, ...input }: CheckboxProps) {
+export function Checkbox({ isMixed = false, boxStyle, children, className, ...input }: CheckboxProps) {
   return (
     <label
       className={cn(
@@ -19,7 +21,7 @@ export function Checkbox({ isMixed = false, children, className, ...input }: Che
         className,
       )}
     >
-      <span className="relative flex shrink-0">
+      <span className="relative flex shrink-0" style={boxStyle}>
         {/* Bigger touch area than the box itself */}
         <span className="absolute -inset-2.5" />
         <input

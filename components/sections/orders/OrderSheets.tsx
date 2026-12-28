@@ -1,28 +1,20 @@
 'use client';
 
-import { useState } from 'react';
-import { Icon } from '@/components/icons/Icon';
 import { BottomSheet } from '@/components/ui/BottomSheet';
-import { Button } from '@/components/ui/Button';
-import { FIELD_BOX, FieldFrame } from '@/components/ui/Field';
+import { FilterSheet, type SheetFilter } from '@/components/ui/FilterSheet';
 import type { Option } from '@/components/ui/OptionList';
 import { SheetActions, SheetOptions } from '@/components/ui/SheetList';
 import { TEXT } from '@/config/texts';
-import { cn } from '@/lib/cn';
 
 export type OrderSheet =
-  | { name: 'filters' | 'period' | 'bulk' | 'stickers' | 'status' }
-  | { name: 'filter'; key: string }
-  | { name: 'order-status'; id: string };
-
-type Filter = { key: string; title: string; options: Option[]; value: string };
+  { name: 'filters' | 'period' | 'bulk' | 'stickers' | 'status' } | { name: 'order-status'; id: string };
 
 type OrderSheetsProps = {
   sheet: OrderSheet | null;
   onOpen: (sheet: OrderSheet | null) => void;
   selectedCount: number;
   found: number;
-  filters: Filter[];
+  filters: SheetFilter[];
   onFilter: (values: Record<string, string | null>) => void;
   statuses: Option[];
   statusOf: (id: string) => string | undefined;
@@ -36,10 +28,8 @@ type OrderSheetsProps = {
 /** Bottom panels of the orders list on a phone. */
 export function OrderSheets(props: OrderSheetsProps) {
   const { sheet, onOpen, filters, onFilter, statuses } = props;
-  const [draft, setDraft] = useState('');
   const close = () => onOpen(null);
   const isOneOf = (...names: OrderSheet['name'][]) => sheet !== null && names.includes(sheet.name);
-  const filter = sheet?.name === 'filter' ? filters.find((item) => item.key === sheet.key) : undefined;
   const orderId = sheet?.name === 'order-status' ? sheet.id : undefined;
 
   const bulkTitles = {
@@ -51,63 +41,13 @@ export function OrderSheets(props: OrderSheetsProps) {
 
   return (
     <>
-      <BottomSheet
-        isOpen={isOneOf('filters', 'filter')}
+      <FilterSheet
+        isOpen={isOneOf('filters')}
         onClose={close}
-        title={filter?.title ?? TEXT.filters}
-        actions={
-          filter ? (
-            <>
-              <Button variant="secondary" onClick={() => onOpen({ name: 'filters' })}>
-                Назад
-              </Button>
-              <Button
-                onClick={() => {
-                  onFilter({ [filter.key]: draft });
-                  onOpen({ name: 'filters' });
-                }}
-              >
-                {TEXT.apply}
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button
-                variant="secondary"
-                onClick={() => onFilter(Object.fromEntries(filters.map(({ key }) => [key, null])))}
-              >
-                {TEXT.reset}
-              </Button>
-              <Button onClick={close}>{`${TEXT.show} ${props.found}`}</Button>
-            </>
-          )
-        }
-      >
-        {filter ? (
-          <SheetOptions
-            options={filter.options.map(({ value, label }) => ({ value, label }))}
-            value={draft}
-            onSelect={setDraft}
-          />
-        ) : (
-          filters.map((item) => (
-            <FieldFrame key={item.key} label={item.title} htmlFor={`filter-${item.key}`}>
-              <button
-                id={`filter-${item.key}`}
-                type="button"
-                onClick={() => {
-                  setDraft(item.value);
-                  onOpen({ name: 'filter', key: item.key });
-                }}
-                className={cn(FIELD_BOX, 'text-left text-15')}
-              >
-                <span className="grow">{item.options.find((option) => option.value === item.value)?.label}</span>
-                <Icon name="chevronDown" stroke={1.5} className="text-ink-secondary" />
-              </button>
-            </FieldFrame>
-          ))
-        )}
-      </BottomSheet>
+        filters={filters}
+        found={props.found}
+        onFilter={onFilter}
+      />
 
       <BottomSheet isOpen={isOneOf('bulk', 'stickers', 'status')} onClose={close} title={bulkTitle}>
         {sheet?.name === 'bulk' && (

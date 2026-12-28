@@ -41,7 +41,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <Sidebar counters={counters} />
             <div className="flex min-w-0 grow flex-col">
               <Header user={user} />
-              <main className="main flex grow flex-col gap-[18px] p-6 max-lg:gap-3.5 max-lg:px-4 max-lg:pb-7 max-lg:pt-5">
+              <main className="main flex grow flex-col gap-[18px] p-6 lg:has-[.page-head--tight]:gap-5 max-lg:gap-3.5 max-lg:px-4 max-lg:pb-7 max-lg:pt-5">
                 {children}
               </main>
             </div>

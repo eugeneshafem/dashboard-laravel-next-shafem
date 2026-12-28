@@ -40,20 +40,27 @@ type PageHeadProps = {
   text?: ReactNode;
   /** The text is also in the phone design. */
   hasMobileText?: boolean;
+  /** Catalogue pages: smaller line heights of the crumbs and the heading. */
+  isTight?: boolean;
   /** Buttons on the right. */
   actions?: ReactNode;
   className?: string;
 };
 
 /** Top of a section page. The phone design shows only the heading. */
-export function PageHead({ crumbs, title, text, hasMobileText, actions, className }: PageHeadProps) {
+export function PageHead({ crumbs, title, text, hasMobileText, isTight, actions, className }: PageHeadProps) {
   return (
-    <div className={cn('page-head flex items-center justify-between gap-6', className)}>
+    <div className={cn('page-head flex items-center justify-between gap-6', isTight && 'page-head--tight', className)}>
       <div className={cn('flex min-w-0 flex-col gap-[5px]', hasMobileText && 'max-lg:gap-3.5')}>
-        <div className="max-lg:hidden">
+        <div className={cn('max-lg:hidden', isTight && '[&_ol]:leading-[16px]')}>
           <Breadcrumbs items={crumbs} />
         </div>
-        <h1 className="text-24 font-bold leading-[34px] tracking-[-0.02em] max-lg:leading-[29px] max-lg:tracking-normal">
+        <h1
+          className={cn(
+            'text-24 font-bold max-lg:leading-[29px] max-lg:tracking-normal',
+            isTight ? 'leading-[29px] tracking-[-0.01em]' : 'leading-[34px] tracking-[-0.02em]',
+          )}
+        >
           {title}
         </h1>
         {text && (

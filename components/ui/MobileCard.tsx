@@ -14,6 +14,8 @@ type MobileCardProps = {
   /** Status in the top right corner. */
   status?: ReactNode;
   note?: ReactNode;
+  /** Picture on the left: the title takes two lines, the note and the mark stand under it. */
+  photo?: ReactNode;
   isSelected?: boolean;
   onSelect?: () => void;
   /** isStacked: a long value under the caption. */
@@ -32,6 +34,7 @@ export function MobileCard({
   mark,
   status,
   note,
+  photo,
   isSelected,
   onSelect,
   rows,
@@ -47,15 +50,36 @@ export function MobileCard({
         className,
       )}
     >
-      <div className={cn('flex items-center gap-2.5', !note && 'pb-3')}>
-        {onSelect && <Checkbox aria-label={`Вибрати ${title}`} checked={isSelected ?? false} onChange={onSelect} />}
-        <div className="flex min-w-0 grow items-center gap-2">
-          <h2 className="min-w-0 truncate text-16 font-semibold leading-[20px]">{heading ?? title}</h2>
-          {mark}
+      {photo && (
+        <div className="flex gap-3 pb-3">
+          {onSelect && (
+            <Checkbox
+              aria-label={`Вибрати ${title}`}
+              checked={isSelected ?? false}
+              onChange={onSelect}
+              className="self-start"
+            />
+          )}
+          {photo}
+          <div className="flex min-w-0 grow flex-col items-start gap-1">
+            <h2 className="text-15 font-semibold leading-[18px] [overflow-wrap:anywhere]">{heading ?? title}</h2>
+            {note && <p className="text-13 leading-[16px] text-ink-secondary">{note}</p>}
+            {mark}
+          </div>
+          {status}
         </div>
-        {status}
-      </div>
-      {note && <p className="pb-3 pt-1 text-13 leading-[16px] text-ink-medium">{note}</p>}
+      )}
+      {!photo && (
+        <div className={cn('flex items-center gap-2.5', !note && 'pb-3')}>
+          {onSelect && <Checkbox aria-label={`Вибрати ${title}`} checked={isSelected ?? false} onChange={onSelect} />}
+          <div className="flex min-w-0 grow items-center gap-2">
+            <h2 className="min-w-0 truncate text-16 font-semibold leading-[20px]">{heading ?? title}</h2>
+            {mark}
+          </div>
+          {status}
+        </div>
+      )}
+      {note && !photo && <p className="pb-3 pt-1 text-13 leading-[16px] text-ink-medium">{note}</p>}
       <dl>
         {rows.map((row) => (
           <div
@@ -76,7 +100,7 @@ export function MobileCard({
         ))}
       </dl>
       {details}
-      {actions && <div className="flex gap-2 border-t border-line pt-3">{actions}</div>}
+      {actions && <div className="flex items-center gap-2 border-t border-line pt-3">{actions}</div>}
     </article>
   );
 }

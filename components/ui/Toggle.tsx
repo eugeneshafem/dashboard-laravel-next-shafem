@@ -25,7 +25,7 @@ export function Toggle({ isOn, onChange, label, text, ariaLabel, disabled }: Tog
       disabled={disabled}
       onClick={() => onChange(!isOn)}
       className={cn(
-        'toggle relative h-5 w-9 shrink-0 rounded-10 p-0.5 before:absolute before:-inset-2.5 disabled:opacity-50',
+        'toggle relative block h-5 w-9 shrink-0 rounded-10 p-0.5 before:absolute before:-inset-2.5 disabled:opacity-50',
         isOn ? 'bg-accent' : 'bg-line-check',
       )}
     >
