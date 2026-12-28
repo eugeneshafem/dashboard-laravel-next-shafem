@@ -18,6 +18,7 @@ const TONES = {
   neutral: 'bg-surface-switch text-ink',
   quiet: 'bg-surface-switch text-ink-medium max-lg:text-ink',
   info: 'bg-info-bg text-info',
+  error: 'bg-danger-light text-danger',
   accent: 'bg-accent-light text-accent-text',
   draft: 'border border-draft-line bg-draft-bg text-draft',
 };

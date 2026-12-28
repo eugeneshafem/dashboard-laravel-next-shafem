@@ -21,7 +21,11 @@ type DataTableProps<Row> = {
   /** Address of the same page with another sorting. */
   sortHref?: (key: string) => string;
   /** Content under an opened row. */
-  expanded?: { ids: ReadonlySet<string>; render: (row: Row) => ReactNode };
+  expanded?: {
+    ids: ReadonlySet<string>;
+    render: (row: Row) => ReactNode;
+    /** The row itself keeps its colour. */ isRowPlain?: boolean;
+  };
   /** The same row on a phone. */
   card: (row: Row) => ReactNode;
   /** Shown instead of the rows when there are none. */
@@ -181,7 +185,7 @@ export function DataTable<Row>({
                         '[&:not(:last-child)>td]:border-b [&>td]:border-line',
                         isSelected || isMarked?.(row)
                           ? 'bg-row-selected'
-                          : isExpanded
+                          : isExpanded && !expanded?.isRowPlain
                             ? 'bg-row-expanded'
                             : 'bg-surface-table hover:bg-row-hover',
                       )}

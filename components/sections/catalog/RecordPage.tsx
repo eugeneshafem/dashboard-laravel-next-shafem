@@ -11,7 +11,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { LanguageTabs } from '@/components/ui/Tabs';
 import { useToast } from '@/components/ui/Toasts';
 import { TEXT } from '@/config/texts';
-import type { RecordState } from '@/hooks/useRecordForm';
+import { nameOf, type RecordState } from '@/hooks/useRecordForm';
 import { pageCrumbs } from '@/lib/menu';
 import type { Language } from '@/types/language';
 import { CopyWindow } from './CopyWindow';
@@ -38,7 +38,10 @@ type RecordPageProps = {
   isCopy?: boolean;
   words: PageWords;
   state: RecordState;
-  translated: Language[];
+  /** Without it the record has no translations. */
+  translated?: Language[];
+  /** Visible heading on a phone. */
+  hasMobileTitle?: boolean;
   /** Checks and stores the form. false: there are errors. */
   onSave: () => boolean;
   removeText?: string;
@@ -53,6 +56,7 @@ export function RecordPage({
   words,
   state,
   translated,
+  hasMobileTitle,
   onSave,
   removeText,
   children,
@@ -61,7 +65,7 @@ export function RecordPage({
   const showToast = useToast();
   const [opened, setOpened] = useState<'remove' | 'copy'>();
   const close = () => setOpened(undefined);
-  const name = state.saved.name.uk;
+  const name = nameOf(state.saved);
 
   useEffect(() => {
     if (isCopy && words.copied) showToast(words.copied);
@@ -104,6 +108,7 @@ export function RecordPage({
       <EditHead
         crumbs={pageCrumbs(list, name || words.create)}
         backHref={list}
+        hasMobileTitle={hasMobileTitle}
         mobileActions={canCopy && <IconButton icon="copy" iconSize={18} label="Дублювати" onClick={duplicate} />}
         actions={
           <>
@@ -112,7 +117,7 @@ export function RecordPage({
           </>
         }
       />
-      <LanguageTabs value={state.language} onChange={state.setLanguage} translated={translated} />
+      {translated && <LanguageTabs value={state.language} onChange={state.setLanguage} translated={translated} />}
       {children}
       <BottomBar>
         <div className="flex grow gap-2.5 [&>*]:flex-1">{buttons}</div>

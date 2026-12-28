@@ -69,6 +69,9 @@ tailwind.config.ts   цвета, размеры, тени
 | `/products/options/profile-color` | опция: вид на сайте, значения с цветами | `sections/options/OptionEditor.tsx` |
 | `/products/brands/aqualine` | бренд: описание, SEO, логотип | `sections/brands/BrandEditor.tsx` |
 | `/products/filters` | фильтры каталога и синхронизация | `sections/filters/FiltersTable.tsx` |
+| `/products/reviews` | отзывы: раскрытие строки, смена статуса, фильтр по оценке и дате | `sections/reviews/ReviewsTable.tsx` |
+| `/products/reviews/208`, `/products/reviews/new` | отзыв: оценка, фото, ответ магазина; новый отзыв с поиском товара | `sections/reviews/ReviewEditor.tsx` |
+| `/products/import-export`, `?tab=journal` | выгрузка и загрузка Excel (пока заглушка), журнал | `sections/import` |
 | `/products/new`, `/products/new?copy=AQ-1042` | новый товар и копия | та же форма |
 
 Данные: `data/catalog.ts` (10 товаров из макета, остальные 179 созданы так, чтобы совпали числа в фильтре категорий) и `data/categories.ts`. Дерево категорий читает `lib/categoryTree.ts`, список с галочками — `sections/categories/CategoryPicker.tsx`. Страница товара: `data/product-form.ts` (полностью заполнен AQ-1042), `data/attributes.ts` (характеристики и опции), сборка формы — `lib/productForm.ts`. Рамка страниц категории, характеристики, опции и бренда (языки, копия, удаление, сохранение) — `sections/catalog/RecordPage.tsx`, состояние формы — `hooks/useRecordForm.ts`.
@@ -125,7 +128,7 @@ Push в `main` → Vercel собирает `next build`; тип проекта �
 ## История изменений
 
 - **28.12** — раздел «Заявки з форм»: список, заявка, уведомления.
-- **28.12** — «Товари»: список товаров, страница товара, категории, характеристики, опции, фильтры, бренды.
+- **28.12** — «Товари»: список товаров, страница товара, категории, характеристики, опции, фильтры, бренды, отзывы, импорт и экспорт.
 - **28.12** — раздел «Замовлення»: список, заказ, пакеты ТТН, статусы, уведомления.
 - **28.12** — основа: тема, общие компоненты, шапка, меню, адреса всех страниц.
 

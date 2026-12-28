@@ -23,6 +23,10 @@ const EXTRA: string[] = [
   '/products/options/glass',
   '/products/brands/aqualine',
   '/products/brands/vannero',
+  '/products/reviews/208',
+  '/products/reviews/207',
+  '/products/reviews/new?copy=208',
+  '/products/import-export?tab=journal',
 ];
 
 function walk(dir: string): string[] {

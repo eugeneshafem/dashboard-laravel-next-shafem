@@ -27,6 +27,7 @@ const config: Config = {
         row: { hover: '#F3F6F7', expanded: '#F1F5F4', selected: '#EAF3EF' },
         line: { DEFAULT: '#DFE4E7', field: '#DDE2E5', check: '#B9C2BF', upload: '#8FA39B' },
         danger: { DEFAULT: '#D90009', hover: '#B80008', light: '#FDE8E8', line: '#F2B8BA' },
+        star: { DEFAULT: '#F2A100', empty: '#D9DFE1' },
         info: { DEFAULT: '#1F4B99', bg: '#E6EEFB' },
         draft: { DEFAULT: '#7A4B00', bg: '#FFF3D6', line: '#F2D592' },
         focus: '#00A651',

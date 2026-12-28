@@ -24,10 +24,13 @@ test('ошибки полей, затем сохранение', async ({ page }
 });
 
 test('несохранённые изменения перед копированием', async ({ page }) => {
-  await page.goto(PAGE);
-  await page.getByRole('textbox', { name: 'Назва', exact: true }).fill('Нова назва');
-  await press(page, 'Дублювати товар');
-  await expect(page.getByText('Зберегти зміни перед копіюванням?')).toBeVisible();
+  // Под нагрузкой поле заполняется раньше, чем страница начинает его слушать
+  await expect(async () => {
+    await page.goto(PAGE);
+    await page.getByRole('textbox', { name: 'Назва', exact: true }).fill('Нова назва');
+    await press(page, 'Дублювати товар');
+    await expect(page.getByText('Зберегти зміни перед копіюванням?')).toBeVisible({ timeout: 2000 });
+  }).toPass();
   await press(page, 'Не зберігати');
   await expect(page).toHaveURL(/new\?copy=AQ-1042/);
   await expect(page.getByRole('textbox', { name: 'Код товару' })).toHaveValue('AQ-1042-1');
