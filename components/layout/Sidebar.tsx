@@ -15,7 +15,7 @@ import { SubMenuBox } from './SubMenuBox';
 
 type Counters = Record<CounterKey, number>;
 
-/** Side menu of the desktop version: wide with captions or narrow with icons. */
+/** Side menu of the desktop version: wide with captions or narrow with icons. CLIENT: texts are bigger than in the design. */
 export function Sidebar({ counters }: { counters: Counters }) {
   const place = findPlace(usePathname());
   return (
@@ -59,7 +59,7 @@ function Group({ group, hasDivider, place, counters }: GroupProps) {
       {/* CLIENT: a plain caption, the group does not fold */}
       <p
         id={id}
-        className="flex h-[26px] items-center px-3 text-10 font-semibold uppercase tracking-[0.12em] text-nav-label nav-narrow:hidden"
+        className="flex h-[26px] items-center px-3 text-11 font-semibold uppercase tracking-[0.12em] text-nav-label nav-narrow:hidden"
       >
         {group.title}
       </p>
@@ -79,7 +79,7 @@ function Item({ item, place, counter }: ItemProps) {
   const isCurrent = place?.item === item;
   const { isOpen, toggle } = useSubMenu(isCurrent, item.isFolded);
   const className = cn(
-    'sidebar__link fill h-9 w-full items-center gap-3 rounded-8 px-3 text-left text-13 font-medium -outline-offset-2 [--fill:theme(colors.nav.hover)] nav-narrow:mx-auto nav-narrow:h-10 nav-narrow:w-11 nav-narrow:justify-center nav-narrow:px-0',
+    'sidebar__link fill h-9 w-full items-center gap-3 rounded-8 px-3 text-left text-14 font-medium -outline-offset-2 [--fill:theme(colors.nav.hover)] nav-narrow:mx-auto nav-narrow:h-10 nav-narrow:w-11 nav-narrow:justify-center nav-narrow:px-0',
     isCurrent ? 'bg-nav-active text-nav-accent' : 'text-nav-text transition-[color,--fill-o] hover:text-white',
   );
   const content = (
@@ -123,8 +123,8 @@ function Item({ item, place, counter }: ItemProps) {
             />
           </button>
           <SubMenuBox id={id} isOpen={isOpen} className="nav-narrow:hidden">
-            <div className="pb-1.5 pl-3.5 pt-1">
-              <ul className="sub-menu border-l border-nav-branch pl-2.5">
+            <div className="pb-1.5 pl-2.5 pt-1">
+              <ul className="sub-menu border-l border-nav-branch pl-2">
                 {item.children.map((sub) => {
                   const isPage = place?.page === sub;
                   return (
@@ -133,7 +133,7 @@ function Item({ item, place, counter }: ItemProps) {
                         href={sub.href}
                         aria-current={isPage ? 'page' : undefined}
                         className={cn(
-                          'flex h-8 items-center whitespace-nowrap rounded-6 pl-2 text-12.5 font-medium -outline-offset-2',
+                          'flex h-8 items-center whitespace-nowrap rounded-6 pl-2 text-13 font-medium -outline-offset-2',
                           isPage ? 'text-nav-accent' : 'text-nav-text transition-colors hover:text-white',
                         )}
                       >

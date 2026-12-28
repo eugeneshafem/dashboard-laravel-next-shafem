@@ -196,7 +196,7 @@ function MobileItem({ item, place, counter, onNavigate }: MobileItemProps) {
                 onClick={onNavigate}
                 aria-current={place?.page === sub ? 'page' : undefined}
                 className={cn(
-                  'flex h-[38px] items-center text-14 font-medium -outline-offset-2',
+                  'flex h-[38px] items-center text-15 font-medium -outline-offset-2',
                   place?.page === sub ? 'text-nav-accent' : 'text-nav-text',
                 )}
               >
