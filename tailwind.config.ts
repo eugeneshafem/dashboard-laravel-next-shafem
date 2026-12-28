@@ -33,9 +33,10 @@ const config: Config = {
         overlay: { DEFAULT: '#060606', sheet: '#0B0F0D' },
         nav: {
           DEFAULT: '#060606',
-          text: '#A9ADAB',
-          label: '#8D918F',
-          'label-mobile': '#8A9490',
+          // CLIENT: white items and sand group names instead of the grey ones from the design
+          text: '#E1E4E2',
+          note: '#A9ADAB',
+          label: 'rgb(242 213 146 / 0.7)',
           accent: '#1FB56F',
           hover: '#161616',
           active: '#161816',

@@ -14,9 +14,9 @@ export function Brand() {
       <span className="flex flex-col nav-narrow:hidden">
         <span className="flex items-baseline gap-1.5">
           <span className="text-14 font-semibold leading-140 text-white">{SETTINGS.siteName}</span>
-          <span className="text-11 font-medium leading-none text-nav-text">{SETTINGS.version}</span>
+          <span className="text-11 font-medium leading-none text-nav-note">{SETTINGS.version}</span>
         </span>
-        <span className="text-11 leading-[15px] text-nav-text">адмін-панель Next.js</span>
+        <span className="text-11 leading-[15px] text-nav-note">адмін-панель Next.js</span>
       </span>
     </Link>
   );

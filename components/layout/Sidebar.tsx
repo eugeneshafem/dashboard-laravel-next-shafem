@@ -85,7 +85,7 @@ function Item({ item, place, counter }: ItemProps) {
         aria-current={isCurrent && !item.children ? 'page' : undefined}
         className={cn(
           'sidebar__link fill flex h-9 items-center gap-3 rounded-8 px-3 text-13 font-medium -outline-offset-2 [--fill:theme(colors.nav.hover)] nav-narrow:mx-auto nav-narrow:h-10 nav-narrow:w-11 nav-narrow:justify-center nav-narrow:px-0',
-          isCurrent ? 'bg-nav-active text-nav-accent' : 'text-nav-text',
+          isCurrent ? 'bg-nav-active text-nav-accent' : 'text-nav-text transition-[color,--fill-o] hover:text-white',
         )}
       >
         <Icon name={item.icon} />
@@ -107,8 +107,8 @@ function Item({ item, place, counter }: ItemProps) {
                     href={sub.href}
                     aria-current={isPage ? 'page' : undefined}
                     className={cn(
-                      'flex h-8 items-center whitespace-nowrap rounded-6 pl-2 text-12.5 font-medium -outline-offset-2 transition-colors hover:text-white',
-                      isPage ? 'text-white' : 'text-nav-text',
+                      'flex h-8 items-center whitespace-nowrap rounded-6 pl-2 text-12.5 font-medium -outline-offset-2',
+                      isPage ? 'text-nav-accent' : 'text-nav-text transition-colors hover:text-white',
                     )}
                   >
                     {sub.title}

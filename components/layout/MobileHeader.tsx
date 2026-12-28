@@ -73,7 +73,7 @@ function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname
           <div className="flex h-[60px] shrink-0 items-center gap-2.5 pl-2 pr-1">
             <Icon name="logo" />
             <span className="grow">
-              <SiteName versionClass="text-nav-text" />
+              <SiteName versionClass="text-nav-note" />
             </span>
             <button type="button" aria-label={TEXT.close} onClick={close} className={ICON_BUTTON}>
               <Icon name="close" size={22} stroke={1.35} />
@@ -83,7 +83,7 @@ function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname
             <ul>
               {MENU.map((group) => (
                 <li key={group.title}>
-                  <p className="pb-0.5 pl-3.5 pt-2 text-11 font-medium uppercase leading-[13px] text-nav-label-mobile">
+                  <p className="pb-0.5 pl-3.5 pt-2 text-11 font-medium uppercase leading-[13px] text-nav-label">
                     {group.title}
                   </p>
                   <ul>
@@ -119,7 +119,7 @@ function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname
                                     aria-current={place?.page === sub ? 'page' : undefined}
                                     className={cn(
                                       'flex h-[38px] items-center text-14 font-medium -outline-offset-2',
-                                      place?.page === sub ? 'text-white' : 'text-nav-text',
+                                      place?.page === sub ? 'text-nav-accent' : 'text-nav-text',
                                     )}
                                   >
                                     {sub.title}
@@ -140,7 +140,7 @@ function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname
             <Avatar initials={user.initials} className="size-9" />
             <div className="flex grow flex-col gap-0.5">
               <span className="text-14 font-semibold leading-[17px]">{user.name}</span>
-              <span className="text-12 leading-[15px] text-nav-text">{user.role}</span>
+              <span className="text-12 leading-[15px] text-nav-note">{user.role}</span>
             </div>
             <LogoutButton isInMenu />
           </div>
