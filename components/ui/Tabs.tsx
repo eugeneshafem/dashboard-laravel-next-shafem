@@ -10,20 +10,12 @@ export type Tab<Value extends string = string> = { value: Value; label: string }
 
 const TRACK = 'flex gap-[3px] rounded-9 bg-surface-switch p-[3px]';
 
-/** CLIENT: every tab has its plate from the start, pressing changes only the colours. */
+/** CLIENT: every tab has its plate from the start, pressing changes only the colours, the text is never bold. */
 const plate = (isCurrent: boolean) =>
   cn(
-    'flex items-center rounded-7 transition-colors duration-200',
-    isCurrent ? 'bg-white font-semibold text-accent-text' : 'bg-white/50 font-medium text-ink-medium hover:text-ink',
+    'flex items-center rounded-7 font-medium transition-colors duration-200',
+    isCurrent ? 'bg-white text-accent-text' : 'bg-white/50 text-ink-medium hover:text-ink',
   );
-
-function TabName({ children }: { children: string }) {
-  return (
-    <span data-name={children} className="tab-name">
-      {children}
-    </span>
-  );
-}
 
 type UrlTabsProps = {
   /** Key in the address: ?status=new. The first tab has no key. */
@@ -55,7 +47,7 @@ export function UrlTabs({ param, tabs, label, isCompact, isLarge }: UrlTabsProps
               isLarge ? 'h-[34px] text-13 max-lg:!px-2.5' : 'h-[30px] text-12.5',
             )}
           >
-            <TabName>{tab.label}</TabName>
+            {tab.label}
           </UrlLink>
         );
       })}
@@ -101,7 +93,7 @@ export function Switch<Value extends string>({
               size === 'md' ? 'flex-1 px-3 text-13' : 'px-2.5 text-11.5 max-lg:text-13',
             )}
           >
-            <TabName>{tab.label}</TabName>
+            {tab.label}
           </button>
         );
       })}
@@ -145,7 +137,7 @@ export function LanguageTabs({ value, onChange, translated }: LanguageTabsProps)
               translated ? 'px-3 max-lg:px-2.5' : 'px-3.5 max-lg:px-[13px] max-lg:text-13.5',
             )}
           >
-            <TabName>{tab.label}</TabName>
+            {tab.label}
             {translated && (
               <span
                 role="img"

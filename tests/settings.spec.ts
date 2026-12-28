@@ -155,7 +155,10 @@ test('настройки: вкладки не прыгают при перекл
   await page.goto('/settings');
   await page.waitForLoadState('networkidle');
   const tabs = page.getByRole('navigation', { name: 'Розділи налаштувань' }).getByRole('link');
-  const places = () => tabs.evaluateAll((all) => all.map((tab) => JSON.stringify(tab.getBoundingClientRect())));
+  const places = () =>
+    tabs.evaluateAll((all) =>
+      all.map((tab) => JSON.stringify(tab.getBoundingClientRect()) + getComputedStyle(tab).fontWeight),
+    );
   const before = await places();
   for (const name of ['SEO', 'Інтеграції', 'Інше']) {
     await tabs.filter({ hasText: name }).click();

@@ -135,19 +135,6 @@
     rotate: -45deg;
   }
 
-  /* Name of a tab: keeps the place for the bold version, the neighbours do not move. */
-  .tab-name {
-    display: inline-grid;
-    justify-items: center;
-  }
-  .tab-name::after {
-    content: attr(data-name) / '';
-    height: 0;
-    overflow: hidden;
-    visibility: hidden;
-    font-weight: 600;
-  }
-
   /* Text field frame: green while focused, red with an error. */
   .field {
     border-radius: 8px;
