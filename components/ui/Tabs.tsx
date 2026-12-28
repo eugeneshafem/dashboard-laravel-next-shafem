@@ -10,11 +10,11 @@ export type Tab<Value extends string = string> = { value: Value; label: string }
 
 const TRACK = 'flex gap-[3px] rounded-9 bg-surface-switch p-[3px]';
 
-/** CLIENT: every tab has its plate from the start, pressing changes only the colours, the text is never bold. */
+/** CLIENT: every tab has its plate from the start, pressing changes only the colours: light green, never bold. */
 const plate = (isCurrent: boolean) =>
   cn(
     'flex items-center rounded-7 font-medium transition-colors duration-200',
-    isCurrent ? 'bg-white text-accent-text' : 'bg-white/50 text-ink-medium hover:text-ink',
+    isCurrent ? 'bg-accent-light text-accent-text' : 'bg-white/50 text-ink-medium hover:text-ink',
   );
 
 type UrlTabsProps = {
