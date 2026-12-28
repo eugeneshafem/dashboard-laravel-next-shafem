@@ -22,8 +22,8 @@ import { SelectionBar } from '@/components/ui/SelectionBar';
 import { UrlTabs } from '@/components/ui/Tabs';
 import { useToast } from '@/components/ui/Toasts';
 import { Tooltip } from '@/components/ui/Tooltip';
-import { SETTINGS } from '@/config/settings';
 import { TEXT } from '@/config/texts';
+import { usePagedRows } from '@/hooks/usePagedRows';
 import { useSelection } from '@/hooks/useSelection';
 import { useUrlPeriod } from '@/hooks/useUrlPeriod';
 import { useUrlState } from '@/hooks/useUrlState';
@@ -88,7 +88,6 @@ export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
     key: sortKey in SORTS ? sortKey : 'id',
     direction: params.get('dir') === 'asc' ? 'asc' : 'desc',
   };
-  const size = SETTINGS.pageSizes.find((n) => String(n) === params.get('rows')) ?? SETTINGS.pageSizes[0];
   const range = periodRange(period);
   const words = search.toLowerCase();
   const digits = search.replace(/\D/g, '');
@@ -109,9 +108,7 @@ export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
       const diff = x < y ? -1 : x > y ? 1 : 0;
       return sort.direction === 'asc' ? diff : -diff;
     });
-  const last = Math.max(1, Math.ceil(found.length / size));
-  const page = Math.min(last, Math.max(1, Math.trunc(Number(params.get('page'))) || 1));
-  const rows = found.slice((page - 1) * size, page * size);
+  const { rows, pages } = usePagedRows(found);
   const pageIds = rows.map((order) => order.id);
 
   const labelOf = (options: Option[], value: string) => options.find((option) => option.value === value)?.label;
@@ -460,7 +457,7 @@ export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
           );
         }}
       />
-      <Pagination total={found.length} page={page} pageSize={size} selected={selection.count} />
+      <Pagination {...pages} selected={selection.count} />
 
       <SelectionBar count={selection.count} onRemove={() => setRemoving([...selection.ids])} onClear={selection.clear}>
         <Button hasList onClick={openBulk}>

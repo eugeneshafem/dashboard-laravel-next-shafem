@@ -11,7 +11,8 @@ const VARIANTS = {
   /** Action that is not available now. */
   muted: 'bg-surface-switch font-medium text-ink-secondary [--fill:transparent] disabled:!opacity-100',
   danger: 'bg-danger font-semibold text-white [--fill:theme(colors.danger.hover)]',
-  'danger-outline': 'border border-danger-line bg-white font-medium text-danger [--fill:theme(colors.surface.hover)]',
+  'danger-outline':
+    'border border-danger-line bg-white max-lg:border-danger font-medium text-danger [--fill:theme(colors.surface.hover)]',
 };
 
 const SIZES = {

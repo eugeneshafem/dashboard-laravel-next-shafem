@@ -13,5 +13,7 @@ export type Column<Row> = {
   align?: 'left' | 'right';
   /** Stays in place while the rest of the table scrolls sideways. */
   pin?: 'left' | 'right';
+  /** Takes all the free space of a wide screen; width is then the smallest one. */
+  isFluid?: boolean;
   className?: string;
 };

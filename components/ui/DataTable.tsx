@@ -1,14 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { TEXT } from '@/config/texts';
 import type { Selection } from '@/hooks/useSelection';
 import { cn } from '@/lib/cn';
 import type { Column, Sort } from '@/types/table';
 import { Checkbox } from './Checkbox';
-
-const CHECK_WIDTH = 44;
 
 type DataTableProps<Row> = {
   /** Table name for screen readers. */
@@ -30,6 +28,12 @@ type DataTableProps<Row> = {
   empty?: ReactNode;
   /** Row height in px from the design of the page. */
   rowHeight?: number;
+  /** Side padding of 20px instead of 14px before the checkboxes. */
+  isRoomy?: boolean;
+  /** Table inside a card: no frame of its own. */
+  isFlush?: boolean;
+  /** Extra attributes of a row: dragging. */
+  rowProps?: (row: Row) => ComponentProps<'tr'>;
   className?: string;
 };
 
@@ -47,10 +51,13 @@ export function DataTable<Row>({
   card,
   empty,
   rowHeight = 56,
+  isRoomy,
+  isFlush,
+  rowProps,
   className,
 }: DataTableProps<Row>) {
   const scroller = useRef<HTMLDivElement>(null);
-  const checkWidth = selection ? CHECK_WIDTH : 0;
+  const checkWidth = selection ? (isRoomy ? 50 : 44) : 0;
   const minWidth = columns.reduce((sum, column) => sum + column.width, checkWidth);
   const ids = rows.map(rowId);
 
@@ -88,23 +95,30 @@ export function DataTable<Row>({
 
   const pinned = (side: 'left' | 'right') =>
     columns.reduce((sum, column) => sum + (column.pin === side ? column.width : 0), side === 'left' ? checkWidth : 0);
-  const checkClass = cn('w-11 pl-3.5 align-middle', columns[0].pin === 'left' && 'sticky left-0 z-2 bg-inherit');
+  const checkClass = cn(
+    isRoomy ? 'pl-5' : 'pl-3.5',
+    'align-middle',
+    columns[0].pin === 'left' && 'sticky left-0 z-2 bg-inherit',
+  );
 
   if (!rows.length && empty) return <>{empty}</>;
 
   return (
     <div className={cn('data-table', className)}>
       <div
-        className="overflow-hidden rounded-9 border border-line bg-surface-table max-lg:hidden"
+        className={cn(
+          'overflow-hidden border-line bg-surface-table max-lg:hidden',
+          isFlush ? 'rounded-b-12 border-t' : 'rounded-9 border',
+        )}
         style={{ '--pin-left': `${pinned('left')}px`, '--pin-right': `${pinned('right')}px` } as CSSProperties}
       >
         <div ref={scroller} className="table-scroll [container-type:inline-size]">
           <table className="w-full table-fixed border-separate border-spacing-0 text-left" style={{ minWidth }}>
             <caption className="sr-only">{label}</caption>
             <colgroup>
-              {selection && <col style={{ width: CHECK_WIDTH }} />}
+              {selection && <col style={{ width: checkWidth }} />}
               {columns.map((column) => (
-                <col key={column.key} style={{ width: column.width }} />
+                <col key={column.key} style={column.isFluid ? undefined : { width: column.width }} />
               ))}
             </colgroup>
             <thead>
@@ -158,6 +172,7 @@ export function DataTable<Row>({
                 return (
                   <Fragment key={id}>
                     <tr
+                      {...rowProps?.(row)}
                       style={{ height: rowHeight }}
                       className={cn(
                         '[&:not(:last-child)>td]:border-b [&>td]:border-line',
@@ -210,7 +225,7 @@ export function DataTable<Row>({
           </table>
         </div>
       </div>
-      <ul className="flex flex-col gap-3.5 lg:hidden">
+      <ul className={cn('flex flex-col gap-3.5 lg:hidden', isFlush && 'px-4 pb-4 pt-3.5')}>
         {rows.map((row) => (
           <li key={rowId(row)}>{card(row)}</li>
         ))}

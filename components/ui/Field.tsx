@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn';
 
 export const FIELD_BOX = 'field flex h-10 w-full items-center gap-2.5 px-[13px] max-lg:h-11';
 export const FIELD_TEXT =
-  'w-full min-w-0 bg-transparent text-13 text-ink outline-none placeholder:text-ink-secondary placeholder:opacity-100 disabled:text-ink-secondary max-lg:text-16';
+  'w-full min-w-0 bg-transparent text-13 text-ink outline-none placeholder:text-ink-secondary placeholder:opacity-100 disabled:text-ink-secondary max-lg:text-16 max-lg:placeholder:text-15';
 
 type FieldFrameProps = {
   label?: string;
@@ -86,19 +86,29 @@ export function TextField({ label, error, hint, icon, prefix, unit, className, t
   );
 }
 
-type TextAreaProps = ComponentProps<'textarea'> & { label?: string; error?: string };
+type TextAreaProps = ComponentProps<'textarea'> & {
+  label?: string;
+  error?: string;
+  hint?: ReactNode;
+  /** One line that grows with the text. */
+  isAuto?: boolean;
+};
 
-export function TextArea({ label, error, className, ...textarea }: TextAreaProps) {
+export function TextArea({ label, error, hint, isAuto, className, ...textarea }: TextAreaProps) {
   const id = useId();
   return (
-    <FieldFrame label={label} htmlFor={id} error={error} errorId={`${id}-error`} className={className}>
+    <FieldFrame label={label} htmlFor={id} error={error} errorId={`${id}-error`} hint={hint} className={className}>
       <div className="field flex" data-invalid={Boolean(error)} data-disabled={textarea.disabled}>
         <textarea
           id={id}
-          rows={3}
+          rows={isAuto ? 1 : 3}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={cn(FIELD_TEXT, 'min-h-[84px] resize-y px-[13px] py-3 leading-[16px] max-lg:leading-[20px]')}
+          className={cn(
+            FIELD_TEXT,
+            'px-[13px] leading-[16px] max-lg:leading-[20px]',
+            isAuto ? 'resize-none py-[11px] [field-sizing:content]' : 'min-h-[84px] resize-y py-3',
+          )}
           {...textarea}
         />
       </div>

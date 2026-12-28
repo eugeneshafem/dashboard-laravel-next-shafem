@@ -16,6 +16,7 @@ import { formatDay, formatTime, toMoment } from '@/lib/dates';
 import { formatPrice } from '@/lib/format';
 import { pageCrumbs } from '@/lib/menu';
 import { toStatusOptions } from '@/lib/orderOptions';
+import { isEmail } from '@/lib/validate';
 import type { Order, Product } from '@/types/orders';
 import type { Status } from '@/types/statuses';
 import { AddProductWindow } from './AddProductWindow';
@@ -48,7 +49,7 @@ function validate({ buyer, delivery }: Order): Errors {
   const errors: Errors = {};
   if (!buyer.name.trim()) errors.name = 'Вкажіть ім’я та прізвище';
   if (buyer.phone.replace(/\D/g, '').length < 12) errors.phone = 'Вкажіть телефон повністю';
-  if (buyer.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyer.email)) errors.email = 'Перевірте e-mail';
+  if (buyer.email && !isEmail(buyer.email)) errors.email = 'Перевірте e-mail';
   if (!delivery.address.trim()) errors.address = 'Заповніть це поле';
   return errors;
 }

@@ -5,7 +5,8 @@ export type BatchState = 'forming' | 'done' | 'partial' | 'failed';
 export type BatchOrder = {
   id: string;
   buyer: string;
-  state: TtnState | 'failed' | 'queued';
+  /** none: the TTN was deleted. */
+  state: 'created' | 'failed' | 'queued' | 'none';
   number?: string;
   parcel?: TtnState;
   attempts: number;

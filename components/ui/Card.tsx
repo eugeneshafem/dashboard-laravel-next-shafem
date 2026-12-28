@@ -45,12 +45,37 @@ export function DataRows({ rows }: { rows: { label: string; value: ReactNode }[]
   );
 }
 
+type StatCardProps = {
+  label: string;
+  value: ReactNode;
+  note?: ReactNode;
+  size?: 'md' | 'sm';
+  /** Red number: errors. */
+  isAlert?: boolean;
+};
+
 /** Statistics tile with a big number. */
-export function StatCard({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) {
+export function StatCard({ label, value, note, size = 'md', isAlert }: StatCardProps) {
+  const isSmall = size === 'sm';
   return (
-    <div className="stat-card flex flex-col gap-1.5 rounded-12 border border-line bg-white px-5 py-[18px]">
-      <p className="text-13 font-medium leading-[16px] text-ink-medium">{label}</p>
-      <p className="text-30 font-bold leading-[37px]">{value}</p>
+    <div
+      className={cn(
+        'stat-card flex flex-col rounded-12 border border-line bg-white px-5',
+        isSmall ? 'gap-2 py-4 max-lg:gap-1 max-lg:p-3.5' : 'gap-1.5 py-[18px]',
+      )}
+    >
+      <p className={cn('text-13 leading-[16px]', isSmall ? 'text-ink-secondary' : 'font-medium text-ink-medium')}>
+        {label}
+      </p>
+      <p
+        className={cn(
+          'font-bold',
+          isSmall ? 'text-22 leading-[27px]' : 'text-30 leading-[37px]',
+          isAlert && 'text-danger',
+        )}
+      >
+        {value}
+      </p>
       {note && <p className="text-12.5 leading-[15px] text-ink-secondary">{note}</p>}
     </div>
   );

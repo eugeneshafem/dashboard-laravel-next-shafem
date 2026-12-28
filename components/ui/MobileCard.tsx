@@ -21,6 +21,7 @@ type MobileCardProps = {
   details?: ReactNode;
   /** Buttons at the bottom. */
   actions?: ReactNode;
+  className?: string;
 };
 
 /** Table row on a phone. */
@@ -35,15 +36,17 @@ export function MobileCard({
   rows,
   details,
   actions,
+  className,
 }: MobileCardProps) {
   return (
     <article
       className={cn(
         'mobile-card rounded-12 border p-3.5',
         isSelected ? 'border-accent bg-row-selected' : 'border-line bg-white',
+        className,
       )}
     >
-      <div className="flex items-center gap-2.5">
+      <div className={cn('flex items-center gap-2.5', !note && 'pb-3')}>
         {onSelect && <Checkbox aria-label={`Вибрати ${title}`} checked={isSelected ?? false} onChange={onSelect} />}
         <div className="flex min-w-0 grow items-center gap-2">
           <h2 className="min-w-0 truncate text-16 font-semibold leading-[20px]">{heading ?? title}</h2>

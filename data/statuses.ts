@@ -174,3 +174,16 @@ export const STATUSES: Status[] = [
     isLocked: true,
   },
 ];
+
+/** Values of the form «Новий статус». */
+export const NEW_STATUS: Status = {
+  id: 'new',
+  kind: 'order',
+  code: 'new-status',
+  name: { uk: '', ru: '', en: '' },
+  background: '#2F6FDE',
+  color: '#FFFFFF',
+  orders: 0,
+  sendsEmail: true,
+  isLocked: false,
+};

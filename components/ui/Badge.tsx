@@ -12,6 +12,7 @@ const TONES = {
   sent: 'bg-status-sent text-status-sent-text',
   done: 'bg-status-done text-white',
   cancelled: 'bg-danger text-white',
+  forming: 'bg-status-forming text-status-progress-text',
   partial: 'bg-status-partial text-status-partial-text',
   failed: 'bg-status-failed text-status-failed-text',
   neutral: 'bg-surface-switch text-ink',

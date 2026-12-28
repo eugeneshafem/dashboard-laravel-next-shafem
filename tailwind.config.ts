@@ -52,6 +52,7 @@ const config: Config = {
           'new-text': '#241800',
           progress: '#E9EDEF',
           'progress-text': '#1D2422',
+          forming: '#E3E8EB',
           sent: '#CFE8DC',
           'sent-text': '#00522A',
           done: '#06780F',

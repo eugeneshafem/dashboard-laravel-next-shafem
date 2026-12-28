@@ -15,14 +15,16 @@ type UrlTabsProps = {
   param: string;
   tabs: readonly Tab[];
   label: string;
+  /** On a phone takes only the width of the names. */
+  isCompact?: boolean;
 };
 
 /** Tabs above a table. The choice is kept in the address. */
-export function UrlTabs({ param, tabs, label }: UrlTabsProps) {
+export function UrlTabs({ param, tabs, label, isCompact }: UrlTabsProps) {
   const { params, hrefWith } = useUrlState();
   const current = params.get(param) ?? tabs[0].value;
   return (
-    <nav aria-label={label} className={cn(TRACK, 'url-tabs w-fit max-w-full flex-wrap max-lg:w-full')}>
+    <nav aria-label={label} className={cn(TRACK, 'url-tabs w-fit max-w-full flex-wrap', !isCompact && 'max-lg:w-full')}>
       {tabs.map((tab, index) => {
         const isCurrent = tab.value === current;
         return (
@@ -105,7 +107,11 @@ type LanguageTabsProps = {
 /** Content languages of the edit page with the translation state. */
 export function LanguageTabs({ value, onChange, translated }: LanguageTabsProps) {
   return (
-    <div role="group" aria-label="Мова" className={cn(TRACK, 'language-tabs w-fit max-w-full flex-wrap')}>
+    <div
+      role="group"
+      aria-label="Мова"
+      className={cn(TRACK, 'language-tabs w-fit max-w-full flex-wrap', !translated && 'max-lg:w-full')}
+    >
       {LANGUAGES.map((tab) => {
         const isCurrent = tab.value === value;
         const isReady = translated?.includes(tab.value);

@@ -9,3 +9,7 @@ export async function getStatuses(kind: StatusKind): Promise<Status[]> {
 export async function getStatus(id: string): Promise<Status | undefined> {
   return STATUSES.find((status) => status.id === id);
 }
+
+/** ?kind=payment in the address → kind of statuses. */
+export const toStatusKind = (value: string | string[] | undefined): StatusKind =>
+  value === 'payment' || value === 'ttn' ? value : 'order';
