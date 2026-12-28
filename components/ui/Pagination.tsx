@@ -18,7 +18,8 @@ type PaginationProps = {
 };
 
 const SIZES = SETTINGS.pageSizes.map((size) => ({ value: String(size), label: String(size) }));
-const BOX = 'flex h-[34px] items-center justify-center rounded-8 border border-line-field text-13 max-lg:h-11';
+const BOX =
+  'flex h-[34px] items-center justify-center rounded-8 border border-line-field text-13 max-lg:h-11 max-lg:text-14';
 
 /** 1 2 … 25: the first, the last and the neighbours of the current page. */
 function visiblePages(page: number, last: number): (number | 'gap')[] {
@@ -38,7 +39,13 @@ export function Pagination({ total, page, pageSize, selected = 0 }: PaginationPr
 
   const step = (label: string, target: number) =>
     target < 1 || target > last ? (
-      <span aria-disabled="true" className={cn(BOX, 'bg-white px-[13px] font-medium text-ink-muted')}>
+      <span
+        aria-disabled="true"
+        className={cn(
+          BOX,
+          'bg-white px-[13px] font-medium text-ink-muted max-lg:border-transparent max-lg:bg-surface-switch max-lg:text-ink-secondary',
+        )}
+      >
         {label}
       </span>
     ) : (
@@ -52,13 +59,14 @@ export function Pagination({ total, page, pageSize, selected = 0 }: PaginationPr
 
   return (
     <div className="pagination flex flex-wrap items-center justify-between gap-3">
-      <p className="text-13 text-ink-secondary">
+      <p className="text-13 text-ink-secondary max-lg:min-w-0 max-lg:flex-1">
         {selected
           ? `Вибрано ${selected} з ${total}\u00A0\u00A0 · \u00A0\u00A0Показано ${shown}`
           : `Показано ${shown} з ${total}`}
       </p>
-      <div className="flex flex-wrap items-center gap-1.5">
-        <div className="flex items-center gap-[9px] pr-2.5">
+      {/* On a phone the page buttons stand in a row of their own */}
+      <div className="flex flex-wrap items-center gap-1.5 max-lg:contents">
+        <div className="flex items-center gap-[9px] pr-2.5 max-lg:pr-0">
           <span className="text-13 text-ink-secondary">{TEXT.rows}</span>
           <Popover
             label={TEXT.rows}
@@ -91,11 +99,11 @@ export function Pagination({ total, page, pageSize, selected = 0 }: PaginationPr
             )}
           </Popover>
         </div>
-        <nav aria-label="Сторінки" className="flex flex-wrap gap-1.5">
+        <nav aria-label="Сторінки" className="flex flex-wrap gap-1.5 max-lg:w-full max-lg:justify-center">
           {step(TEXT.prev, page - 1)}
           {visiblePages(page, last).map((n, index) =>
             n === 'gap' ? (
-              <span key={`gap-${index}`} className={cn(BOX, 'w-[34px] bg-white font-medium max-lg:w-11')}>
+              <span key={`gap-${index}`} className={cn(BOX, 'w-[34px] bg-white font-medium max-lg:hidden')}>
                 …
               </span>
             ) : (
@@ -106,6 +114,8 @@ export function Pagination({ total, page, pageSize, selected = 0 }: PaginationPr
                 className={cn(
                   BOX,
                   'min-w-[34px] px-1 font-semibold max-lg:min-w-11',
+                  // Otherwise the buttons do not fit in one row; «Назад» leads there anyway
+                  n === page - 1 && n > 1 && 'max-lg:hidden',
                   n === page
                     ? 'border-accent bg-accent text-white'
                     : 'fill bg-white [--fill:theme(colors.surface.hover)]',
