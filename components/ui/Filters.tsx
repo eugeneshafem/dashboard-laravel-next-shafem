@@ -17,7 +17,8 @@ type SearchFieldProps = {
   className?: string;
 };
 
-/** Search above a table. Reports the value after a short pause in typing, an empty field at once. */
+/** Search above a table. Reports the value after a short pause in typing, an empty field at once.
+ * CLIENT: wider on a desktop than in the design (270–300 px). */
 export function SearchField({ value, onChange, placeholder, className }: SearchFieldProps) {
   const [text, setText] = useState(value);
   const [applied, setApplied] = useState(value);
@@ -42,7 +43,10 @@ export function SearchField({ value, onChange, placeholder, className }: SearchF
       value={text}
       onChange={handleChange}
       placeholder={placeholder}
-      className={cn('search-field !h-[38px] max-lg:!h-11', className)}
+      className={cn(
+        'search-field !h-[38px] lg:w-[300px] midlg:w-[340px] xl:w-[380px] xxl:w-[420px] max-lg:!h-11',
+        className,
+      )}
     />
   );
 }

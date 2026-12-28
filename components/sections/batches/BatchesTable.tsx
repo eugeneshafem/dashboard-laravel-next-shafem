@@ -87,12 +87,7 @@ export function BatchesTable({ batches }: { batches: Batch[] }) {
     <>
       <UrlTabs param="state" tabs={TABS} label="Статус пакета" />
       <div className="flex gap-2">
-        <SearchField
-          value={search}
-          onChange={(q) => update({ q })}
-          placeholder={SEARCH}
-          className="lg:w-[300px] max-lg:grow"
-        />
+        <SearchField value={search} onChange={(q) => update({ q })} placeholder={SEARCH} className="max-lg:grow" />
         <div className="max-lg:hidden">
           <PeriodFilter value={period} onChange={setPeriod} />
         </div>

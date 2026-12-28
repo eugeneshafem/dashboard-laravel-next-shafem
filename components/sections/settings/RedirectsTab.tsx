@@ -35,7 +35,7 @@ export function RedirectsTab({ form, change, errors }: SettingsTabProps) {
         value={search}
         onChange={(q) => update({ q })}
         placeholder="Знайти посилання"
-        className="w-[300px] lg:!h-10 max-lg:w-full"
+        className="lg:!h-10 max-lg:w-full"
       />
       {found.length > 0 ? (
         <>

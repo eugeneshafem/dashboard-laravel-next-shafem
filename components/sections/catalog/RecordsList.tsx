@@ -214,7 +214,7 @@ export function RecordsList<Item extends CatalogRecord>({
           value={search}
           onChange={(q) => update({ q })}
           placeholder={words.search}
-          className="w-[300px] max-lg:w-auto max-lg:grow"
+          className="max-lg:grow"
         />
         {filter && (
           <>

@@ -151,12 +151,7 @@ export function RequestsTable({ initialRequests }: { initialRequests: FormReques
     <>
       <UrlTabs isCompact param="status" tabs={TABS} label="Статус заявки" />
       <div className="flex gap-2 lg:mt-0.5">
-        <SearchField
-          value={search}
-          onChange={(q) => update({ q })}
-          placeholder={SEARCH}
-          className="lg:w-[300px] max-lg:grow"
-        />
+        <SearchField value={search} onChange={(q) => update({ q })} placeholder={SEARCH} className="max-lg:grow" />
         <div className="flex gap-2 max-lg:hidden">
           <PeriodFilter value={period} onChange={setPeriod} />
           {selection.count > 0 && <SelectionActions onRemove={removeSelected} onClear={selection.clear} />}

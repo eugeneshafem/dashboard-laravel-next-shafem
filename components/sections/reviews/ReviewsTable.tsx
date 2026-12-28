@@ -209,7 +209,7 @@ export function ReviewsTable({ initialReviews }: { initialReviews: ReviewRow[] }
           value={search}
           onChange={(q) => update({ q })}
           placeholder={isPhone ? 'Товар або покупець' : 'Товар або ім’я покупця'}
-          className="w-[300px] max-lg:w-auto max-lg:grow"
+          className="max-lg:grow"
         />
         <div className="flex gap-2 max-lg:hidden">
           <FilterSelect

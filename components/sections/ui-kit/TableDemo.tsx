@@ -191,12 +191,7 @@ export function TableDemo({ orders }: { orders: DemoOrder[] }) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 max-lg:hidden">
-        <SearchField
-          value={search}
-          onChange={(q) => update({ q })}
-          placeholder="№, покупець, ТТН"
-          className="w-[270px]"
-        />
+        <SearchField value={search} onChange={(q) => update({ q })} placeholder="№, покупець, ТТН" />
         <PeriodFilter value={period} onChange={setPeriod} />
         <FilterSelect
           title="Оплата"

@@ -154,7 +154,7 @@ export function PromoCodesTable({ initialCodes }: { initialCodes: PromoCode[] })
           value={search}
           onChange={(q) => update({ q })}
           placeholder="Код промокоду"
-          className="w-[300px] max-lg:w-auto max-lg:min-w-0 max-lg:grow"
+          className="max-lg:min-w-0 max-lg:grow"
         />
         <div className="flex gap-2 max-lg:hidden">
           <FilterSelect

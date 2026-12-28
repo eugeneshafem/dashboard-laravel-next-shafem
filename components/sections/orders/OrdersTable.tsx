@@ -320,12 +320,7 @@ export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
     <>
       <UrlTabs param="status" tabs={TABS} label="Статус замовлення" />
       <div className="flex flex-wrap items-center gap-2 max-lg:hidden">
-        <SearchField
-          value={search}
-          onChange={(q) => update({ q })}
-          placeholder="№, покупець, телефон або ТТН"
-          className="w-[270px]"
-        />
+        <SearchField value={search} onChange={(q) => update({ q })} placeholder="№, покупець, телефон або ТТН" />
         <FilterSelect
           title="Оплата"
           options={PAYMENTS}

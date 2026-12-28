@@ -184,7 +184,7 @@ export function FiltersTable({ initialFilters, found, categories }: FiltersTable
           value={search}
           onChange={(q) => update({ q })}
           placeholder="Назва фільтра"
-          className="w-[300px] max-lg:w-auto max-lg:grow"
+          className="max-lg:grow"
         />
         <div className="flex gap-2 max-lg:hidden">
           <FilterSelect

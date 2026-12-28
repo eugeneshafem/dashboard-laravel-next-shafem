@@ -210,7 +210,7 @@ export function PostsTable({ initialPosts, tags, authors }: PostsTableProps) {
           value={search}
           onChange={(q) => update({ q })}
           placeholder="Назва статті"
-          className="w-[300px] max-lg:w-auto max-lg:min-w-0 max-lg:grow"
+          className="max-lg:min-w-0 max-lg:grow"
         />
         <div className="flex flex-wrap gap-2 max-lg:hidden">
           <FilterSelect

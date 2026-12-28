@@ -194,12 +194,7 @@ export function CustomersTable({ initialCustomers }: { initialCustomers: Custome
     <>
       <UrlTabs isCompact param="group" tabs={tabs} label="Група покупців" />
       <div className="flex flex-wrap items-center gap-2 max-lg:hidden">
-        <SearchField
-          value={search}
-          onChange={(q) => update({ q })}
-          placeholder="Ім’я, телефон або e-mail"
-          className="w-[300px]"
-        />
+        <SearchField value={search} onChange={(q) => update({ q })} placeholder="Ім’я, телефон або e-mail" />
         <PeriodFilter title={PERIOD} value={period} onChange={setPeriod} />
         {selection.count ? (
           <>

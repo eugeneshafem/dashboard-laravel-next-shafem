@@ -178,7 +178,7 @@ export function PagesTable({ initialPages }: { initialPages: ShopPage[] }) {
           value={search}
           onChange={(q) => update({ q })}
           placeholder="Назва або URL"
-          className="w-[300px] max-lg:w-full"
+          className="max-lg:w-full"
         />
         <div className="flex gap-2 max-lg:hidden">
           {selection.count > 0 && (

@@ -102,7 +102,7 @@ export function SubscribersTable({ initialSubscribers }: { initialSubscribers: S
           value={search}
           onChange={(q) => update({ q })}
           placeholder="Пошук за e-mail"
-          className="w-[300px] max-lg:w-auto max-lg:min-w-0 max-lg:grow"
+          className="max-lg:min-w-0 max-lg:grow"
         />
         <div className="flex gap-2 max-lg:hidden">
           <PeriodFilter value={period} onChange={setPeriod} />

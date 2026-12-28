@@ -347,12 +347,7 @@ export function ProductsTable({ initialProducts, categories }: ProductsTableProp
       />
       <UrlTabs param="status" tabs={TABS} label="Стан товару" />
       <div className="flex flex-wrap items-center gap-2 max-lg:hidden">
-        <SearchField
-          value={search}
-          onChange={(q) => update({ q })}
-          placeholder="Назва або код товару"
-          className="w-[270px]"
-        />
+        <SearchField value={search} onChange={(q) => update({ q })} placeholder="Назва або код товару" />
         <Popover
           kind="dialog"
           label="Категорія"
