@@ -1,0 +1,107 @@
+'use client';
+
+import { useId, useState, type ComponentProps, type ReactNode } from 'react';
+import { Icon } from '@/components/icons/Icon';
+import type { IconName } from '@/components/icons/paths';
+import { cn } from '@/lib/cn';
+
+export const FIELD_BOX = 'field flex h-10 w-full items-center gap-2.5 px-[13px] max-lg:h-11';
+export const FIELD_TEXT =
+  'w-full min-w-0 bg-transparent text-13 text-ink outline-none placeholder:text-ink-secondary placeholder:opacity-100 disabled:text-ink-secondary max-lg:text-16';
+
+type FieldFrameProps = {
+  label?: string;
+  htmlFor?: string;
+  error?: string;
+  errorId?: string;
+  /** Extra line under the field: a hint or a checkbox. */
+  hint?: ReactNode;
+  className?: string;
+  children: ReactNode;
+};
+
+/** Label on top, error text below. */
+export function FieldFrame({ label, htmlFor, error, errorId, hint, className, children }: FieldFrameProps) {
+  return (
+    <div className={cn('field-frame flex min-w-0 flex-col gap-1.5', className)}>
+      {label && (
+        <label htmlFor={htmlFor} className="text-12 font-medium leading-[15px] text-ink-medium max-lg:text-13">
+          {label}
+        </label>
+      )}
+      {children}
+      {error && (
+        <p id={errorId} role="alert" className="text-12 font-medium leading-[15px] text-danger">
+          {error}
+        </p>
+      )}
+      {hint}
+    </div>
+  );
+}
+
+type TextFieldProps = Omit<ComponentProps<'input'>, 'prefix'> & {
+  label?: string;
+  error?: string;
+  hint?: ReactNode;
+  icon?: IconName;
+  /** Grey text before the value: the constant part of an address. */
+  prefix?: string;
+  /** Unit after the value: ₴, %, шт. */
+  unit?: string;
+};
+
+export function TextField({ label, error, hint, icon, prefix, unit, className, type, ...input }: TextFieldProps) {
+  const id = useId();
+  const [isVisible, setIsVisible] = useState(false);
+  const isPassword = type === 'password';
+
+  return (
+    <FieldFrame label={label} htmlFor={id} error={error} errorId={`${id}-error`} hint={hint} className={className}>
+      <div className={FIELD_BOX} data-invalid={Boolean(error)} data-disabled={input.disabled}>
+        {icon && <Icon name={icon} size={16} className="text-ink-secondary" />}
+        {prefix && <span className="shrink-0 text-ink-secondary">{prefix}</span>}
+        <input
+          id={id}
+          type={isPassword && isVisible ? 'text' : type}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className={FIELD_TEXT}
+          {...input}
+        />
+        {unit && <span className="shrink-0 text-ink-secondary">{unit}</span>}
+        {isPassword && (
+          <button
+            type="button"
+            aria-label="Показати пароль"
+            aria-pressed={isVisible}
+            onClick={() => setIsVisible(!isVisible)}
+            className="-m-2 p-2 text-ink-secondary"
+          >
+            <Icon name="eye" />
+          </button>
+        )}
+      </div>
+    </FieldFrame>
+  );
+}
+
+type TextAreaProps = ComponentProps<'textarea'> & { label?: string; error?: string };
+
+export function TextArea({ label, error, className, ...textarea }: TextAreaProps) {
+  const id = useId();
+  return (
+    <FieldFrame label={label} htmlFor={id} error={error} errorId={`${id}-error`} className={className}>
+      <div className="field flex" data-invalid={Boolean(error)} data-disabled={textarea.disabled}>
+        <textarea
+          id={id}
+          rows={3}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className={cn(FIELD_TEXT, 'min-h-[84px] resize-y px-[13px] py-3 leading-[16px] max-lg:leading-[20px]')}
+          {...textarea}
+        />
+      </div>
+    </FieldFrame>
+  );
+}

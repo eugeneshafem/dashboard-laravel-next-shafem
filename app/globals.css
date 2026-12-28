@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Safari animates a registered number smoothly where a direct opacity transition flickers. */
+@property --fill-o {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-size: 13px;
+    line-height: 140%;
+    color: theme('colors.ink.DEFAULT');
+    background-color: theme('colors.surface.DEFAULT');
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  button:not(:disabled),
+  label:has(input:not(:disabled)),
+  [role='option'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid theme('colors.focus');
+    outline-offset: 4px;
+  }
+  input::-webkit-search-cancel-button {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Hover fill as a separate layer: set its colour with [--fill:theme(colors.x)]. */
+  .fill {
+    --fill-o: 0;
+    position: relative;
+    isolation: isolate;
+    transition: --fill-o 300ms;
+  }
+  .fill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--fill);
+    opacity: var(--fill-o);
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .fill:not(:disabled):hover {
+      --fill-o: 1;
+    }
+  }
+
+  /* Text field frame: green while focused, red with an error. */
+  .field {
+    border-radius: 8px;
+    background-color: theme('colors.white');
+    box-shadow: inset 0 0 0 1px var(--field-line, theme('colors.line.field'));
+  }
+  .field:focus-within,
+  .field[data-open='true'] {
+    box-shadow: inset 0 0 0 2px theme('colors.accent.DEFAULT');
+  }
+  .field[data-invalid='true'] {
+    --field-line: theme('colors.danger.DEFAULT');
+  }
+  .field[data-invalid='true']:focus-within {
+    box-shadow: inset 0 0 0 2px theme('colors.danger.DEFAULT');
+  }
+  .field[data-disabled='true'] {
+    background-color: theme('colors.surface.switch');
+  }
+  .field :focus-visible,
+  button.field:focus-visible {
+    outline: none;
+  }
+
+  /* Table: horizontal scroll with pinned edge columns. */
+  .table-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .table-scroll::-webkit-scrollbar {
+    height: 14px;
+  }
+  .table-scroll::-webkit-scrollbar-track {
+    margin-left: calc(var(--pin-left, 0px) + 8px);
+    margin-right: calc(var(--pin-right, 0px) + 8px);
+    border: 4px solid transparent;
+    border-radius: 7px;
+    background-color: theme('colors.surface.switch');
+    background-clip: padding-box;
+  }
+  .table-scroll::-webkit-scrollbar-thumb {
+    border: 4px solid transparent;
+    border-radius: 7px;
+    background-color: theme('colors.scrollbar');
+    background-clip: padding-box;
+  }
+  .table-pin-left::after,
+  .table-pin-right::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms;
+  }
+  .table-pin-left::after {
+    left: 100%;
+    background-image: linear-gradient(to right, rgb(10 15 13 / 0.12), transparent);
+  }
+  .table-pin-right::after {
+    right: 100%;
+    background-image: linear-gradient(to left, rgb(10 15 13 / 0.12), transparent);
+  }
+  [data-scrolled-left='true'] .table-pin-left::after,
+  [data-scrolled-right='true'] .table-pin-right::after {
+    opacity: 1;
+  }
+
+  /* Text typed in the rich editor: its tags come without classes. */
+  .editor-text {
+    line-height: 21px;
+    overflow-wrap: anywhere;
+  }
+  .editor-text ul {
+    list-style: disc;
+    padding-left: 20px;
+  }
+  .editor-text ol {
+    list-style: decimal;
+    padding-left: 20px;
+  }
+  .editor-text blockquote {
+    border-left: 2px solid theme('colors.line.DEFAULT');
+    padding-left: 12px;
+  }
+  .editor-text a {
+    color: theme('colors.accent.text');
+    text-decoration: underline;
+  }
+  .editor-text h2 {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .editor-text h3 {
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+/* The page behind an open window does not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

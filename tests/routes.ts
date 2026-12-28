@@ -1,0 +1,29 @@
+// Список страниц для проверок: все app/**/page.tsx без динамических сегментов ([slug]).
+// Динамические страницы добавлять вручную в EXTRA с реальным адресом.
+import fs from 'fs';
+import path from 'path';
+
+const APP = path.join(__dirname, '..', 'app');
+const EXTRA: string[] = [];
+
+function walk(dir: string): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) return e.name.startsWith('_') ? [] : walk(p);
+    return e.name === 'page.tsx' ? [p] : [];
+  });
+}
+
+export const ROUTES = [
+  ...walk(APP)
+    .map((file) =>
+      path
+        .relative(APP, path.dirname(file))
+        .split(path.sep)
+        .filter((seg) => seg && !/^\(.*\)$/.test(seg)) // (группы) в адрес не входят
+        .join('/'),
+    )
+    .filter((route) => !route.includes('['))
+    .map((route) => `/${route}`),
+  ...EXTRA,
+];

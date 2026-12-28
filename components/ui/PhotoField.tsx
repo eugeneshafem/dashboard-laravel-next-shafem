@@ -1,0 +1,81 @@
+'use client';
+
+import Image from 'next/image';
+import { useRef, type ComponentProps } from 'react';
+import { Icon } from '@/components/icons/Icon';
+import { cn } from '@/lib/cn';
+import { Button } from './Button';
+
+const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+type PhotoFieldProps = {
+  /** Address of the current photo. */
+  src?: string;
+  alt?: string;
+  onSelect: (file: File) => void;
+  onRemove: () => void;
+  className?: string;
+};
+
+/** Photo of a product, category or article: upload by click or by dragging, replace, delete. */
+export function PhotoField({ src, alt = '', onSelect, onRemove, className }: PhotoFieldProps) {
+  const input = useRef<HTMLInputElement>(null);
+
+  function accept(files: FileList | null) {
+    const file = files?.[0];
+    if (file && TYPES.includes(file.type)) onSelect(file);
+  }
+
+  const dropZone: ComponentProps<'div'> = {
+    onDragOver: (event) => event.preventDefault(),
+    onDrop: (event) => {
+      event.preventDefault();
+      accept(event.dataTransfer.files);
+    },
+  };
+
+  return (
+    <div className={cn('photo-field', className)} {...dropZone}>
+      <input
+        ref={input}
+        type="file"
+        accept={TYPES.join(',')}
+        hidden
+        onChange={(event) => {
+          accept(event.target.files);
+          event.target.value = '';
+        }}
+      />
+      {src ? (
+        <div className="flex flex-col gap-3.5">
+          <Image
+            src={src}
+            alt={alt}
+            width={358}
+            height={220}
+            unoptimized={src.startsWith('blob:')}
+            className="h-[220px] w-full rounded-10 object-cover"
+          />
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" icon="upload" onClick={() => input.current?.click()}>
+              Замінити
+            </Button>
+            <Button variant="danger-outline" icon="trash" onClick={onRemove}>
+              Видалити фото
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => input.current?.click()}
+          className="fill flex h-[198px] w-full flex-col items-center justify-center gap-1.5 rounded-8 border border-dashed border-line-upload bg-surface [--fill:theme(colors.surface.hover)]"
+        >
+          <Icon name="uploadPhoto" />
+          <span className="text-13 font-semibold leading-[16px]">Додати фото</span>
+          <span className="text-12 leading-[15px] text-ink-secondary">JPG, PNG, WebP</span>
+        </button>
+      )}
+    </div>
+  );
+}
