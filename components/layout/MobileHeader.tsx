@@ -110,7 +110,8 @@ function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname
             <ul>
               {MENU.map((group) => (
                 <li key={group.title}>
-                  <p className="pb-0.5 pl-3.5 pt-2 text-11 font-medium uppercase leading-[13px] text-nav-label">
+                  {/* CLIENT: 15 px, in the design 11 */}
+                  <p className="pb-1 pl-3.5 pt-3 text-15 font-medium uppercase leading-[18px] text-nav-label">
                     {group.title}
                   </p>
                   <ul>
