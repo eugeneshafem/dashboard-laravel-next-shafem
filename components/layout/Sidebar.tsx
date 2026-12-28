@@ -19,7 +19,7 @@ type Counters = Record<CounterKey, number>;
 export function Sidebar({ counters }: { counters: Counters }) {
   const place = findPlace(usePathname());
   return (
-    <aside className="sidebar sticky top-0 z-100 h-dvh w-64 shrink-0 bg-nav nav-narrow:w-[72px] max-lg:hidden print:hidden">
+    <aside className="sidebar sticky top-0 z-110 h-dvh w-64 shrink-0 bg-nav nav-narrow:w-[72px] max-lg:hidden print:hidden">
       <div className="flex h-full flex-col overflow-y-auto overflow-x-hidden [scrollbar-color:theme(colors.nav.branch)_transparent] [scrollbar-width:thin]">
         <Brand />
         <nav aria-label={TEXT.mainMenu}>
@@ -30,11 +30,11 @@ export function Sidebar({ counters }: { counters: Counters }) {
           </ul>
         </nav>
       </div>
-      {/* CLIENT: bigger than in the design (24 px) */}
+      {/* CLIENT: bigger than in the design (24 px) and in the middle of the top bar */}
       <button
         type="button"
         onClick={toggleNav}
-        className="sidebar__toggle absolute -right-4 top-[74px] flex size-8 items-center justify-center rounded-full border border-line bg-white before:absolute before:-inset-2"
+        className="sidebar__toggle absolute -right-4 top-[15px] flex size-8 items-center justify-center rounded-full border border-line bg-white before:absolute before:-inset-2"
       >
         <Icon name="arrowLeft" size={17} stroke={1.6} className="nav-narrow:rotate-180" />
         <span className="sr-only nav-narrow:hidden">{TEXT.narrowMenu}</span>
