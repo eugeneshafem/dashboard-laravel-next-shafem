@@ -30,12 +30,13 @@ export function Sidebar({ counters }: { counters: Counters }) {
           </ul>
         </nav>
       </div>
+      {/* CLIENT: bigger than in the design (24 px) */}
       <button
         type="button"
         onClick={toggleNav}
-        className="sidebar__toggle absolute -right-3 top-[78px] flex size-6 items-center justify-center rounded-full border border-line bg-white before:absolute before:-inset-2"
+        className="sidebar__toggle absolute -right-4 top-[74px] flex size-8 items-center justify-center rounded-full border border-line bg-white before:absolute before:-inset-2"
       >
-        <Icon name="arrowLeft" size={13} stroke={1.354} className="nav-narrow:rotate-180" />
+        <Icon name="arrowLeft" size={17} stroke={1.6} className="nav-narrow:rotate-180" />
         <span className="sr-only nav-narrow:hidden">{TEXT.narrowMenu}</span>
         <span className="sr-only nav-wide:hidden">{TEXT.wideMenu}</span>
       </button>
@@ -116,8 +117,8 @@ function Item({ item, place, counter }: ItemProps) {
             {content}
             <Icon
               name="chevronDown"
-              size={12}
-              stroke={1}
+              size={16}
+              stroke={1.35}
               className={cn('transition-transform duration-200', isOpen && 'rotate-180')}
             />
           </button>

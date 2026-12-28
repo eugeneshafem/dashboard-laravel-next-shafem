@@ -58,6 +58,7 @@
 - Все переходы через `next/link`. Активный пункт меню — по адресу. Список пунктов — `config/menu.ts`.
 - Вкладки, фильтры, поиск, период, номер страницы — в адресе (`hooks/useUrlState.ts`).
 - Цвета, размеры, радиусы, тени — в `tailwind.config.ts`, точные значения из макета, не на глаз.
+- Мобильная версия: `user-scalable=no` (`maximumScale: 1, userScalable: false` в `viewport`, `app/layout.tsx`) — не убирать.
 - Montserrat с кириллицей через `next/font`, фото через `next/image`, иконки — SVG из макета (`components/icons`), похожими не заменять.
 - Временные данные — типизированные файлы в `data/`, доступ только через функции в `lib/api/` (потом Laravel).
 - Состояния: hover, focus, disabled, ошибка поля, пустая таблица; загрузка, ошибка, «не найдено» — `loading`, `error`, `not-found`.

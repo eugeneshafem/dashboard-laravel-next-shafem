@@ -181,8 +181,8 @@ function MobileItem({ item, place, counter, onNavigate }: MobileItemProps) {
         {content}
         <Icon
           name="chevronDown"
-          size={16}
-          stroke={1.35}
+          size={20}
+          stroke={1.6}
           className={cn('transition-transform duration-200', isOpen && 'rotate-180')}
         />
       </button>
