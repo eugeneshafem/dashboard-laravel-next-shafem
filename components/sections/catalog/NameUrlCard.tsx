@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Card } from '@/components/ui/Card';
 import { TextField } from '@/components/ui/Field';
 import { SETTINGS } from '@/config/settings';
+import { cn } from '@/lib/cn';
 import type { Language } from '@/types/language';
 import type { ByLanguage } from '@/types/product-form';
 
@@ -17,6 +18,8 @@ type NameUrlCardProps = {
   onSlug: (slug: string) => void;
   /** More fields under the first two. */
   children?: ReactNode;
+  /** The address stands under the name on a computer too. */
+  isStacked?: boolean;
   className?: string;
 };
 
@@ -31,6 +34,7 @@ export function NameUrlCard({
   onName,
   onSlug,
   children,
+  isStacked,
   className,
 }: NameUrlCardProps) {
   const address = `${SETTINGS.shopUrl}/${language === 'uk' ? 'ua' : language}/${folder}`;
@@ -42,7 +46,7 @@ export function NameUrlCard({
   };
   return (
     <Card isTight title="Основні дані" className={className}>
-      <div className="grid gap-3.5 lg:grid-cols-2">
+      <div className={cn('grid gap-3.5', !isStacked && 'lg:grid-cols-2')}>
         <TextField
           label="Назва"
           placeholder={placeholder}

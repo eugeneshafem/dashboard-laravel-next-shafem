@@ -94,7 +94,8 @@ type FilterSelectProps<Value extends string> = {
 
 export function FilterSelect<Value extends string>({ title, options, value, onChange }: FilterSelectProps<Value>) {
   const current = options.find((option) => option.value === value) ?? options[0];
-  const caption = current === options[0] ? current.label.toLowerCase() : current.label;
+  // «Усі теги» in the list, «Тег: усі» on the button
+  const caption = current === options[0] ? current.label.toLowerCase().replace(/^усі .+/, 'усі') : current.label;
   return (
     <Popover label={title} trigger={(props) => <FilterButton trigger={props}>{`${title}: ${caption}`}</FilterButton>}>
       {(close) => (

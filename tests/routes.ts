@@ -33,6 +33,11 @@ const EXTRA: string[] = [
   '/orders/10312',
   '/promo-codes/WINTER10',
   '/promo-codes/OPT7',
+  '/blog/23',
+  '/blog/15',
+  '/blog/new?copy=23',
+  '/blog/tags/choice',
+  '/blog/tags/baths',
 ];
 
 function walk(dir: string): string[] {

@@ -22,9 +22,9 @@ type SeoCardProps = {
   onTitle: (value: SeoValue) => void;
   description: SeoValue;
   onDescription: (value: SeoValue) => void;
-  /** Field that fills the Description tag: «Повний опис». */
-  descriptionField: string;
-  /** Only products have a short description. */
+  /** Field that fills the Description tag: «Повний опис». Without it the description is made of the name. */
+  descriptionField?: string;
+  /** Products and articles have a short description. */
   hasShortText?: boolean;
   /** Text editor of the category. */
   children?: ReactNode;
@@ -52,7 +52,11 @@ export function SeoCard({
       <div className="lg:mt-2">
         <SeoTagField
           label="SEO description"
-          tags={[{ key: 'description', label: 'Description', source: `поле «${descriptionField}»` }]}
+          tags={
+            descriptionField
+              ? [{ key: 'description', label: 'Description', source: `поле «${descriptionField}»` }]
+              : TITLE_TAGS.slice(0, 1)
+          }
           value={description}
           onChange={onDescription}
         />

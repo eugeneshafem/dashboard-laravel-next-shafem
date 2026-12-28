@@ -12,6 +12,7 @@ import { useTreeDrag } from '@/hooks/useTreeDrag';
 import { useUrlState } from '@/hooks/useUrlState';
 import { SETTINGS } from '@/config/settings';
 import { flattenTree, moveCategory, removeCategory, removeCategoryText, visibleNodes } from '@/lib/categoryTree';
+import { IN_STATE, stateTabs } from '@/lib/catalogRecord';
 import { patchItem } from '@/lib/list';
 import { pageCrumbs } from '@/lib/menu';
 import type { Category } from '@/types/catalog';
@@ -19,12 +20,6 @@ import { AddCategory, type NewCategory } from './AddCategory';
 import { CategoryRow } from './CategoryRow';
 
 type CategoriesBoardProps = { initialCategories: Category[]; counts: Record<string, number> };
-
-type Test = (category: Category) => boolean;
-const isOn: Test = ({ isActive }) => isActive;
-const isOff: Test = ({ isActive, isDraft }) => !isActive && !isDraft;
-const isDraftOnly: Test = ({ isDraft }) => isDraft;
-const FILTERS: Partial<Record<string, Test>> = { on: isOn, off: isOff, draft: isDraftOnly };
 
 /** Tree of categories and the form that adds one. All changes live until the page is reloaded. */
 export function CategoriesBoard({ initialCategories, counts }: CategoriesBoardProps) {
@@ -37,7 +32,7 @@ export function CategoriesBoard({ initialCategories, counts }: CategoriesBoardPr
   const [removing, setRemoving] = useState<Category>();
   const [isAdding, setIsAdding] = useState(false);
 
-  const filter = FILTERS[params.get('status') ?? ''];
+  const filter = IN_STATE[params.get('status') ?? ''];
   // A filtered list is flat and cannot be sorted: the neighbours are not on the screen
   const nodes = filter
     ? flattenTree(categories).flatMap(({ category }) => (filter(category) ? { category, depth: 0 } : []))
@@ -75,14 +70,6 @@ export function CategoriesBoard({ initialCategories, counts }: CategoriesBoardPr
     showToast(`Категорію «${removing.name.uk}» видалено`);
     setRemoving(undefined);
   }
-
-  const count = (test: Test) => categories.filter(test).length;
-  const tabs = [
-    { value: 'all', label: `Усі (${categories.length})` },
-    { value: 'on', label: `Увімкнені (${count(isOn)})` },
-    { value: 'off', label: `Вимкнені (${count(isOff)})` },
-    { value: 'draft', label: `Чернетки (${count(isDraftOnly)})` },
-  ];
 
   const row = (category: Category, depth: number, isLifted = false) => (
     <CategoryRow
@@ -136,7 +123,7 @@ export function CategoriesBoard({ initialCategories, counts }: CategoriesBoardPr
         <section aria-label="Дерево категорій" className="flex min-w-0 grow flex-col">
           <h2 className="mb-3 mt-[3px] text-15 font-semibold leading-[19px] max-lg:hidden">Дерево категорій</h2>
           <div className="mb-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 max-lg:mb-2.5">
-            <UrlTabs param="status" tabs={tabs} label="Стан категорій" />
+            <UrlTabs param="status" tabs={stateTabs(categories)} label="Стан категорій" />
             {!filter && (
               <div className="flex items-center gap-2 text-13 font-medium text-accent-text max-lg:text-14 max-lg:font-semibold">
                 <FoldLink onClick={() => setClosed(new Set())}>Розгорнути всі</FoldLink>

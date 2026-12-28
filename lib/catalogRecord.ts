@@ -16,6 +16,29 @@ export function copyRecord<Item extends CatalogRecord>(item: Item, all: CatalogR
   return { number, copy: { ...item, id: code, name: { ...item.name, uk: name }, isActive: false } };
 }
 
+type StateTest = (record: Pick<CatalogRecord, 'isActive' | 'isDraft'>) => boolean;
+export const isOff: StateTest = ({ isActive, isDraft }) => !isActive && !isDraft;
+/** Tabs above a list: ?status=on, off or draft. */
+export const IN_STATE: Partial<Record<string, StateTest>> = {
+  on: ({ isActive }) => isActive,
+  off: isOff,
+  draft: ({ isDraft }) => Boolean(isDraft),
+};
+
+/** «Усі (24)», «Увімкнені (20)», «Вимкнені (3)», «Чернетки (1)» */
+export const stateTabs = (records: Pick<CatalogRecord, 'isActive' | 'isDraft'>[], hasDrafts = true) =>
+  [
+    { value: '', label: 'Усі' },
+    { value: 'on', label: 'Увімкнені' },
+    { value: 'off', label: 'Вимкнені' },
+    { value: 'draft', label: 'Чернетки' },
+  ]
+    .filter(({ value }) => hasDrafts || value !== 'draft')
+    .map(({ value, label }) => {
+      const test = IN_STATE[value];
+      return { value, label: `${label} (${test ? records.filter(test).length : records.length})` };
+    });
+
 export const EMPTY_ATTRIBUTE: Attribute = {
   id: '',
   name: { uk: '' },

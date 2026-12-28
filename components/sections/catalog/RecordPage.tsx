@@ -10,6 +10,7 @@ import { EditHead } from '@/components/ui/EditHead';
 import { IconButton } from '@/components/ui/IconButton';
 import { LanguageTabs } from '@/components/ui/Tabs';
 import { useToast } from '@/components/ui/Toasts';
+import { Tooltip } from '@/components/ui/Tooltip';
 import { TEXT } from '@/config/texts';
 import { nameOf, type RecordState } from '@/hooks/useRecordForm';
 import { pageCrumbs } from '@/lib/menu';
@@ -40,6 +41,10 @@ type RecordPageProps = {
   state: RecordState;
   /** Without it the record has no translations. */
   translated?: Language[];
+  /** A long page: the languages stand in line with the buttons, and the line stays on top while scrolling. */
+  isLong?: boolean;
+  /** Page of a saved record in the shop. */
+  shopLink?: { label: string; href: string };
   /** Visible heading on a phone. */
   hasMobileTitle?: boolean;
   /** Checks and stores the form. false: there are errors. */
@@ -56,6 +61,8 @@ export function RecordPage({
   words,
   state,
   translated,
+  isLong,
+  shopLink,
   hasMobileTitle,
   onSave,
   removeText,
@@ -88,6 +95,11 @@ export function RecordPage({
   const duplicate = () => (state.isDirty ? setOpened('copy') : openCopy());
   const canCopy = Boolean(id && words.copied);
 
+  const languages = translated && (
+    <LanguageTabs value={state.language} onChange={state.setLanguage} translated={translated} />
+  );
+  const link = id && shopLink && { ...shopLink, icon: 'link' as const, target: '_blank', rel: 'noopener noreferrer' };
+
   const buttons = (
     <>
       {id ? (
@@ -106,18 +118,32 @@ export function RecordPage({
   return (
     <>
       <EditHead
+        isSticky={isLong}
         crumbs={pageCrumbs(list, name || words.create)}
         backHref={list}
         hasMobileTitle={hasMobileTitle}
-        mobileActions={canCopy && <IconButton icon="copy" iconSize={18} label="Дублювати" onClick={duplicate} />}
+        mobileActions={
+          canCopy && (
+            <>
+              {link && <IconButton {...link} iconSize={18} />}
+              <IconButton icon="copy" iconSize={18} label="Дублювати" onClick={duplicate} />
+            </>
+          )
+        }
         actions={
           <>
+            {isLong && languages}
+            {link && (
+              <Tooltip text={link.label} placement="bottom">
+                <IconButton {...link} title="" />
+              </Tooltip>
+            )}
             {canCopy && <DuplicateButton label="Дублювати" onClick={duplicate} />}
             {buttons}
           </>
         }
       />
-      {translated && <LanguageTabs value={state.language} onChange={state.setLanguage} translated={translated} />}
+      {isLong ? <div className="lg:hidden">{languages}</div> : languages}
       {children}
       <BottomBar>
         <div className="flex grow gap-2.5 [&>*]:flex-1">{buttons}</div>

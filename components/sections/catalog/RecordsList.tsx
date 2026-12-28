@@ -25,7 +25,7 @@ import { useDragSort } from '@/hooks/useDragSort';
 import { useSelection } from '@/hooks/useSelection';
 import { useUrlState } from '@/hooks/useUrlState';
 import { translatedCodes } from '@/lib/catalogOptions';
-import { copyRecord, type CatalogRecord } from '@/lib/catalogRecord';
+import { IN_STATE, copyRecord, isOff, stateTabs, type CatalogRecord } from '@/lib/catalogRecord';
 import { cn } from '@/lib/cn';
 import { moveTo, patchItem } from '@/lib/list';
 import { pageCrumbs } from '@/lib/menu';
@@ -64,15 +64,6 @@ type RecordsListProps<Item extends CatalogRecord> = {
   patchCopy?: (item: Item, number: number) => Partial<Item>;
 };
 
-const isOn = ({ isActive }: CatalogRecord) => isActive;
-const isOff = ({ isActive, isDraft }: CatalogRecord) => !isActive && !isDraft;
-const isDraftOnly = ({ isDraft }: CatalogRecord) => Boolean(isDraft);
-const IN_TAB: Partial<Record<string, (item: CatalogRecord) => boolean>> = {
-  on: isOn,
-  off: isOff,
-  draft: isDraftOnly,
-};
-
 /** List of attributes, options or brands: tabs, search, order by dragging, copies and deletion. */
 export function RecordsList<Item extends CatalogRecord>({
   href,
@@ -99,7 +90,7 @@ export function RecordsList<Item extends CatalogRecord>({
   const sort = useDragSort((id, overId) => setItems((prev) => moveTo(prev, id, overId)));
 
   const search = params.get('q') ?? '';
-  const inTab = IN_TAB[params.get('status') ?? ''];
+  const inTab = IN_STATE[params.get('status') ?? ''];
   const filterValue = (filter && params.get(filter.key)) ?? '';
   const rows = items.filter(
     (item) =>
@@ -109,14 +100,6 @@ export function RecordsList<Item extends CatalogRecord>({
   );
   const ids = rows.map(({ id }) => id);
   const resetFilters = () => update({ q: null, status: null, ...(filter && { [filter.key]: null }) });
-
-  const count = (test: (item: CatalogRecord) => boolean) => items.filter(test).length;
-  const tabs = [
-    { value: '', label: `Усі (${items.length})` },
-    { value: 'on', label: `Увімкнені (${count(isOn)})` },
-    { value: 'off', label: `Вимкнені (${count(isOff)})` },
-    ...(hasDrafts ? [{ value: 'draft', label: `Чернетки (${count(isDraftOnly)})` }] : []),
-  ];
 
   function duplicate() {
     if (!selection.count) return showToast(words.choose, { tone: 'error' });
@@ -225,7 +208,7 @@ export function RecordsList<Item extends CatalogRecord>({
           </>
         }
       />
-      <UrlTabs param="status" tabs={tabs} label="Стан" />
+      <UrlTabs param="status" tabs={stateTabs(items, hasDrafts ?? false)} label="Стан" />
       <div className="flex flex-wrap items-center gap-2">
         <SearchField
           value={search}

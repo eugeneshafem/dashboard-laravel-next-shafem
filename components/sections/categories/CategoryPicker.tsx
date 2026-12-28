@@ -15,8 +15,9 @@ type CategoryPickerProps = {
   onToggle: (id: string) => void;
   /** Number of products next to every name. */
   counts?: Record<string, number>;
-  /** menu: list under a filter; sheet: the same filter on a phone; form: framed list in a window; page: card of an edit page. */
-  look: 'menu' | 'sheet' | 'form' | 'page';
+  /** menu: list under a filter; sheet: the same filter on a phone; form: framed list in a window; page: card of an edit page; tags: the same with lower rows. */
+  look: 'menu' | 'sheet' | 'form' | 'page' | 'tags';
+  searchLabel?: string;
   /** Main category of the product and the button that chooses another one. */
   main?: { id?: string; onChange: (id: string) => void };
 };
@@ -24,7 +25,15 @@ type CategoryPickerProps = {
 const INDENT = 22;
 
 /** Tree of categories with a search. */
-export function CategoryPicker({ categories, chosen, onToggle, counts, look, main }: CategoryPickerProps) {
+export function CategoryPicker({
+  categories,
+  chosen,
+  onToggle,
+  counts,
+  look,
+  searchLabel = 'Знайти категорію',
+  main,
+}: CategoryPickerProps) {
   const [search, setSearch] = useState('');
   const words = search.trim().toLowerCase();
   const nodes = flattenTree(categories).filter(({ category }) => category.name.uk.toLowerCase().includes(words));
@@ -70,6 +79,7 @@ export function CategoryPicker({ categories, chosen, onToggle, counts, look, mai
             look === 'menu' && 'h-[38px] rounded-6 px-2.5 hover:bg-surface-hover',
             look === 'form' && 'h-[34px] max-lg:h-11 max-lg:gap-3',
             look === 'page' && 'h-[34px] min-w-0 max-lg:h-9',
+            look === 'tags' && 'h-8 max-lg:h-[34px]',
           )}
           boxStyle={style}
         >
@@ -107,6 +117,7 @@ export function CategoryPicker({ categories, chosen, onToggle, counts, look, mai
       className={cn(
         'category-picker flex min-h-0 flex-col',
         look === 'form' ? 'gap-[18px] max-lg:gap-3' : look !== 'menu' && 'gap-3.5',
+        look === 'tags' && 'max-lg:gap-[7px]',
       )}
     >
       <label className={cn(FIELD_BOX, 'shrink-0', look === 'menu' && '!h-9')}>
@@ -115,8 +126,8 @@ export function CategoryPicker({ categories, chosen, onToggle, counts, look, mai
           type="search"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder="Знайти категорію"
-          aria-label="Знайти категорію"
+          placeholder={searchLabel}
+          aria-label={searchLabel}
           className={cn(FIELD_TEXT, 'appearance-none')}
         />
       </label>

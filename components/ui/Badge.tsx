@@ -46,7 +46,7 @@ export function Badge({ tone, colors, className, children }: BadgeProps) {
 /** Topic of an article and similar marks. */
 export function Tag({ children }: { children: ReactNode }) {
   return (
-    <span className="tag inline-flex h-[22px] items-center rounded-5 bg-surface-switch px-2 text-11.5 font-medium">
+    <span className="tag inline-flex h-[22px] items-center rounded-5 bg-surface-switch px-2 text-11.5 font-medium max-lg:h-[25px] max-lg:rounded-6 max-lg:text-12 max-lg:font-semibold">
       {children}
     </span>
   );

@@ -69,10 +69,10 @@ export function PhotoField({
             <Image
               src={src!}
               alt={alt}
-              width={358}
+              width={480}
               height={220}
               unoptimized={src!.startsWith('blob:')}
-              className="h-[220px] w-full rounded-10 object-cover"
+              className="h-[220px] w-full rounded-10 object-cover lg:max-w-[480px]"
             />
           )}
           <div className="flex flex-wrap gap-2">

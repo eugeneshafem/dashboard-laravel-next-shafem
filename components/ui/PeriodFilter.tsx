@@ -35,10 +35,15 @@ export function periodRange(period: Period): Required<DateRange> | undefined {
   return { from: period.preset === 'today' ? to : addDays(to, 1 - Number(period.preset)), to };
 }
 
-type PeriodPanelProps = { value: Period; onChange: (value: Period) => void };
+type PeriodPanelProps = {
+  value: Period;
+  onChange: (value: Period) => void;
+  /** Days after today can be chosen: scheduled articles. */
+  hasFuture?: boolean;
+};
 
 /** Ready periods, own dates and the calendar. Used in the filter and in the mobile panel. */
-export function PeriodPanel({ value, onChange }: PeriodPanelProps) {
+export function PeriodPanel({ value, onChange, hasFuture }: PeriodPanelProps) {
   const [range, setRange] = useState<DateRange>('from' in value ? value : {});
   const [hasCalendar, setHasCalendar] = useState('from' in value);
 
@@ -86,7 +91,7 @@ export function PeriodPanel({ value, onChange }: PeriodPanelProps) {
       </div>
       {hasCalendar && (
         <div className={cn(PANEL, 'max-lg:self-center')}>
-          <Calendar value={range} onChange={setRange} max={today()} />
+          <Calendar value={range} onChange={setRange} max={hasFuture ? undefined : today()} />
         </div>
       )}
     </div>
@@ -99,7 +104,7 @@ export const titledPeriod = (title: string, period: Period) => {
   return `${title}: ${label[0].toLowerCase()}${label.slice(1)}`;
 };
 
-export function PeriodFilter({ value, onChange, title }: PeriodPanelProps & { title?: string }) {
+export function PeriodFilter({ value, onChange, title, hasFuture }: PeriodPanelProps & { title?: string }) {
   const label = title ? titledPeriod(title, value) : periodLabel(value);
   return (
     <Popover kind="dialog" label="Період" trigger={(props) => <FilterButton trigger={props}>{label}</FilterButton>}>
@@ -107,6 +112,7 @@ export function PeriodFilter({ value, onChange, title }: PeriodPanelProps & { ti
         <PeriodPanel
           key={JSON.stringify(value)}
           value={value}
+          hasFuture={hasFuture}
           onChange={(next) => {
             onChange(next);
             close();
@@ -126,7 +132,7 @@ const QUICK: Option<PeriodPreset>[] = [
 type PeriodSheetProps = PeriodPanelProps & { isOpen: boolean; onClose: () => void };
 
 /** The same choice on a phone: the panel from the bottom. */
-export function PeriodSheet({ isOpen, onClose, value, onChange }: PeriodSheetProps) {
+export function PeriodSheet({ isOpen, onClose, value, onChange, hasFuture }: PeriodSheetProps) {
   const [draft, setDraft] = useState<Period>(value);
   const [applied, setApplied] = useState(value);
   if (JSON.stringify(applied) !== JSON.stringify(value)) {
@@ -195,7 +201,7 @@ export function PeriodSheet({ isOpen, onClose, value, onChange }: PeriodSheetPro
         key={isOpen ? 'open' : 'closed'}
         size="lg"
         value={shown}
-        max={today()}
+        max={hasFuture ? undefined : today()}
         className="pt-5"
         onChange={({ from, to }) => {
           if (from && to) {
