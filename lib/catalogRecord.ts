@@ -42,7 +42,6 @@ export const stateTabs = (records: Pick<CatalogRecord, 'isActive' | 'isDraft'>[]
 export const EMPTY_ATTRIBUTE: Attribute = {
   id: '',
   name: { uk: '' },
-  type: 'list',
   values: [],
   isActive: true,
   places: ['product', 'filters'],

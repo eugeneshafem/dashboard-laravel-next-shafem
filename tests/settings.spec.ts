@@ -68,6 +68,9 @@ test('настройки: офисы и языки', async ({ page }) => {
   await page.getByLabel('Адреса').last().fill('м. Київ');
   await save(page, page.getByText('Вкажіть назву офісу'));
   await page.getByLabel('Назва офісу').last().fill('Склад');
+  await page.getByLabel('E-mail').last().fill('sklad');
+  await save(page, page.getByText('Перевірте e-mail'));
+  await page.getByLabel('E-mail').last().fill('sklad@example.com');
   await save(page, saved(page));
 });
 

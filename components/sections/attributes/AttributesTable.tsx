@@ -2,9 +2,6 @@
 
 import { RecordsList } from '@/components/sections/catalog/RecordsList';
 import type { Attribute } from '@/types/attributes';
-import { typeLabel } from './attributeTypes';
-
-const type = (attribute: Attribute) => typeLabel(attribute.type);
 
 export function AttributesTable({ initialItems }: { initialItems: Attribute[] }) {
   return (
@@ -26,10 +23,10 @@ export function AttributesTable({ initialItems }: { initialItems: Attribute[] })
         choose: 'Спочатку виберіть характеристики',
       }}
       initialItems={initialItems}
-      columns={[{ key: 'type', title: 'Тип', width: 330, cell: type }]}
+      columns={[]}
       translationWidth={220}
       rowHeight={54}
-      cardRows={(attribute) => [{ label: 'Тип', value: type(attribute) }]}
+      cardRows={() => []}
     />
   );
 }

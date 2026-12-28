@@ -34,6 +34,7 @@ export const SHOP_SETTINGS: SettingsForm = {
       name: text('Київ, шоурум', 'Киев, шоурум'),
       address: text('м. Київ, вул. Прикладна, 12', 'г. Киев, ул. Прикладная, 12'),
       phone: '+380 44 000 12 34',
+      email: 'kyiv@example.com',
       isActive: true,
     },
     {
@@ -41,6 +42,7 @@ export const SHOP_SETTINGS: SettingsForm = {
       name: text('Львів, магазин', 'Львов, магазин'),
       address: text('м. Львів, вул. Зразкова, 5', 'г. Львов, ул. Образцовая, 5'),
       phone: '+380 32 000 12 34',
+      email: 'lviv@example.com',
       isActive: true,
     },
     {
@@ -48,6 +50,7 @@ export const SHOP_SETTINGS: SettingsForm = {
       name: text('Одеса, пункт видачі', 'Одесса, пункт выдачи'),
       address: text('м. Одеса, вул. Тестова, 21', 'г. Одесса, ул. Тестовая, 21'),
       phone: '+380 48 000 12 34',
+      email: 'odesa@example.com',
       isActive: false,
     },
   ],

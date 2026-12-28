@@ -5,7 +5,14 @@ export type ValueRow = { id: string; value: string };
 export type SocialRow = { id: string; network: string; url: string };
 export type HoursRow = { id: string; days: ByLanguage; time: ByLanguage };
 
-export type Office = { id: string; name: ByLanguage; address: ByLanguage; phone: string; isActive: boolean };
+export type Office = {
+  id: string;
+  name: ByLanguage;
+  address: ByLanguage;
+  phone: string;
+  email: string;
+  isActive: boolean;
+};
 
 export type ServiceField = {
   key: string;

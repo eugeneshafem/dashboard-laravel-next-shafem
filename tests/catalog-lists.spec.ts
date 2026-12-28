@@ -73,17 +73,13 @@ test('порядок строк: стрелки и перетаскивание'
   expect(await order()).toEqual(['size', 'height']);
 });
 
-test('характеристика: тип прячет значения, новое значение, ошибка названия', async ({ page }) => {
+test('характеристика: без типа, новое значение, ошибка названия', async ({ page }) => {
   await page.goto('/products/attributes/glass-thickness');
   await page.getByRole('textbox', { name: 'Нове значення' }).fill('10 мм');
   await page.getByRole('button', { name: 'Додати', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Значення: 10 мм' })).toHaveValue('10 мм');
-  await page.getByRole('button', { name: 'Тип', exact: true }).click();
-  await page
-    .getByRole(isPhone(page) ? 'button' : 'option', { name: /^Число/ })
-    .filter({ visible: true })
-    .click();
-  await expect(page.getByRole('textbox', { name: 'Нове значення' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Тип', exact: true })).toHaveCount(0);
+  await expect(page.getByText('У картці в каталозі')).toHaveCount(0);
   const name = page.getByRole('textbox', { name: 'Назва', exact: true });
   await name.fill('');
   await save(page);

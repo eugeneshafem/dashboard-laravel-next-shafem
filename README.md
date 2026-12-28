@@ -65,7 +65,7 @@ tailwind.config.ts   цвета, размеры, тени
 | `/products/categories` | дерево категорий: порядок, вложенность, быстрое добавление | `sections/categories/CategoriesBoard.tsx`, `hooks/useTreeDrag.ts` |
 | `/products/categories/cabins` | категория: тексты, SEO, фото | `sections/categories/CategoryEditor.tsx` |
 | `/products/attributes`, `/products/options`, `/products/brands` | списки: порядок, копии, удаление, фильтры | `sections/catalog/RecordsList.tsx` |
-| `/products/attributes/glass-thickness` | характеристика: тип, значения, где показывать | `sections/attributes/AttributeEditor.tsx` |
+| `/products/attributes/glass-thickness` | характеристика: название, значения, где показывать | `sections/attributes/AttributeEditor.tsx` |
 | `/products/options/profile-color` | опция: вид на сайте, значения с цветами | `sections/options/OptionEditor.tsx` |
 | `/products/brands/aqualine` | бренд: описание, SEO, логотип | `sections/brands/BrandEditor.tsx` |
 | `/products/filters` | фильтры каталога и синхронизация | `sections/filters/FiltersTable.tsx` |
@@ -188,7 +188,9 @@ tailwind.config.ts   цвета, размеры, тени
 - Вкладки: плашка есть у каждой вкладки сразу, при выборе меняется только цвет (текст зелёный, без жирного), ширина и место не меняются (`ui/Tabs.tsx`).
 - «Загальні налаштування»: «SEO» стоит перед «Інтеграції»; на телефоне языки — под вкладками, чтобы вкладки не сдвигались.
 - Вместо инициалов в шапке — логотип в светло-зелёном круге (`layout/Avatar.tsx`), на телефоне он заменяет и чёрный логотип. В списке пользователей кружков с инициалами нет.
-- Роль «Адміністратор» — всегда зелёная плашка. Главный администратор один — Євген Мальцев, удалить его нельзя.
+- Роль «Адміністратор» — всегда зелёная плашка. Главный администратор один — «Шафем адмін», удалить его нельзя.
+- Характеристики: типа нет, у каждой только название и значения; в «Де показувати» нет «У картці в каталозі».
+- «Загальні налаштування» → «Офіси»: у офиса есть e-mail (в макете нет).
 - Коммит и push в `main` делаются сразу после каждой готовой страницы.
 - Боковое меню: фон чёрный, названия групп песочные (`#C69D67`), пункты мягкие белые, активные 2 и 3 уровень зелёные; плашка только у 2 уровня (в макете меню серое). Цвета — `nav` в `tailwind.config.ts`.
 - Масштабирование страницы на телефоне запрещено (`user-scalable=no`), `viewport` в `app/layout.tsx`.

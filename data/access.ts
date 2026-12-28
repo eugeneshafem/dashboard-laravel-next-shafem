@@ -3,16 +3,16 @@ import type { PanelUser, Role } from '@/types/access';
 import type { Author } from '@/types/history';
 
 /** CLIENT: the main administrator. */
-const MAIN: Author = { name: 'Євген Мальцев', gender: 'male' };
+const MAIN: Author = { name: 'Шафем адмін', gender: 'male' };
 
 /** The word TODAY is replaced with the current date in lib/api/access.ts. */
 export const USERS: PanelUser[] = [
   {
     id: '1',
-    firstName: 'Євген',
-    lastName: 'Мальцев',
+    firstName: 'Шафем',
+    lastName: 'адмін',
     gender: 'male',
-    email: 'yevhen.maltsev@example.com',
+    email: 'admin@example.com',
     phone: '+380 67 000 11 20',
     role: 'admin',
     isMain: true,

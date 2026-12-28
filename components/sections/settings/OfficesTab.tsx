@@ -11,7 +11,8 @@ import type { Office } from '@/types/settings';
 import type { SettingsTabProps } from './SettingsEditor';
 import { HEAD_ROW, HIDDEN_LABEL, ROW_CARD, WideCard } from './WideCard';
 
-const GRID = 'lg:grid lg:grid-cols-[16px_minmax(180px,280fr)_minmax(0,680fr)_minmax(150px,200fr)_60px_38px] lg:gap-3';
+const GRID =
+  'lg:grid lg:grid-cols-[16px_minmax(162px,280fr)_minmax(0,440fr)_minmax(144px,200fr)_minmax(168px,228fr)_minmax(44px,60fr)_38px] lg:gap-2.5 xl:gap-3';
 const FIELD = `max-lg:order-4 max-lg:basis-full ${HIDDEN_LABEL}`;
 
 export function OfficesTab({ form, change, language, errors }: SettingsTabProps) {
@@ -28,11 +29,12 @@ export function OfficesTab({ form, change, language, errors }: SettingsTabProps)
             <span>Назва офісу</span>
             <span>Адреса</span>
             <span>Телефон</span>
+            <span>E-mail</span>
             <span>Статус</span>
           </div>
           <ul data-sort-list className="flex flex-col gap-3 max-lg:gap-3.5">
             {offices.map((office) => {
-              const { id, name, address, phone, isActive } = office;
+              const { id, name, address, phone, email, isActive } = office;
               const title = name[language] || name.uk || 'Новий офіс';
               const patch = (values: Partial<Office>) => setOffices(patchItem(offices, id, values));
               return (
@@ -75,6 +77,15 @@ export function OfficesTab({ form, change, language, errors }: SettingsTabProps)
                     placeholder="+380 00 000 00 00"
                     value={phone}
                     onChange={(event) => patch({ phone: event.target.value })}
+                    className={FIELD}
+                  />
+                  <TextField
+                    type="email"
+                    label="E-mail"
+                    placeholder="name@example.com"
+                    value={email}
+                    error={errors[`office:${id}:email`]}
+                    onChange={(event) => patch({ email: event.target.value })}
                     className={FIELD}
                   />
                   <div className="flex h-10 items-center max-lg:order-2">

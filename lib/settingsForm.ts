@@ -25,6 +25,7 @@ export const newOffice = (): Office => ({
   name: byLanguage(''),
   address: byLanguage(''),
   phone: '',
+  email: '',
   isActive: true,
 });
 export const newRedirect = (): Redirect => ({ id: newId(), from: '', to: '' });
@@ -47,7 +48,9 @@ export function cleanSettings(form: SettingsForm): SettingsForm {
     emails: form.emails.filter(({ value }) => value.trim()),
     socials: form.socials.filter(({ url }) => url.trim()),
     hours: form.hours.filter(({ days, time }) => days.uk.trim() || time.uk.trim()),
-    offices: form.offices.filter(({ name, address, phone }) => name.uk.trim() || address.uk.trim() || phone.trim()),
+    offices: form.offices.filter(({ name, address, phone, email }) =>
+      [name.uk, address.uk, phone, email].some((value) => value.trim()),
+    ),
     redirects: form.redirects.filter(({ from, to }) => from.trim() || to.trim()),
   };
 }
@@ -73,7 +76,10 @@ export function checkSettings(form: SettingsForm): Partial<Record<SettingsTab, S
   for (const { id, value } of form.emails) if (!isEmail(value)) contacts[`email:${id}`] = 'Перевірте e-mail';
 
   const offices: SettingsErrors = {};
-  for (const { id, name } of form.offices) if (!name.uk.trim()) offices[`office:${id}:name`] = 'Вкажіть назву офісу';
+  for (const { id, name, email } of form.offices) {
+    if (!name.uk.trim()) offices[`office:${id}:name`] = 'Вкажіть назву офісу';
+    if (email.trim() && !isEmail(email)) offices[`office:${id}:email`] = 'Перевірте e-mail';
+  }
 
   const integrations: SettingsErrors = {};
   for (const service of form.services) Object.assign(integrations, checkService(service));
