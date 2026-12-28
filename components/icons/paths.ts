@@ -125,6 +125,7 @@ export const ICONS = {
   },
   arrowLeft: { w: 15, h: 15, stroke: 1.25, d: 'M9.375 3.75L5.625 7.5L9.375 11.25' },
   arrowRight: { w: 15, h: 15, stroke: 1.25, d: 'M5.625 3.75L9.375 7.5L5.625 11.25' },
+  arrowLong: { w: 16, h: 16, stroke: 1.35, d: 'M2.667 8H13.333L9.333 4M13.333 8L9.333 12' },
   truck: {
     w: 16,
     h: 16,

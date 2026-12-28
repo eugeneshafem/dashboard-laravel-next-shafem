@@ -124,6 +124,18 @@ tailwind.config.ts   цвета, размеры, тени
 
 Данные: `data/statistics.ts` — 30 дней, последний всегда сегодняшний; суммы и средний чек считает `lib/statistics.ts` (отменённые заказы в средний чек не входят). График свой, без библиотек: до 7 дней суммы написаны над столбцами, больше — подсказка при наведении.
 
+### Загальні налаштування
+
+| Адрес | Что это | Где код |
+| --- | --- | --- |
+| `/settings` | «Контактна інформація»: магазин, телефоны, e-mail, соцсети, график | `sections/settings/ContactsTab.tsx` |
+| `/settings?tab=offices` | «Офіси» | `sections/settings/OfficesTab.tsx` |
+| `/settings?tab=integrations` | «Інтеграції»: сервисы с ключами | `sections/settings/IntegrationsTab.tsx` |
+| `/settings?tab=seo` | «SEO»: шаблоны с тегами | `sections/settings/SeoTab.tsx` |
+| `/settings?tab=redirects` | «Редиректи», поиск `?q=` | `sections/settings/RedirectsTab.tsx` |
+
+Все вкладки — одна форма (`SettingsEditor.tsx`): «Зберегти» проверяет и сохраняет их вместе, при ошибке открывает нужную вкладку. Проверки и новые строки — `lib/settingsForm.ts`, данные — `data/settings.ts`. Шаблон SEO хранится строкой с тегами в скобках: `{h1} купити в Україні {site}`, поле — `ui/TagTextField.tsx`. Строки с перетягиванием — `ui/SortableRows.tsx`. «Ключ не підходить» пока показывается для ключа короче 10 знаков, проверять должен сервер; сохранённые секретные ключи сервер в браузер не отдаёт.
+
 ### Данные раздела «Замовлення»
 
 Данные: `data/orders.ts`, `batches.ts`, `statuses.ts`, `products.ts`, `delivery.ts`, `notifications.ts`; доступ только через `lib/api/*`. Все изменения живут до перезагрузки страницы.

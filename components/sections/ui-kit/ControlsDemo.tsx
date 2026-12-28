@@ -11,6 +11,7 @@ import { PhotoField } from '@/components/ui/PhotoField';
 import { RichEditor } from '@/components/ui/RichEditor';
 import { Select } from '@/components/ui/Select';
 import { SeoTagField, type SeoTag, type SeoValue } from '@/components/ui/SeoTagField';
+import { TagTextField } from '@/components/ui/TagTextField';
 import { TableSkeleton } from '@/components/ui/TableSkeleton';
 import { LanguageTabs, Switch } from '@/components/ui/Tabs';
 import { useToast } from '@/components/ui/Toasts';
@@ -19,6 +20,10 @@ import { Tooltip } from '@/components/ui/Tooltip';
 import { TEXT } from '@/config/texts';
 import type { Language } from '@/types/language';
 
+const TEXT_TAGS = [
+  { key: 'h1', label: 'H1', source: 'поле «Назва»' },
+  { key: 'site', label: 'Site name', source: 'вкладка «Контактна інформація»' },
+];
 const GROUPS = [
   { value: 'retail', label: 'Роздріб' },
   { value: 'wholesale', label: 'Опт' },
@@ -38,6 +43,7 @@ export function ControlsDemo() {
   const [date, setDate] = useState<string>();
   const [text, setText] = useState('<p>Опис товару</p>');
   const [seo, setSeo] = useState<SeoValue>({ tags: ['h1'], text: '' });
+  const [template, setTemplate] = useState('{h1} купити в Україні {site}');
   const [photo, setPhoto] = useState<string>();
 
   return (
@@ -125,6 +131,7 @@ export function ControlsDemo() {
         </Card>
         <Card title="SEO">
           <SeoTagField label="Title" tags={SEO_TAGS} value={seo} onChange={setSeo} />
+          <TagTextField label="Шаблон SEO" tags={TEXT_TAGS} value={template} onChange={setTemplate} />
         </Card>
         <Card title="Дані">
           <DataRows
