@@ -13,8 +13,21 @@ export type Option<Value extends string = string> = {
   value: Value;
   label: string;
   dot?: keyof typeof DOTS;
+  /** Dot of any colour: statuses are coloured by the manager. */
+  dotColor?: string;
   icon?: IconName;
 };
+
+/** Coloured dot of a value. */
+export function OptionDot({ option, className = 'size-2' }: { option: Option; className?: string }) {
+  if (!option.dot && !option.dotColor) return null;
+  return (
+    <span
+      className={cn('shrink-0 rounded-full', className, option.dot && DOTS[option.dot])}
+      style={option.dotColor ? { backgroundColor: option.dotColor } : undefined}
+    />
+  );
+}
 
 type OptionListProps<Value extends string> = {
   options: readonly Option<Value>[];
@@ -53,7 +66,7 @@ export function OptionList<Value extends string>({
               isSelected && (hasCheck ? 'font-semibold' : 'font-medium'),
             )}
           >
-            {option.dot && <span className={cn('size-2 shrink-0 rounded-full', DOTS[option.dot])} />}
+            <OptionDot option={option} />
             {option.icon && <Icon name={option.icon} size={16} className="text-ink-medium" />}
             <span className="grow whitespace-nowrap">{option.label}</span>
             {hasCheck && isSelected && <Icon name="check" className="text-accent" />}

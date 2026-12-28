@@ -7,6 +7,9 @@ import { cn } from '@/lib/cn';
 const VARIANTS = {
   primary: 'bg-accent font-semibold text-white [--fill:theme(colors.accent.hover)]',
   secondary: 'border border-line-field bg-white font-medium text-ink [--fill:theme(colors.surface.hover)]',
+  soft: 'bg-accent-light font-semibold text-accent-text [--fill:theme(colors.status.sent)]',
+  /** Action that is not available now. */
+  muted: 'bg-surface-switch font-medium text-ink-secondary [--fill:transparent] disabled:!opacity-100',
   danger: 'bg-danger font-semibold text-white [--fill:theme(colors.danger.hover)]',
   'danger-outline': 'border border-danger-line bg-white font-medium text-danger [--fill:theme(colors.surface.hover)]',
 };

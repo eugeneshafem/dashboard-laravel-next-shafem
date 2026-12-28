@@ -144,11 +144,28 @@ export function FilterChips({ chips, onReset }: { chips: Chip[]; onReset: () => 
   );
 }
 
+type SelectionActionsProps = {
+  onRemove?: () => void;
+  onClear: () => void;
+  /** Only the icon on the red button. */
+  isCompact?: boolean;
+};
+
 /** Red «Видалити» and the cross that appear next to «Масові дії» while rows are selected. */
-export function SelectionActions({ onRemove, onClear }: { onRemove?: () => void; onClear: () => void }) {
+export function SelectionActions({ onRemove, onClear, isCompact }: SelectionActionsProps) {
   return (
     <>
-      {onRemove && (
+      {onRemove && isCompact && (
+        <button
+          type="button"
+          aria-label={TEXT.remove}
+          onClick={onRemove}
+          className="flex size-11 shrink-0 items-center justify-center rounded-8 bg-danger text-white"
+        >
+          <Icon name="trash" />
+        </button>
+      )}
+      {onRemove && !isCompact && (
         <Button variant="danger" icon="trash" onClick={onRemove}>
           {TEXT.remove}
         </Button>
@@ -160,7 +177,7 @@ export function SelectionActions({ onRemove, onClear }: { onRemove?: () => void;
         onClick={onClear}
         className="fill flex size-[38px] shrink-0 items-center justify-center rounded-8 border border-line-field bg-white [--fill:theme(colors.surface.hover)] max-lg:size-11"
       >
-        <Icon name="close" />
+        <Icon name="close" className="max-lg:size-[18px]" />
       </button>
     </>
   );

@@ -4,7 +4,7 @@ import { useId } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { cn } from '@/lib/cn';
 import { FIELD_BOX, FieldFrame } from './Field';
-import { OptionList, PANEL, type Option } from './OptionList';
+import { OptionDot, OptionList, PANEL, type Option } from './OptionList';
 import { Popover } from './Popover';
 
 type SelectProps<Value extends string> = {
@@ -52,6 +52,7 @@ export function Select<Value extends string>({
             data-disabled={disabled}
             className={cn(FIELD_BOX, 'text-left text-13 max-lg:text-15')}
           >
+            {current && <OptionDot option={current} className="size-2 max-lg:size-2.5" />}
             <span className={cn('min-w-0 grow truncate', !current && 'text-ink-secondary')}>
               {current?.label ?? placeholder}
             </span>

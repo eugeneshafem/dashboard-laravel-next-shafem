@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 
 const APP = path.join(__dirname, '..', 'app');
-const EXTRA: string[] = [];
+const EXTRA: string[] = ['/orders/10481', '/orders/10480'];
 
 function walk(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

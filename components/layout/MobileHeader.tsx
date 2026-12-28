@@ -20,7 +20,7 @@ type MobileHeaderProps = { user: User; counters: Record<CounterKey, number> };
 export function MobileHeader(props: MobileHeaderProps) {
   const pathname = usePathname();
   return (
-    <header className="mobile-header sticky top-0 z-100 flex h-[60px] items-center gap-2.5 border-b border-line bg-white pl-4 pr-1.5 lg:hidden">
+    <header className="mobile-header sticky top-0 z-100 flex h-[60px] items-center gap-2.5 border-b border-line bg-white pl-4 pr-1.5 lg:hidden print:hidden">
       <Avatar initials={props.user.initials} className="size-9" />
       <Link
         href="/orders"

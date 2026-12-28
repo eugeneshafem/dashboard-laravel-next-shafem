@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Do not write AGENTS.md on every start of the dev server.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   images: {
     formats: ['image/avif', 'image/webp'],
   },

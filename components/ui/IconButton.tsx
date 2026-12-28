@@ -18,6 +18,8 @@ type Look = {
   size?: keyof typeof SIZES;
   iconSize?: number;
   tone?: 'default' | 'danger';
+  /** Grey while the content under the button is open. */
+  isPressed?: boolean;
   className?: string;
 };
 
@@ -31,11 +33,13 @@ export function IconButton({
   size = 'md',
   iconSize = 16,
   tone = 'default',
+  isPressed,
   className,
   ...rest
 }: IconButtonProps) {
   const classes = cn(
-    'icon-btn fill inline-flex shrink-0 items-center justify-center rounded-8 border border-line-field bg-white disabled:opacity-50 [--fill:theme(colors.surface.hover)]',
+    'icon-btn fill inline-flex shrink-0 items-center justify-center rounded-8 border border-line-field disabled:opacity-50 [--fill:theme(colors.surface.hover)]',
+    isPressed ? 'bg-surface-switch' : 'bg-white',
     tone === 'danger' ? 'text-danger' : 'text-ink',
     SIZES[size],
     className,

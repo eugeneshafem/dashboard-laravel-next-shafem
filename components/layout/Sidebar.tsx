@@ -17,7 +17,7 @@ type Counters = Record<CounterKey, number>;
 export function Sidebar({ counters }: { counters: Counters }) {
   const place = findPlace(usePathname());
   return (
-    <aside className="sidebar sticky top-0 z-100 h-dvh w-64 shrink-0 bg-nav nav-narrow:w-[72px] max-lg:hidden">
+    <aside className="sidebar sticky top-0 z-100 h-dvh w-64 shrink-0 bg-nav nav-narrow:w-[72px] max-lg:hidden print:hidden">
       <div className="flex h-full flex-col overflow-y-auto overflow-x-hidden [scrollbar-color:theme(colors.nav.branch)_transparent] [scrollbar-width:thin]">
         <Brand />
         <nav aria-label={TEXT.mainMenu}>

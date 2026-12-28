@@ -6,8 +6,9 @@ import { SETTINGS } from '@/config/settings';
 import { TEXT } from '@/config/texts';
 import { cn } from '@/lib/cn';
 
-type Toast = { id: number; text: string; tone: 'success' | 'error' };
-type ShowToast = (text: string, tone?: Toast['tone']) => void;
+type Toast = { id: number; text: string; tone: 'success' | 'error'; note?: string };
+/** note is the second line in a lighter weight. */
+type ShowToast = (text: string, options?: { tone?: Toast['tone']; note?: string }) => void;
 
 const ToastContext = createContext<ShowToast>(() => {});
 
@@ -19,9 +20,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   const hide = (id: number) => setToasts((prev) => prev.filter((toast) => toast.id !== id));
 
-  const show: ShowToast = (text, tone = 'success') => {
+  const show: ShowToast = (text, { tone = 'success', note } = {}) => {
     const id = Date.now() + Math.random();
-    setToasts((prev) => [...prev, { id, text, tone }]);
+    setToasts((prev) => [...prev, { id, text, tone, note }]);
     window.setTimeout(() => hide(id), SETTINGS.toastDuration);
   };
 
@@ -44,7 +45,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-white/[0.18]">
               <Icon name={toast.tone === 'success' ? 'checkToast' : 'close'} size={17} stroke={1.84} />
             </span>
-            <p className="min-w-0 grow text-13.5 font-semibold leading-140">{toast.text}</p>
+            <p className="min-w-0 grow text-13.5 font-semibold leading-140 max-lg:text-14">
+              {toast.text}
+              {toast.note && <span className="block text-12 font-normal max-lg:text-13">{toast.note}</span>}
+            </p>
             <button type="button" aria-label={TEXT.close} onClick={() => hide(toast.id)} className="-m-3 p-3">
               <Icon name="close" />
             </button>

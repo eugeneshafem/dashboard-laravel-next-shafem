@@ -4,12 +4,13 @@ import type { ReactNode } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/paths';
 import { cn } from '@/lib/cn';
-import { PANEL } from './OptionList';
+import { OptionDot, PANEL } from './OptionList';
 import { Popover, type TriggerProps } from './Popover';
 
 export type Action = {
   label: string;
   icon?: IconName;
+  dotColor?: string;
   onSelect?: () => void;
   /** Second level that opens to the side. */
   children?: Action[];
@@ -21,6 +22,7 @@ const ITEM =
 function Content({ action }: { action: Action }) {
   return (
     <>
+      <OptionDot option={{ value: action.label, ...action }} />
       {action.icon && <Icon name={action.icon} size={16} className="text-ink-medium" />}
       <span className="grow whitespace-nowrap">{action.label}</span>
       {action.children && <Icon name="arrowRight" size={14} stroke={1.167} className="text-ink-medium" />}

@@ -1,36 +1,63 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { cn } from '@/lib/cn';
 import { Checkbox } from './Checkbox';
 
 type MobileCardProps = {
+  /** Name of the record: heading and the name of the checkbox. */
   title: string;
+  /** Shown instead of the title, for example a badge. */
+  heading?: ReactNode;
+  /** Mark next to the title. */
+  mark?: ReactNode;
   /** Status in the top right corner. */
   status?: ReactNode;
   note?: ReactNode;
   isSelected?: boolean;
   onSelect?: () => void;
   rows: { label: string; value: ReactNode; note?: ReactNode }[];
+  /** Opened content above the buttons. */
+  details?: ReactNode;
   /** Buttons at the bottom. */
   actions?: ReactNode;
-  /** Opened content under the buttons. */
-  children?: ReactNode;
 };
 
 /** Table row on a phone. */
-export function MobileCard({ title, status, note, isSelected, onSelect, rows, actions, children }: MobileCardProps) {
+export function MobileCard({
+  title,
+  heading,
+  mark,
+  status,
+  note,
+  isSelected,
+  onSelect,
+  rows,
+  details,
+  actions,
+}: MobileCardProps) {
   return (
-    <article className="mobile-card rounded-12 border border-line bg-white p-3.5">
+    <article
+      className={cn(
+        'mobile-card rounded-12 border p-3.5',
+        isSelected ? 'border-accent bg-row-selected' : 'border-line bg-white',
+      )}
+    >
       <div className="flex items-center gap-2.5">
         {onSelect && <Checkbox aria-label={`Вибрати ${title}`} checked={isSelected ?? false} onChange={onSelect} />}
-        <h2 className="min-w-0 grow truncate text-16 font-semibold leading-[20px]">{title}</h2>
+        <div className="flex min-w-0 grow items-center gap-2">
+          <h2 className="min-w-0 truncate text-16 font-semibold leading-[20px]">{heading ?? title}</h2>
+          {mark}
+        </div>
         {status}
       </div>
       {note && <p className="pb-3 pt-1 text-13 leading-[16px] text-ink-medium">{note}</p>}
       <dl>
         {rows.map((row) => (
           <div key={row.label} className="flex items-center justify-between gap-3 border-t border-line py-[9px]">
-            <dt className="shrink-0 self-start text-13 leading-[18px] text-ink-secondary">{row.label}</dt>
+            <dt className={cn('shrink-0 text-13 leading-[18px] text-ink-secondary', Boolean(row.note) && 'self-start')}>
+              {row.label}
+            </dt>
             <dd className="min-w-0 text-right">
               <div className="text-14 font-medium leading-[17px]">{row.value}</div>
               {row.note && <div className="pt-0.5 text-13 leading-[16px] text-ink-medium">{row.note}</div>}
@@ -38,8 +65,8 @@ export function MobileCard({ title, status, note, isSelected, onSelect, rows, ac
           </div>
         ))}
       </dl>
+      {details}
       {actions && <div className="flex gap-2 border-t border-line pt-3">{actions}</div>}
-      {children}
     </article>
   );
 }

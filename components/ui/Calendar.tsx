@@ -16,14 +16,17 @@ type CalendarProps = {
   mode?: 'range' | 'single';
   /** Later days cannot be chosen. */
   max?: IsoDate;
+  /** lg: the whole width of the mobile panel, without the hint and the reset button. */
+  size?: 'md' | 'lg';
   className?: string;
 };
 
-export function Calendar({ value, onChange, mode = 'range', max, className }: CalendarProps) {
+export function Calendar({ value, onChange, mode = 'range', max, size = 'md', className }: CalendarProps) {
   const [month, setMonth] = useState(value.to ?? value.from ?? today());
   const { from } = value;
   const to = value.to ?? from;
   const now = today();
+  const isLarge = size === 'lg';
 
   function choose(day: IsoDate) {
     if (mode === 'single' || !value.from || value.to) return onChange({ from: day });
@@ -31,7 +34,7 @@ export function Calendar({ value, onChange, mode = 'range', max, className }: Ca
   }
 
   return (
-    <div className={cn('calendar flex w-[300px] flex-col gap-3 p-4', className)}>
+    <div className={cn('calendar flex flex-col gap-3', isLarge ? 'w-full' : 'w-[300px] p-4', className)}>
       <div className="flex items-center justify-between">
         <IconButton
           icon="arrowLeft"
@@ -40,7 +43,7 @@ export function Calendar({ value, onChange, mode = 'range', max, className }: Ca
           label="Попередній місяць"
           onClick={() => setMonth(addMonths(month, -1))}
         />
-        <span aria-live="polite" className="text-14 font-semibold">
+        <span aria-live="polite" className={cn('font-semibold', isLarge ? 'text-18' : 'text-14')}>
           {monthTitle(month)}
         </span>
         <IconButton
@@ -51,8 +54,13 @@ export function Calendar({ value, onChange, mode = 'range', max, className }: Ca
           onClick={() => setMonth(addMonths(month, 1))}
         />
       </div>
-      <div className="flex flex-col gap-1">
-        <div className="grid grid-cols-7 text-center text-11.5 font-medium leading-[26px] text-ink-secondary">
+      <div className={cn('flex flex-col', isLarge ? 'gap-1.5' : 'gap-1')}>
+        <div
+          className={cn(
+            'grid grid-cols-7 text-center font-medium text-ink-secondary',
+            isLarge ? 'text-15 leading-[38px]' : 'text-11.5 leading-[26px]',
+          )}
+        >
           {WEEKDAYS.map((day) => (
             <span key={day}>{day}</span>
           ))}
@@ -68,10 +76,11 @@ export function Calendar({ value, onChange, mode = 'range', max, className }: Ca
                 <span
                   key={day}
                   className={cn(
-                    'flex h-[34px] justify-center',
+                    'flex justify-center',
+                    isLarge ? 'h-11' : 'h-[34px]',
                     isInside && 'bg-accent-light',
-                    isInside && (index === 0 || day === from) && 'rounded-l-[17px]',
-                    isInside && (index === 6 || day === to) && 'rounded-r-[17px]',
+                    isInside && (index === 0 || day === from) && 'rounded-l-[22px]',
+                    isInside && (index === 6 || day === to) && 'rounded-r-[22px]',
                   )}
                 >
                   <button
@@ -82,7 +91,8 @@ export function Calendar({ value, onChange, mode = 'range', max, className }: Ca
                     aria-current={day === now ? 'date' : undefined}
                     onClick={() => choose(day)}
                     className={cn(
-                      'fill flex size-[34px] items-center justify-center rounded-full text-13 -outline-offset-2',
+                      'fill flex items-center justify-center rounded-full -outline-offset-2',
+                      isLarge ? 'size-11 text-16' : 'size-[34px] text-13',
                       isEdge
                         ? 'bg-accent font-semibold text-white [--fill:theme(colors.accent.hover)]'
                         : 'font-medium [--fill:theme(colors.surface.switch)]',
@@ -99,12 +109,14 @@ export function Calendar({ value, onChange, mode = 'range', max, className }: Ca
           </div>
         ))}
       </div>
-      {mode === 'range' && (
+      {mode === 'range' && !isLarge && (
         <p className="text-11.5 leading-[16px] text-ink-secondary">Перший клік: початок, другий: кінець</p>
       )}
-      <Button variant="secondary" onClick={() => onChange({})}>
-        {TEXT.reset}
-      </Button>
+      {!isLarge && (
+        <Button variant="secondary" onClick={() => onChange({})}>
+          {TEXT.reset}
+        </Button>
+      )}
     </div>
   );
 }

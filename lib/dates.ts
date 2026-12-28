@@ -63,3 +63,17 @@ export function monthWeeks(iso: IsoDate): IsoDate[][] {
     Array.from({ length: 7 }, (_, d) => addDays(start, w * 7 + d)),
   );
 }
+
+/** 2026-12-26T18:42 → 18:42 */
+export const formatTime = (moment: string) => moment.slice(11, 16);
+
+/** 2026-12-26T18:42 → 26.12.2026 */
+export const formatDay = (moment: string) => formatDate(moment.slice(0, 10));
+
+/** 2026-12-26T18:42 → «26.12.2026 18:42» */
+export const formatMoment = (moment: string, separator = ' ') =>
+  `${formatDay(moment)}${separator}${formatTime(moment)}`;
+
+/** Current moment in the form of the API: 2026-12-26T18:42 */
+export const toMoment = (date: Date) =>
+  `${toIso(date)}T${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;

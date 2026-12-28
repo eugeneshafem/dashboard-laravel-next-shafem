@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useUrlState } from '@/hooks/useUrlState';
 import { cn } from '@/lib/cn';
+import type { Language } from '@/types/language';
 import { Icon } from '../icons/Icon';
 
 export type Tab<Value extends string = string> = { value: Value; label: string };
@@ -88,8 +89,6 @@ export function Switch<Value extends string>({
   );
 }
 
-export type Language = 'uk' | 'ru' | 'en';
-
 const LANGUAGES: Tab<Language>[] = [
   { value: 'uk', label: 'Українська' },
   { value: 'ru', label: 'Російська' },
@@ -99,8 +98,8 @@ const LANGUAGES: Tab<Language>[] = [
 type LanguageTabsProps = {
   value: Language;
   onChange: (value: Language) => void;
-  /** Languages that already have a translation. */
-  translated: readonly Language[];
+  /** Languages that already have a translation. Without it the tabs have no marks. */
+  translated?: readonly Language[];
 };
 
 /** Content languages of the edit page with the translation state. */
@@ -109,7 +108,7 @@ export function LanguageTabs({ value, onChange, translated }: LanguageTabsProps)
     <div role="group" aria-label="Мова" className={cn(TRACK, 'language-tabs w-fit max-w-full flex-wrap')}>
       {LANGUAGES.map((tab) => {
         const isCurrent = tab.value === value;
-        const isReady = translated.includes(tab.value);
+        const isReady = translated?.includes(tab.value);
         return (
           <button
             key={tab.value}
@@ -117,21 +116,24 @@ export function LanguageTabs({ value, onChange, translated }: LanguageTabsProps)
             aria-pressed={isCurrent}
             onClick={() => onChange(tab.value)}
             className={cn(
-              'flex h-[30px] items-center gap-[7px] rounded-7 px-3 text-12.5 font-medium max-lg:h-9',
+              'flex h-[30px] items-center gap-[7px] rounded-7 text-12.5 font-medium max-lg:h-9',
+              translated ? 'px-3' : 'px-3.5 max-lg:px-[13px] max-lg:text-13.5',
               isCurrent ? 'bg-white text-ink' : 'text-ink-medium transition-colors hover:text-ink',
             )}
           >
             {tab.label}
-            <span
-              role="img"
-              aria-label={isReady ? 'є переклад' : 'немає перекладу'}
-              className={cn(
-                'flex size-[15px] items-center justify-center rounded-full',
-                isReady ? 'bg-accent text-white' : 'bg-status-new text-10.5 font-bold leading-none text-ink',
-              )}
-            >
-              {isReady ? <Icon name="checkLang" /> : '!'}
-            </span>
+            {translated && (
+              <span
+                role="img"
+                aria-label={isReady ? 'є переклад' : 'немає перекладу'}
+                className={cn(
+                  'flex size-[15px] items-center justify-center rounded-full',
+                  isReady ? 'bg-accent text-white' : 'bg-status-new text-10.5 font-bold leading-none text-ink',
+                )}
+              >
+                {isReady ? <Icon name="checkLang" /> : '!'}
+              </span>
+            )}
           </button>
         );
       })}

@@ -20,7 +20,7 @@ export function Breadcrumbs({ items, isHeading }: BreadcrumbsProps) {
         {items.map((item, index) => {
           const Current = isHeading ? 'h1' : 'span';
           return (
-            <li key={item.title} className="flex items-center gap-[9px]">
+            <li key={item.href ?? item.title} className="flex items-center gap-[9px]">
               {index > 0 && <Icon name="chevronRight" />}
               {index === last ? (
                 <Current aria-current="page" className="font-medium text-ink">

@@ -28,6 +28,8 @@ type DataTableProps<Row> = {
   card: (row: Row) => ReactNode;
   /** Shown instead of the rows when there are none. */
   empty?: ReactNode;
+  /** Row height in px from the design of the page. */
+  rowHeight?: number;
   className?: string;
 };
 
@@ -44,6 +46,7 @@ export function DataTable<Row>({
   expanded,
   card,
   empty,
+  rowHeight = 56,
   className,
 }: DataTableProps<Row>) {
   const scroller = useRef<HTMLDivElement>(null);
@@ -95,7 +98,7 @@ export function DataTable<Row>({
         className="overflow-hidden rounded-9 border border-line bg-surface-table max-lg:hidden"
         style={{ '--pin-left': `${pinned('left')}px`, '--pin-right': `${pinned('right')}px` } as CSSProperties}
       >
-        <div ref={scroller} className="table-scroll">
+        <div ref={scroller} className="table-scroll [container-type:inline-size]">
           <table className="w-full table-fixed border-separate border-spacing-0 text-left" style={{ minWidth }}>
             <caption className="sr-only">{label}</caption>
             <colgroup>
@@ -155,8 +158,9 @@ export function DataTable<Row>({
                 return (
                   <Fragment key={id}>
                     <tr
+                      style={{ height: rowHeight }}
                       className={cn(
-                        'h-14 [&:not(:last-child)>td]:border-b [&>td]:border-line',
+                        '[&:not(:last-child)>td]:border-b [&>td]:border-line',
                         isSelected
                           ? 'bg-row-selected'
                           : isExpanded
@@ -193,7 +197,10 @@ export function DataTable<Row>({
                     </tr>
                     {isExpanded && (
                       <tr className="bg-row-expanded [&:not(:last-child)>td]:border-b [&>td]:border-line">
-                        <td colSpan={columns.length + (selection ? 1 : 0)}>{expanded?.render(row)}</td>
+                        <td colSpan={columns.length + (selection ? 1 : 0)}>
+                          {/* Stays in the visible part when the table scrolls sideways */}
+                          <div className="sticky left-0 w-[100cqi]">{expanded?.render(row)}</div>
+                        </td>
                       </tr>
                     )}
                   </Fragment>

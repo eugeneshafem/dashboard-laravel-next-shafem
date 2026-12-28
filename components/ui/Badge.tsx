@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { cn } from '@/lib/cn';
 import { OptionList, PANEL, type Option } from './OptionList';
@@ -23,8 +23,20 @@ export type BadgeTone = keyof typeof TONES;
 
 const BASE = 'badge inline-flex h-[22px] shrink-0 items-center whitespace-nowrap rounded-6 text-11.5 font-semibold';
 
-export function Badge({ tone, children }: { tone: BadgeTone; children: ReactNode }) {
-  return <span className={cn(BASE, tone === 'draft' ? 'px-2' : 'px-[9px]', TONES[tone])}>{children}</span>;
+/** Colours chosen by the manager on the status page. */
+export type BadgeColors = { background: string; color: string };
+
+type BadgeProps = { tone?: BadgeTone; colors?: BadgeColors; className?: string; children: ReactNode };
+
+export function Badge({ tone, colors, className, children }: BadgeProps) {
+  return (
+    <span
+      className={cn(BASE, tone === 'draft' ? 'px-2' : 'px-[9px]', tone && TONES[tone], className)}
+      style={colors && { backgroundColor: colors.background, color: colors.color }}
+    >
+      {children}
+    </span>
+  );
 }
 
 /** Topic of an article and similar marks. */
@@ -36,7 +48,10 @@ export function Tag({ children }: { children: ReactNode }) {
   );
 }
 
-export type StatusOption<Value extends string = string> = Option<Value> & { tone: BadgeTone };
+export type StatusOption<Value extends string = string> = Option<Value> & {
+  tone?: BadgeTone;
+  colors?: BadgeColors;
+};
 
 type StatusSelectProps<Value extends string> = {
   options: readonly StatusOption<Value>[];
@@ -45,26 +60,35 @@ type StatusSelectProps<Value extends string> = {
   label: string;
 };
 
+type StatusButtonProps = ComponentProps<'button'> & { status: StatusOption; label: string };
+
+/** Coloured status with an arrow. Opens a list on a computer and the bottom panel on a phone. */
+export function StatusButton({ status, label, ...button }: StatusButtonProps) {
+  return (
+    <button
+      type="button"
+      aria-label={`${label}: ${status.label}`}
+      className={cn(
+        BASE,
+        'relative gap-1 pl-[9px] pr-[7px] before:absolute before:-inset-2',
+        status.tone && TONES[status.tone],
+      )}
+      style={status.colors && { backgroundColor: status.colors.background, color: status.colors.color }}
+      {...button}
+    >
+      {status.label}
+      <Icon name="chevronDown" size={11} stroke={1.1} />
+    </button>
+  );
+}
+
 /** Coloured status that opens a list and can be changed right in the table. */
 export function StatusSelect<Value extends string>({ options, value, onChange, label }: StatusSelectProps<Value>) {
   const current = options.find((option) => option.value === value) ?? options[0];
   return (
-    <Popover
-      label={label}
-      trigger={(props) => (
-        <button
-          {...props}
-          type="button"
-          aria-label={`${label}: ${current.label}`}
-          className={cn(BASE, 'relative gap-1 pl-[9px] pr-[7px] before:absolute before:-inset-2', TONES[current.tone])}
-        >
-          {current.label}
-          <Icon name="chevronDown" size={11} stroke={1.1} />
-        </button>
-      )}
-    >
+    <Popover label={label} trigger={(props) => <StatusButton {...props} status={current} label={label} />}>
       {(close) => (
-        <div className={PANEL}>
+        <div className={cn(PANEL, 'min-w-[200px]')}>
           <OptionList
             options={options}
             value={value}

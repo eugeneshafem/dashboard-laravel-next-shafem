@@ -7,7 +7,7 @@ import { LogoutButton } from './LogoutButton';
 /** Top bar of the desktop version. */
 export function Header({ user }: { user: User }) {
   return (
-    <header className="header flex h-[62px] items-center justify-between border-b border-line px-6 max-lg:hidden">
+    <header className="header sticky top-0 z-100 flex h-[62px] items-center justify-between border-b border-line bg-surface px-6 max-lg:hidden print:hidden">
       <BackLink />
       <div className="ml-auto flex items-center gap-3">
         <span className="pr-2 text-12 font-medium text-ink-secondary nav-narrow:hidden">{SETTINGS.version}</span>

@@ -12,11 +12,12 @@ import { RichEditor } from '@/components/ui/RichEditor';
 import { Select } from '@/components/ui/Select';
 import { SeoTagField, type SeoTag, type SeoValue } from '@/components/ui/SeoTagField';
 import { TableSkeleton } from '@/components/ui/TableSkeleton';
-import { LanguageTabs, Switch, type Language } from '@/components/ui/Tabs';
+import { LanguageTabs, Switch } from '@/components/ui/Tabs';
 import { useToast } from '@/components/ui/Toasts';
 import { Toggle } from '@/components/ui/Toggle';
 import { Tooltip } from '@/components/ui/Tooltip';
 import { TEXT } from '@/config/texts';
+import type { Language } from '@/types/language';
 
 const GROUPS = [
   { value: 'retail', label: 'Роздріб' },
@@ -49,7 +50,11 @@ export function ControlsDemo() {
               Додати
             </Button>
             <Button variant="secondary">{TEXT.cancel}</Button>
-            <Button variant="danger-outline" icon="trash" onClick={() => showToast('Не вдалося зберегти', 'error')}>
+            <Button
+              variant="danger-outline"
+              icon="trash"
+              onClick={() => showToast('Не вдалося зберегти', { tone: 'error' })}
+            >
               {TEXT.remove}
             </Button>
             <Button variant="danger" icon="trash">

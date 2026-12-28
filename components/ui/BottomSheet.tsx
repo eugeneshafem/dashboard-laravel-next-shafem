@@ -3,6 +3,7 @@
 import { useId, type ReactNode } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { TEXT } from '@/config/texts';
+import { cn } from '@/lib/cn';
 import { Dialog } from './Dialog';
 
 type BottomSheetProps = {
@@ -12,21 +13,27 @@ type BottomSheetProps = {
   children: ReactNode;
   /** Buttons at the bottom, always visible. */
   actions?: ReactNode;
+  /** On a computer it becomes a window in the middle of the page. */
+  isWindow?: boolean;
 };
 
 /** Mobile panel that slides from the bottom: filters, period, choice of a value. */
-export function BottomSheet({ isOpen, onClose, title, children, actions }: BottomSheetProps) {
+export function BottomSheet({ isOpen, onClose, title, children, actions, isWindow }: BottomSheetProps) {
   const id = useId();
   return (
     <Dialog
       isOpen={isOpen}
       onClose={onClose}
       labelledBy={id}
-      className="bottom-sheet mx-0 mb-0 mt-auto w-full max-w-none rounded-t-16 bg-white text-ink backdrop:bg-overlay-sheet/50 open:animate-[sheetIn_250ms_ease-out]"
+      className={cn(
+        'bottom-sheet mx-0 mb-0 mt-auto w-full max-w-none rounded-t-16 bg-white text-ink backdrop:bg-overlay-sheet/50 open:animate-[sheetIn_250ms_ease-out]',
+        isWindow &&
+          'lg:mx-auto lg:mb-auto lg:mt-[16.6dvh] lg:w-[720px] lg:rounded-14 lg:shadow-pop lg:open:animate-[fadeIn_200ms]',
+      )}
     >
-      <div className="flex max-h-[85dvh] flex-col">
+      <div className={cn('flex max-h-[85dvh] flex-col', isWindow && 'lg:max-h-[75dvh]')}>
         <div className="flex shrink-0 items-center pb-2.5 pl-5 pr-2 pt-4">
-          <h2 id={id} className="grow text-17 font-semibold">
+          <h2 id={id} className={cn('grow text-17 font-semibold', isWindow && 'lg:text-18 lg:font-bold')}>
             {title}
           </h2>
           <button
@@ -40,7 +47,12 @@ export function BottomSheet({ isOpen, onClose, title, children, actions }: Botto
         </div>
         <div className="flex min-h-0 flex-col gap-3.5 overflow-y-auto px-5 pb-4">{children}</div>
         {actions && (
-          <div className="flex shrink-0 gap-2.5 border-t border-line px-5 pb-[max(28px,env(safe-area-inset-bottom))] pt-3 [&>*]:flex-1">
+          <div
+            className={cn(
+              'flex shrink-0 gap-2.5 border-t border-line px-5 pb-[max(28px,env(safe-area-inset-bottom))] pt-3 max-lg:[&>*]:flex-1',
+              isWindow ? 'lg:justify-end lg:gap-2 lg:py-4' : 'lg:[&>*]:flex-1',
+            )}
+          >
             {actions}
           </div>
         )}

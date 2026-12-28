@@ -5,6 +5,7 @@ import { Icon } from '@/components/icons/Icon';
 import { TEXT } from '@/config/texts';
 import { addDays, formatDate, formatRange, today } from '@/lib/dates';
 import { cn } from '@/lib/cn';
+import { BottomSheet } from './BottomSheet';
 import { Button } from './Button';
 import { Calendar, type DateRange } from './Calendar';
 import { FilterButton } from './Filters';
@@ -111,5 +112,96 @@ export function PeriodFilter({ value, onChange, title }: PeriodPanelProps & { ti
         />
       )}
     </Popover>
+  );
+}
+
+const QUICK: Option<PeriodPreset>[] = [
+  { value: 'today', label: 'Сьогодні' },
+  { value: '7', label: '7 днів' },
+  { value: '30', label: '30 днів' },
+];
+
+type PeriodSheetProps = PeriodPanelProps & { isOpen: boolean; onClose: () => void };
+
+/** The same choice on a phone: the panel from the bottom. */
+export function PeriodSheet({ isOpen, onClose, value, onChange }: PeriodSheetProps) {
+  const [draft, setDraft] = useState<Period>(value);
+  const [applied, setApplied] = useState(value);
+  if (JSON.stringify(applied) !== JSON.stringify(value)) {
+    setApplied(value);
+    setDraft(value);
+  }
+  const range: DateRange = 'from' in draft ? draft : (periodRange(draft) ?? {});
+  const [start, setStart] = useState<string>();
+  const shown: DateRange = start ? { from: start } : range;
+
+  function finish(next: Period) {
+    setStart(undefined);
+    setDraft(next);
+    onChange(next);
+    onClose();
+  }
+
+  return (
+    <BottomSheet
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Період"
+      actions={
+        <>
+          <Button variant="secondary" onClick={() => finish({ preset: '' })}>
+            {TEXT.reset}
+          </Button>
+          <Button onClick={() => finish(start ? { from: start, to: start } : draft)}>{TEXT.apply}</Button>
+        </>
+      }
+    >
+      <div className="flex gap-2">
+        {QUICK.map((option) => {
+          const isCurrent = !start && 'preset' in draft && draft.preset === option.value;
+          return (
+            <button
+              key={option.value}
+              type="button"
+              aria-pressed={isCurrent}
+              onClick={() => {
+                setStart(undefined);
+                setDraft({ preset: option.value });
+              }}
+              className={cn(
+                'h-11 flex-1 rounded-8 border text-14 font-medium',
+                isCurrent ? 'border-accent bg-accent-light text-accent-text' : 'border-line-field bg-white',
+              )}
+            >
+              {option.label}
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex gap-2.5">
+        {(['from', 'to'] as const).map((edge) => (
+          <div key={edge} className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <span className="text-13 font-medium leading-[16px] text-ink-medium">{edge === 'from' ? 'Від' : 'До'}</span>
+            <span className="field flex h-11 items-center px-[13px] text-15">
+              <span className="grow">{formatDate(shown[edge] ?? '')}</span>
+              <Icon name="calendar" className="text-ink-secondary" />
+            </span>
+          </div>
+        ))}
+      </div>
+      <Calendar
+        key={isOpen ? 'open' : 'closed'}
+        size="lg"
+        value={shown}
+        max={today()}
+        className="pt-5"
+        onChange={({ from, to }) => {
+          if (from && to) {
+            setStart(undefined);
+            setDraft({ from, to });
+          } else setStart(from);
+        }}
+      />
+    </BottomSheet>
   );
 }
