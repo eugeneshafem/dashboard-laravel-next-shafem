@@ -38,16 +38,39 @@ for (const { href, first, copied, all } of LISTS) {
 test('порядок строк: стрелки и перетаскивание', async ({ page }) => {
   await page.goto('/products/attributes');
   const handle = () => firstRow(page).getByRole('button', { name: /^Змінити порядок/ });
-  await handle().focus();
-  await page.keyboard.press('ArrowDown');
-  expect((await names(page)).slice(0, 2)).toEqual(['height', 'size']);
+  const order = async () => (await names(page)).slice(0, 2);
+  await expect(async () => {
+    await handle().focus();
+    await page.keyboard.press('ArrowDown');
+    expect(await order()).toEqual(['height', 'size']);
+  }).toPass();
   const from = (await handle().boundingBox())!;
   const next = (await page.locator('[data-sort-id="size"]').filter({ visible: true }).boundingBox())!;
-  await page.mouse.move(from.x + 8, from.y + 8);
-  await page.mouse.down();
-  await page.mouse.move(from.x + 8, next.y + next.height - 5, { steps: 8 });
+  // Ровно на одну строку вниз
+  const down = next.height;
+  const flying = page.locator('.drag-row');
+  const drag = async () => {
+    await page.mouse.move(from.x + 8, from.y + 8);
+    await page.mouse.down();
+    await page.mouse.move(from.x + 8, from.y + 14);
+    const start = (await flying.boundingBox())!;
+    await page.mouse.move(from.x + 38, from.y + 14 + down, { steps: 8 });
+    // Копия строки едет ровно за курсором, порядок до отпускания не меняется
+    const box = (await flying.boundingBox())!;
+    expect(Math.abs(box.x - start.x - 30)).toBeLessThanOrEqual(1);
+    expect(Math.abs(box.y - start.y - down)).toBeLessThanOrEqual(1);
+    await expect(page.locator('.drag-place')).toBeVisible();
+    expect(await order()).toEqual(['height', 'size']);
+  };
+  await drag();
+  await page.keyboard.press('Escape');
   await page.mouse.up();
-  expect((await names(page)).slice(0, 2)).toEqual(['size', 'height']);
+  await expect(flying).toHaveCount(0);
+  expect(await order()).toEqual(['height', 'size']);
+  await drag();
+  await page.mouse.up();
+  await expect(flying).toHaveCount(0);
+  expect(await order()).toEqual(['size', 'height']);
 });
 
 test('характеристика: тип прячет значения, новое значение, ошибка названия', async ({ page }) => {

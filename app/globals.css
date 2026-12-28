@@ -187,8 +187,11 @@
 }
 
 /* A row is being dragged by its handle. */
+body[data-sorting],
 body[data-sorting] * {
   cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* The page behind an open window does not scroll. */
