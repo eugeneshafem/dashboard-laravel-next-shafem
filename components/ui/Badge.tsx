@@ -62,6 +62,7 @@ type StatusSelectProps<Value extends string> = {
   value: Value;
   onChange: (value: Value) => void;
   label: string;
+  isTall?: boolean;
 };
 
 type StatusButtonProps = ComponentProps<'button'> & {
@@ -69,10 +70,12 @@ type StatusButtonProps = ComponentProps<'button'> & {
   label: string;
   /** Bigger text in the cards of requests. */
   isLarge?: boolean;
+  /** Higher in a table of a computer: roles of users. */
+  isTall?: boolean;
 };
 
 /** Coloured status with an arrow. Opens a list on a computer and the bottom panel on a phone. */
-export function StatusButton({ status, label, isLarge, ...button }: StatusButtonProps) {
+export function StatusButton({ status, label, isLarge, isTall, ...button }: StatusButtonProps) {
   return (
     <button
       type="button"
@@ -81,6 +84,7 @@ export function StatusButton({ status, label, isLarge, ...button }: StatusButton
         BASE,
         'relative gap-1 pl-[9px] pr-[7px] before:absolute before:-inset-2',
         isLarge && 'h-[23px] text-12.5',
+        isTall && 'lg:h-[25px] lg:gap-1.5 lg:pl-2.5 lg:pr-2 lg:text-12',
         status.tone && TONES[status.tone],
       )}
       style={status.colors && { backgroundColor: status.colors.background, color: status.colors.color }}
@@ -93,10 +97,19 @@ export function StatusButton({ status, label, isLarge, ...button }: StatusButton
 }
 
 /** Coloured status that opens a list and can be changed right in the table. */
-export function StatusSelect<Value extends string>({ options, value, onChange, label }: StatusSelectProps<Value>) {
+export function StatusSelect<Value extends string>({
+  options,
+  value,
+  onChange,
+  label,
+  isTall,
+}: StatusSelectProps<Value>) {
   const current = options.find((option) => option.value === value) ?? options[0];
   return (
-    <Popover label={label} trigger={(props) => <StatusButton {...props} status={current} label={label} />}>
+    <Popover
+      label={label}
+      trigger={(props) => <StatusButton {...props} status={current} label={label} isTall={isTall} />}
+    >
       {(close) => (
         <div className={cn(PANEL, 'min-w-[200px]')}>
           <OptionList

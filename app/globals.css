@@ -69,6 +69,85 @@
     }
   }
 
+  /* Heading of the table of rights that has stuck: its white line goes to the edges of the page */
+  .rights-table__stuck > th:first-child::before,
+  .rights-table__stuck > th:last-child::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    width: 25px;
+    border-bottom: 1px solid theme('colors.line.DEFAULT');
+    background-color: theme('colors.white');
+  }
+  .rights-table__stuck > th:first-child::before {
+    left: -25px;
+  }
+  .rights-table__stuck > th:last-child::after {
+    right: -25px;
+  }
+
+  /* Menu button: the lines meet in the middle, then turn into a cross; in reverse on the way back.
+     translate and rotate are separate properties, each with its own delay. */
+  .burger {
+    --step: 150ms;
+  }
+  .burger__lines,
+  .burger__lines::before,
+  .burger__lines::after {
+    position: absolute;
+    left: 14px;
+    width: 24px;
+    height: 2px;
+    border-radius: 1px;
+  }
+  .burger__lines {
+    top: 21px;
+    background: linear-gradient(currentColor, currentColor) 0 0 / 16px 100% no-repeat;
+    transition: background-size var(--step) ease var(--step);
+  }
+  .burger__lines::before,
+  .burger__lines::after {
+    content: '';
+    left: 0;
+    background: currentColor;
+    transition:
+      translate var(--step) ease-in-out var(--step),
+      rotate var(--step) ease-in-out;
+  }
+  .burger__lines::before {
+    translate: 0 -7px;
+  }
+  .burger__lines::after {
+    translate: 0 7px;
+  }
+  .burger--cross .burger__lines {
+    background-size: 0 100%;
+    transition-delay: 0s;
+  }
+  .burger--cross .burger__lines::before,
+  .burger--cross .burger__lines::after {
+    translate: 0 0;
+    rotate: 45deg;
+    transition-delay: 0s, var(--step);
+  }
+  .burger--cross .burger__lines::after {
+    rotate: -45deg;
+  }
+
+  /* Name of a tab: keeps the place for the bold version, the neighbours do not move. */
+  .tab-name {
+    display: inline-grid;
+    justify-items: center;
+  }
+  .tab-name::after {
+    content: attr(data-name) / '';
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 600;
+  }
+
   /* Text field frame: green while focused, red with an error. */
   .field {
     border-radius: 8px;

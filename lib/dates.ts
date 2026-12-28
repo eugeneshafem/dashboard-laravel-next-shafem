@@ -30,6 +30,9 @@ function fromIso(iso: IsoDate): Date {
 
 export const today = (): IsoDate => toIso(new Date());
 
+/** Today in the shop: the server clock runs on UTC. The Swedish format is 2026-12-28. */
+export const shopToday = (): IsoDate => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Kyiv' });
+
 export function addDays(iso: IsoDate, days: number): IsoDate {
   const date = fromIso(iso);
   date.setDate(date.getDate() + days);

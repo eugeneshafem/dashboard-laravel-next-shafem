@@ -1,9 +1,8 @@
 // New rows, checks and clean-up of the settings page.
+import type { SettingsTab } from '@/config/settings-tabs';
 import type { Office, Redirect, Service, SettingsForm } from '@/types/settings';
 import { byLanguage, translatedLanguages } from './productForm';
 import { isEmail } from './validate';
-
-export type SettingsTab = 'contacts' | 'offices' | 'integrations' | 'seo' | 'redirects' | 'other';
 
 /** Errors of the fields by «place:id:field», for example «redirect:3:from». */
 export type SettingsErrors = Record<string, string>;

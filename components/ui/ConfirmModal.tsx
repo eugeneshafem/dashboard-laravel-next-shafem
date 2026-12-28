@@ -20,6 +20,8 @@ type ConfirmModalProps = {
   /** accent: a safe action, green button. */
   tone?: 'danger' | 'accent';
   icon?: IconName;
+  /** Only explains why the action is impossible: one button «Зрозуміло». */
+  isNotice?: boolean;
   /** Field between the text and the buttons. */
   children?: ReactNode;
 };
@@ -36,6 +38,7 @@ export function ConfirmModal({
   loadingText = TEXT.removing,
   tone = 'danger',
   icon = 'trash',
+  isNotice,
   children,
 }: ConfirmModalProps) {
   const id = useId();
@@ -63,19 +66,27 @@ export function ConfirmModal({
         </div>
         {children}
         <div className="flex justify-end gap-2 max-lg:[&>*]:flex-1">
-          <Button variant="secondary" wide onClick={onClose}>
-            {TEXT.cancel}
-          </Button>
-          <Button
-            variant={tone === 'danger' ? 'danger' : 'primary'}
-            icon={icon}
-            wide
-            loading={loading}
-            loadingText={loadingText}
-            onClick={onConfirm}
-          >
-            {confirmLabel}
-          </Button>
+          {isNotice ? (
+            <Button variant="secondary" wide onClick={onClose}>
+              {TEXT.gotIt}
+            </Button>
+          ) : (
+            <>
+              <Button variant="secondary" wide onClick={onClose}>
+                {TEXT.cancel}
+              </Button>
+              <Button
+                variant={tone === 'danger' ? 'danger' : 'primary'}
+                icon={icon}
+                wide
+                loading={loading}
+                loadingText={loadingText}
+                onClick={onConfirm}
+              >
+                {confirmLabel}
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </Dialog>

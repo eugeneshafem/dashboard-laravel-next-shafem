@@ -150,3 +150,16 @@ test('настройки: редирект — повтор, поиск, уда�
   await page.getByRole('searchbox', { name: 'Знайти посилання' }).fill('немає');
   await expect(page.getByText('Нічого не знайдено')).toBeVisible();
 });
+
+test('настройки: вкладки не прыгают при переключении', async ({ page }) => {
+  await page.goto('/settings');
+  await page.waitForLoadState('networkidle');
+  const tabs = page.getByRole('navigation', { name: 'Розділи налаштувань' }).getByRole('link');
+  const places = () => tabs.evaluateAll((all) => all.map((tab) => JSON.stringify(tab.getBoundingClientRect())));
+  const before = await places();
+  for (const name of ['SEO', 'Інтеграції', 'Інше']) {
+    await tabs.filter({ hasText: name }).click();
+    await expect(tabs.filter({ hasText: name })).toHaveAttribute('aria-current', 'true');
+    expect(await places()).toEqual(before);
+  }
+});

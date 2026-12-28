@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { Dialog } from '@/components/ui/Dialog';
 import { MENU, type CounterKey, type MenuItem } from '@/config/menu';
@@ -14,6 +14,7 @@ import { findPlace, type MenuPlace } from '@/lib/menu';
 import type { User } from '@/types/user';
 import { Avatar } from './Avatar';
 import { LogoutButton } from './LogoutButton';
+import { MenuButton } from './MenuButton';
 import { SubMenuBox } from './SubMenuBox';
 
 type MobileHeaderProps = { user: User; counters: Record<CounterKey, number> };
@@ -22,7 +23,7 @@ type MobileHeaderProps = { user: User; counters: Record<CounterKey, number> };
 export function MobileHeader(props: MobileHeaderProps) {
   const pathname = usePathname();
   return (
-    <header className="mobile-header sticky top-0 z-100 flex h-[60px] items-center gap-2.5 border-b border-line bg-white pl-4 pr-1.5 lg:hidden print:hidden">
+    <header className="mobile-header sticky top-0 z-100 flex h-[60px] items-center gap-2.5 border-b border-line bg-white px-4 lg:hidden print:hidden">
       <Avatar initials={props.user.initials} className="size-9" />
       <Link
         href="/orders"
@@ -46,19 +47,38 @@ function SiteName({ versionClass }: { versionClass: string }) {
   );
 }
 
-const ICON_BUTTON = 'flex size-11 shrink-0 items-center justify-center rounded-8 -outline-offset-2';
+/** First the cross turns back into lines (two steps of .burger in globals.css), then the menu fades, in ms. */
+const CLOSE_TIME = 450;
 
 function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isTapped, setIsTapped] = useState(false);
+  const [isCross, setIsCross] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const place = findPlace(pathname);
   const close = () => setIsOpen(false);
 
+  // The menu is drawn with three lines first, or there is nothing to animate
+  useEffect(() => {
+    if (!isOpen) return;
+    const timer = window.setTimeout(() => setIsCross(true), 50);
+    return () => {
+      window.clearTimeout(timer);
+      setIsCross(false);
+      setIsClosing(false);
+    };
+  }, [isOpen]);
+
+  function closeSlowly() {
+    setIsCross(false);
+    setIsClosing(true);
+    window.setTimeout(close, CLOSE_TIME);
+  }
+
   return (
     <>
-      <button
-        type="button"
-        aria-label={TEXT.menu}
+      <MenuButton
+        label={TEXT.menu}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         onClick={(event) => {
@@ -66,28 +86,26 @@ function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname
           setIsTapped(event.detail > 0);
           setIsOpen(true);
         }}
-        className={ICON_BUTTON}
-      >
-        {/* CLIENT: bigger than in the design */}
-        <Icon name="menu" size={30} stroke={1.8} />
-      </button>
+        className="bg-surface-switch"
+      />
       <Dialog
         isOpen={isOpen}
         onClose={close}
         label={TEXT.mainMenu}
         hasQuietFocus={isTapped}
-        className="mobile-menu m-0 h-dvh max-h-none w-full max-w-none bg-nav text-white open:animate-[fadeIn_200ms]"
+        className={cn(
+          'mobile-menu m-0 h-dvh max-h-none w-full max-w-none bg-nav text-white open:animate-[fadeIn_200ms]',
+          isClosing && 'opacity-0 transition-opacity delay-300 duration-150',
+        )}
       >
         <div className="flex min-h-full flex-col px-2">
           {/* The cross stands exactly where the menu button is in the header. */}
-          <div className="-mr-0.5 flex h-[60px] shrink-0 items-center gap-2.5 border-b border-transparent pl-2">
+          <div className="mr-2 flex h-[60px] shrink-0 items-center gap-2.5 border-b border-transparent pl-2">
             <Icon name="logo" />
             <span className="grow">
               <SiteName versionClass="text-nav-note" />
             </span>
-            <button type="button" aria-label={TEXT.close} onClick={close} className={ICON_BUTTON}>
-              <Icon name="close" size={22} stroke={1.35} />
-            </button>
+            <MenuButton label={TEXT.close} isCross={isCross} onClick={closeSlowly} className="bg-nav-active-mobile" />
           </div>
           <nav aria-label={TEXT.mainMenu}>
             <ul>

@@ -4,6 +4,8 @@ export const TEXT = {
   save: 'Зберегти',
   saving: 'Зберігаємо…',
   cancel: 'Скасувати',
+  gotIt: 'Зрозуміло',
+  edit: 'Редагувати',
   remove: 'Видалити',
   removing: 'Видаляємо…',
   loading: 'Завантажуємо…',

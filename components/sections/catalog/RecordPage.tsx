@@ -50,6 +50,8 @@ type RecordPageProps = {
   /** Checks and stores the form. false: there are errors. */
   onSave: () => boolean;
   removeText?: string;
+  /** The page has its own window about deleting. */
+  onRemove?: () => void;
   /** The record cannot be deleted: the home page. */
   isPermanent?: boolean;
   children: ReactNode;
@@ -68,6 +70,7 @@ export function RecordPage({
   hasMobileTitle,
   onSave,
   removeText,
+  onRemove,
   isPermanent,
   children,
 }: RecordPageProps) {
@@ -106,7 +109,7 @@ export function RecordPage({
   const buttons = (
     <>
       {id && !isPermanent && (
-        <Button variant="danger" icon="trash" onClick={() => setOpened('remove')}>
+        <Button variant="danger" icon="trash" onClick={onRemove ?? (() => setOpened('remove'))}>
           {TEXT.remove}
         </Button>
       )}
@@ -147,7 +150,7 @@ export function RecordPage({
           </>
         }
       />
-      {isLong ? <div className="lg:hidden">{languages}</div> : languages}
+      {isLong && languages ? <div className="lg:hidden">{languages}</div> : languages}
       {children}
       <BottomBar>
         <div className="flex grow gap-2.5 [&>*]:flex-1">{buttons}</div>

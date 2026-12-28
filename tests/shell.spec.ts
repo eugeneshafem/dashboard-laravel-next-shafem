@@ -91,6 +91,7 @@ test('мобильное меню: после нажатия у крестика
   await expect(close).toBeVisible();
   expect(await hasFrame()).toBe(false);
   await close.click();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
   await button.focus();
   await page.keyboard.press('Enter');
   await expect(close).toBeVisible();

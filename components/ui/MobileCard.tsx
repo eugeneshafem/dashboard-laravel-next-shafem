@@ -34,6 +34,8 @@ type MobileCardProps = {
   details?: ReactNode;
   /** Buttons at the bottom. */
   actions?: ReactNode;
+  /** No line between the title and the first row. */
+  hasPlainHead?: boolean;
   className?: string;
 };
 
@@ -55,6 +57,7 @@ export function MobileCard({
   rows,
   details,
   actions,
+  hasPlainHead,
   className,
 }: MobileCardProps) {
   return (
@@ -104,7 +107,7 @@ export function MobileCard({
         </div>
       )}
       {!photo && !cover && (
-        <div className={cn('flex items-center gap-2.5', !note && 'pb-3')}>
+        <div className={cn('flex items-center gap-2.5', !note && !hasPlainHead && 'pb-3')}>
           {handle}
           {onSelect && <Checkbox aria-label={`Вибрати ${title}`} checked={isSelected ?? false} onChange={onSelect} />}
           {logo}
@@ -119,7 +122,7 @@ export function MobileCard({
         </div>
       )}
       {note && !photo && <p className="pb-3 pt-1 text-13 leading-[16px] text-ink-medium">{note}</p>}
-      <dl>
+      <dl className={cn(hasPlainHead && '[&>:first-child]:border-t-0')}>
         {rows.map((row) => (
           <div
             key={row.label}

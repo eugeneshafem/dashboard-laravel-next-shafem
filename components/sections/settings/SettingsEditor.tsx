@@ -7,16 +7,11 @@ import { PageHead } from '@/components/ui/PageHead';
 import { StickyBar } from '@/components/ui/StickyBar';
 import { LanguageTabs, UrlTabs } from '@/components/ui/Tabs';
 import { useToast } from '@/components/ui/Toasts';
+import { SETTINGS_TABS, type SettingsTab } from '@/config/settings-tabs';
 import { TEXT } from '@/config/texts';
 import { useUrlState } from '@/hooks/useUrlState';
 import { pageCrumbs } from '@/lib/menu';
-import {
-  checkSettings,
-  cleanSettings,
-  settingsLanguages,
-  type SettingsErrors,
-  type SettingsTab,
-} from '@/lib/settingsForm';
+import { checkSettings, cleanSettings, settingsLanguages, type SettingsErrors } from '@/lib/settingsForm';
 import type { Language } from '@/types/language';
 import type { SettingsForm } from '@/types/settings';
 import { ContactsTab } from './ContactsTab';
@@ -34,15 +29,6 @@ export type SettingsTabProps = {
   errors: SettingsErrors;
 };
 
-/** The opened tab is in the address: /settings?tab=seo */
-const TABS: { value: SettingsTab; label: string }[] = [
-  { value: 'contacts', label: 'Контактна інформація' },
-  { value: 'offices', label: 'Офіси' },
-  { value: 'integrations', label: 'Інтеграції' },
-  { value: 'seo', label: 'SEO' },
-  { value: 'redirects', label: 'Редиректи' },
-  { value: 'other', label: 'Інше' },
-];
 /** Tabs with texts in three languages. */
 const TRANSLATED: SettingsTab[] = ['contacts', 'offices', 'seo'];
 const TITLE = 'Загальні налаштування';
@@ -54,7 +40,7 @@ export function SettingsEditor({ initialForm }: { initialForm: SettingsForm }) {
   const [saved, setSaved] = useState(initialForm);
   const [language, setLanguage] = useState<Language>('uk');
   const [errors, setErrors] = useState<SettingsErrors>({});
-  const tab = TABS.find(({ value }) => value === params.get('tab'))?.value ?? 'contacts';
+  const tab = SETTINGS_TABS.find(({ value }) => value === params.get('tab'))?.value ?? 'contacts';
 
   function change(values: Partial<SettingsForm>) {
     const next = { ...form, ...values };
@@ -70,7 +56,7 @@ export function SettingsEditor({ initialForm }: { initialForm: SettingsForm }) {
     const found = checkSettings(next);
     setForm(next);
     setErrors(Object.assign({}, ...Object.values(found)));
-    const wrong = TABS.map(({ value }) => value).filter((value) => Object.keys(found[value] ?? {}).length);
+    const wrong = SETTINGS_TABS.map(({ value }) => value).filter((value) => Object.keys(found[value] ?? {}).length);
     if (!wrong.length) {
       setSaved(next);
       showToast('Налаштування збережено');
@@ -99,8 +85,9 @@ export function SettingsEditor({ initialForm }: { initialForm: SettingsForm }) {
       <StickyBar title={TITLE} actions={actions}>
         <PageHead isTight crumbs={pageCrumbs('/settings')} title={TITLE} actions={actions} />
       </StickyBar>
+      <UrlTabs isLarge param="tab" tabs={SETTINGS_TABS} label="Розділи налаштувань" />
+      {/* CLIENT: under the tabs on a phone. Above them they pushed the tabs down on some pages */}
       {languages && <div className="lg:hidden">{languages}</div>}
-      <UrlTabs isLarge param="tab" tabs={TABS} label="Розділи налаштувань" />
       {tab === 'contacts' && <ContactsTab {...tabProps} />}
       {tab === 'offices' && <OfficesTab {...tabProps} />}
       {tab === 'integrations' && <IntegrationsTab {...tabProps} />}

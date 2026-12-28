@@ -93,3 +93,6 @@ export const MENU: MenuGroup[] = [
     ],
   },
 ];
+
+/** Lists that are tabs of a page: their records have own addresses, «back» leads to the tab. */
+export const TAB_LISTS = [{ title: 'Ролі', path: '/access/roles', href: '/access?tab=roles' }];

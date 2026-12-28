@@ -8,7 +8,22 @@ import { UrlLink } from './UrlLink';
 
 export type Tab<Value extends string = string> = { value: Value; label: string };
 
-const TRACK = 'flex rounded-9 bg-surface-switch p-[3px]';
+const TRACK = 'flex gap-[3px] rounded-9 bg-surface-switch p-[3px]';
+
+/** CLIENT: every tab has its plate from the start, pressing changes only the colours. */
+const plate = (isCurrent: boolean) =>
+  cn(
+    'flex items-center rounded-7 transition-colors duration-200',
+    isCurrent ? 'bg-white font-semibold text-accent-text' : 'bg-white/50 font-medium text-ink-medium hover:text-ink',
+  );
+
+function TabName({ children }: { children: string }) {
+  return (
+    <span data-name={children} className="tab-name">
+      {children}
+    </span>
+  );
+}
 
 type UrlTabsProps = {
   /** Key in the address: ?status=new. The first tab has no key. */
@@ -35,15 +50,12 @@ export function UrlTabs({ param, tabs, label, isCompact, isLarge }: UrlTabsProps
             href={hrefWith({ [param]: index ? tab.value : null })}
             aria-current={isCurrent ? 'true' : undefined}
             className={cn(
-              'flex items-center rounded-7 px-3.5 font-medium max-lg:h-9 max-lg:px-[13px] max-lg:text-13.5',
-              isLarge ? 'h-[34px] text-13 max-lg:!px-[11px]' : 'h-[30px] text-12.5',
-              isLarge && isCurrent && 'font-semibold',
-              isCurrent
-                ? 'bg-white text-ink shadow-tab max-lg:font-semibold max-lg:shadow-none'
-                : 'text-ink-tab transition-colors hover:text-ink max-lg:text-ink-medium',
+              plate(isCurrent),
+              'px-3 max-lg:h-9 max-lg:text-13.5',
+              isLarge ? 'h-[34px] text-13 max-lg:!px-2.5' : 'h-[30px] text-12.5',
             )}
           >
-            {tab.label}
+            <TabName>{tab.label}</TabName>
           </UrlLink>
         );
       })}
@@ -84,15 +96,12 @@ export function Switch<Value extends string>({
             aria-pressed={isCurrent}
             onClick={() => onChange(tab.value)}
             className={cn(
-              'flex items-center justify-center whitespace-nowrap rounded-7',
-              size === 'md'
-                ? 'flex-1 px-3 text-13'
-                : cn('px-2.5 text-11.5 font-medium max-lg:text-13', isCurrent && 'max-lg:font-semibold'),
-              isCurrent ? 'bg-white' : 'text-ink-medium transition-colors hover:text-ink',
-              size === 'md' && (isCurrent ? 'font-semibold text-accent-text' : 'font-medium'),
+              plate(isCurrent),
+              'justify-center whitespace-nowrap',
+              size === 'md' ? 'flex-1 px-3 text-13' : 'px-2.5 text-11.5 max-lg:text-13',
             )}
           >
-            {tab.label}
+            <TabName>{tab.label}</TabName>
           </button>
         );
       })}
@@ -131,12 +140,12 @@ export function LanguageTabs({ value, onChange, translated }: LanguageTabsProps)
             aria-pressed={isCurrent}
             onClick={() => onChange(tab.value)}
             className={cn(
-              'flex h-[30px] items-center gap-[7px] rounded-7 text-12.5 font-medium max-lg:h-9',
-              translated ? 'px-3' : 'px-3.5 max-lg:px-[13px] max-lg:text-13.5',
-              isCurrent ? 'bg-white text-ink' : 'text-ink-medium transition-colors hover:text-ink',
+              plate(isCurrent),
+              'h-[30px] gap-[7px] text-12.5 max-lg:h-9',
+              translated ? 'px-3 max-lg:px-2.5' : 'px-3.5 max-lg:px-[13px] max-lg:text-13.5',
             )}
           >
-            {tab.label}
+            <TabName>{tab.label}</TabName>
             {translated && (
               <span
                 role="img"
