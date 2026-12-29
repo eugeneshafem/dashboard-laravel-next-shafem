@@ -11,7 +11,11 @@ export function sanitizeHtml(html: string): string {
   doc.body.querySelectorAll('*').forEach((el) => {
     for (const { name, value } of [...el.attributes]) {
       const isUrl = name === 'href' || name === 'src';
-      if (name.startsWith('on') || name === 'srcdoc' || (isUrl && !isSafeUrl(value))) el.removeAttribute(name);
+      // Loaded photos and videos have a temporary address until the server gives a real one
+      const isLoaded = name === 'src' && value.startsWith('blob:') && el.matches('img, video');
+      if (name.startsWith('on') || name === 'srcdoc' || (isUrl && !isLoaded && !isSafeUrl(value))) {
+        el.removeAttribute(name);
+      }
     }
   });
   return doc.body.innerHTML;
