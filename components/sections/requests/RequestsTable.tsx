@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { ActionMenu } from '@/components/ui/ActionMenu';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { StatusButton, StatusSelect } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -17,7 +18,7 @@ import { Pagination } from '@/components/ui/Pagination';
 import { PeriodFilter, PeriodSheet, periodLabel, periodRange } from '@/components/ui/PeriodFilter';
 import { PhoneLink } from '@/components/ui/PhoneLink';
 import { SelectionBar } from '@/components/ui/SelectionBar';
-import { SheetOptions } from '@/components/ui/SheetList';
+import { SheetActions, SheetOptions } from '@/components/ui/SheetList';
 import { UrlTabs } from '@/components/ui/Tabs';
 import { useToast } from '@/components/ui/Toasts';
 import { TEXT } from '@/config/texts';
@@ -50,6 +51,8 @@ export function RequestsTable({ initialRequests }: { initialRequests: FormReques
   const [isPeriodOpen, setIsPeriodOpen] = useState(false);
   /** Request whose status is being changed on a phone. */
   const [statusId, setStatusId] = useState<string | null>(null);
+  /** Panel of «Масові дії» on a phone and its second step. */
+  const [bulkSheet, setBulkSheet] = useState<'actions' | 'status' | null>(null);
 
   const search = params.get('q') ?? '';
   const tab = params.get('status') ?? '';
@@ -69,8 +72,15 @@ export function RequestsTable({ initialRequests }: { initialRequests: FormReques
   const pageIds = rows.map(({ id }) => id);
 
   const reset = () => update({ q: null, status: null, period: null, from: null, to: null });
-  const setState = (id: string, state: RequestState) =>
-    setRequests((prev) => prev.map((request) => (request.id === id ? { ...request, state } : request)));
+  const setState = (ids: Iterable<string>, state: RequestState) => {
+    const set = new Set(ids);
+    setRequests((prev) => prev.map((request) => (set.has(request.id) ? { ...request, state } : request)));
+  };
+  function setSelectedState(state: RequestState) {
+    setState(selection.ids, state);
+    showToast(`Статус змінено на «${requestState(state).label}»`);
+    selection.clear();
+  }
 
   function remove() {
     setRequests((prev) => prev.filter(({ id }) => !removing.includes(id)));
@@ -79,6 +89,8 @@ export function RequestsTable({ initialRequests }: { initialRequests: FormReques
     selection.clear();
   }
   const removeSelected = () => setRemoving([...selection.ids]);
+  const askSelection = () => showToast('Спочатку виберіть заявки', { tone: 'error' });
+  const openBulk = () => (selection.count ? setBulkSheet('actions') : askSelection());
 
   const columns: Column<FormRequest>[] = [
     {
@@ -128,7 +140,7 @@ export function RequestsTable({ initialRequests }: { initialRequests: FormReques
           label={`Статус заявки №${id}`}
           options={REQUEST_STATES}
           value={state}
-          onChange={(next) => setState(id, next)}
+          onChange={(next) => setState([id], next)}
         />
       ),
     },
@@ -154,7 +166,35 @@ export function RequestsTable({ initialRequests }: { initialRequests: FormReques
         <SearchField value={search} onChange={(q) => update({ q })} placeholder={SEARCH} className="max-lg:grow" />
         <div className="flex gap-2 max-lg:hidden">
           <PeriodFilter value={period} onChange={setPeriod} />
-          {selection.count > 0 && <SelectionActions onRemove={removeSelected} onClear={selection.clear} />}
+          {/* CLIENT: «Масові дії» with the change of the status are not in the design of this page */}
+          {selection.count ? (
+            <>
+              <ActionMenu
+                label={TEXT.bulkActions}
+                actions={[
+                  {
+                    label: 'Змінити статус',
+                    icon: 'refresh',
+                    children: REQUEST_STATES.map(({ value, label, dot }) => ({
+                      label,
+                      dot,
+                      onSelect: () => setSelectedState(value),
+                    })),
+                  },
+                ]}
+                trigger={(props) => (
+                  <Button {...props} hasList>
+                    {`${TEXT.bulkActions} (${selection.count})`}
+                  </Button>
+                )}
+              />
+              <SelectionActions onRemove={removeSelected} onClear={selection.clear} />
+            </>
+          ) : (
+            <Button hasList onClick={askSelection}>
+              {TEXT.bulkActions}
+            </Button>
+          )}
         </div>
         <IconButton
           icon="calendar"
@@ -169,13 +209,18 @@ export function RequestsTable({ initialRequests }: { initialRequests: FormReques
         onReset={reset}
       />
       {rows.length > 0 && (
-        <Checkbox
-          checked={pageIds.every(selection.has)}
-          onChange={() => selection.toggleAll(pageIds)}
-          className="h-11 gap-2.5 self-start lg:hidden"
-        >
-          <span className="text-14 font-medium text-ink">{TEXT.selectAll}</span>
-        </Checkbox>
+        <div className="flex items-center gap-2 lg:hidden">
+          <Checkbox
+            checked={pageIds.every(selection.has)}
+            onChange={() => selection.toggleAll(pageIds)}
+            className="grow gap-2.5"
+          >
+            <span className="text-14 font-medium text-ink">{TEXT.selectAll}</span>
+          </Checkbox>
+          <Button hasList onClick={openBulk}>
+            {TEXT.bulkActions}
+          </Button>
+        </div>
       )}
 
       <DataTable
@@ -237,17 +282,42 @@ export function RequestsTable({ initialRequests }: { initialRequests: FormReques
       />
       <Pagination {...pages} selected={selection.count} />
 
-      <SelectionBar count={selection.count} onRemove={removeSelected} onClear={selection.clear} />
+      <SelectionBar count={selection.count} onRemove={removeSelected} onClear={selection.clear}>
+        <Button hasList onClick={openBulk}>
+          {TEXT.bulkActions}
+        </Button>
+      </SelectionBar>
       <PeriodSheet isOpen={isPeriodOpen} onClose={() => setIsPeriodOpen(false)} value={period} onChange={setPeriod} />
       <BottomSheet isOpen={statusId !== null} onClose={() => setStatusId(null)} title={`Статус заявки №${statusId}`}>
         <SheetOptions
           options={REQUEST_STATES}
           value={requests.find(({ id }) => id === statusId)?.state}
           onSelect={(state) => {
-            if (statusId) setState(statusId, state);
+            if (statusId) setState([statusId], state);
             setStatusId(null);
           }}
         />
+      </BottomSheet>
+      <BottomSheet
+        isOpen={bulkSheet !== null}
+        onClose={() => setBulkSheet(null)}
+        title={bulkSheet === 'status' ? 'Змінити статус' : `${TEXT.bulkActions}, вибрано ${selection.count}`}
+      >
+        {bulkSheet === 'status' ? (
+          <SheetOptions
+            options={REQUEST_STATES}
+            onSelect={(state) => {
+              setSelectedState(state);
+              setBulkSheet(null);
+            }}
+          />
+        ) : (
+          <SheetActions
+            actions={[
+              { label: 'Змінити статус', icon: 'refresh', hasNext: true, onSelect: () => setBulkSheet('status') },
+            ]}
+          />
+        )}
       </BottomSheet>
       <ConfirmModal
         isOpen={removing.length > 0}

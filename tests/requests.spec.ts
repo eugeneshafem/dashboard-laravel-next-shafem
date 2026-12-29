@@ -25,6 +25,34 @@ test('заявки: выбор, удаление, поиск и вкладки',
   await expect(page.getByText('Показано 1–2 з 2')).toBeVisible();
 });
 
+test('заявки: смена статуса у выбранных', async ({ page, viewport }) => {
+  await page.goto('/requests');
+  const phone = isPhone(viewport?.width);
+  const button = (name: string) => page.getByRole('button', { name, exact: true }).filter({ visible: true });
+  const row = (id: string) =>
+    (phone ? page.locator('.mobile-card') : page.locator('tbody tr')).filter({ hasText: `№${id}` });
+  await expect(async () => {
+    await button('Масові дії').first().click();
+    await expect(page.getByText('Спочатку виберіть заявки').first()).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  for (const id of ['252', '251']) await row(id).getByRole('checkbox').click();
+  if (phone) {
+    await button('Масові дії').last().click();
+    await expect(page.getByText('Масові дії, вибрано 2')).toBeVisible();
+    await button('Змінити статус').click();
+    await button('Виконана').click();
+  } else {
+    await button('Масові дії (2)').click();
+    await page.getByRole('menuitem', { name: 'Змінити статус' }).click();
+    await page.getByRole('menuitem', { name: 'Виконана' }).click();
+  }
+  await expect(page.getByText('Статус змінено на «Виконана»')).toBeVisible();
+  for (const id of ['252', '251']) {
+    await expect(row(id)).toContainText('Виконана');
+    await expect(row(id).getByRole('checkbox')).not.toBeChecked();
+  }
+});
+
 test('заявка: статус и комментарий', async ({ page }) => {
   await page.goto('/requests/250');
   await expect(page.getByText('Є коментар')).toHaveCount(0);

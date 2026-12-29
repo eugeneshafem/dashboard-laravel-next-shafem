@@ -4,12 +4,13 @@ import type { ReactNode } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/paths';
 import { cn } from '@/lib/cn';
-import { OptionDot, PANEL } from './OptionList';
+import { OptionDot, PANEL, type Option } from './OptionList';
 import { Popover, type TriggerProps } from './Popover';
 
 export type Action = {
   label: string;
   icon?: IconName;
+  dot?: Option['dot'];
   dotColor?: string;
   onSelect?: () => void;
   /** Second level that opens to the side. */
