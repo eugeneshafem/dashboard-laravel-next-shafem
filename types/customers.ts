@@ -1,6 +1,6 @@
 import type { IsoDate } from '@/lib/dates';
 import type { PaymentState } from './orders';
-import type { CurrencyCode } from './settings';
+import type { CurrencyCode } from './currency';
 
 /** Retail or wholesale: the group decides which prices the buyer sees. */
 export type CustomerGroup = 'retail' | 'wholesale';

@@ -15,7 +15,6 @@ import { checkSettings, cleanSettings, settingsLanguages, type SettingsErrors } 
 import type { Language } from '@/types/language';
 import type { SettingsForm } from '@/types/settings';
 import { ContactsTab } from './ContactsTab';
-import { CurrencyTab } from './CurrencyTab';
 import { IntegrationsTab } from './IntegrationsTab';
 import { OfficesTab } from './OfficesTab';
 import { RedirectsTab } from './RedirectsTab';
@@ -93,7 +92,6 @@ export function SettingsEditor({ initialForm }: { initialForm: SettingsForm }) {
       {tab === 'offices' && <OfficesTab {...tabProps} />}
       {tab === 'integrations' && <IntegrationsTab {...tabProps} />}
       {tab === 'seo' && <SeoTab {...tabProps} />}
-      {tab === 'currency' && <CurrencyTab {...tabProps} />}
       {tab === 'redirects' && <RedirectsTab {...tabProps} />}
       {tab === 'other' && <p className="py-20 text-center text-14 text-ink-secondary">Тут поки порожньо</p>}
       <BottomBar>

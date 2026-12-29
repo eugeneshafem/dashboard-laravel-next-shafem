@@ -8,7 +8,7 @@ import { useRecordForm } from '@/hooks/useRecordForm';
 import { currencyOptions } from '@/lib/currencies';
 import { groupRemoveText } from '@/lib/customerOptions';
 import type { GroupRecord } from '@/types/customers';
-import type { CurrencyCode } from '@/types/settings';
+import type { CurrencyCode } from '@/types/currency';
 
 type GroupEditorProps = {
   /** Without an id it is a new group. */
@@ -43,7 +43,7 @@ export function GroupEditor({ group, currencies }: GroupEditorProps) {
           <Select
             label="Валюта"
             sheetTitle="Валюта"
-            // The saved currency may be deleted from the settings
+            // The saved currency may be deleted from the list of currencies
             options={currencyOptions([...currencies, group.currency])}
             value={form.currency}
             onChange={(currency) => change({ currency })}

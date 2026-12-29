@@ -60,6 +60,8 @@ export const MENU: MenuGroup[] = [
           { title: 'Фільтри', href: '/products/filters' },
           { title: 'Бренди', href: '/products/brands' },
           { title: 'Відгуки', href: '/products/reviews' },
+          // CLIENT: not in the design
+          { title: 'Валюта', href: '/products/currency' },
           { title: 'Імпорт / Експорт', href: '/products/import-export' },
         ],
       },

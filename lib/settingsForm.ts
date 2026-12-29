@@ -1,7 +1,6 @@
 // New rows, checks and clean-up of the settings page.
 import type { SettingsTab } from '@/config/settings-tabs';
-import type { CurrencyRow, Office, Redirect, Service, SettingsForm } from '@/types/settings';
-import { parseRate } from './currencies';
+import type { Office, Redirect, Service, SettingsForm } from '@/types/settings';
 import { byLanguage, translatedLanguages } from './productForm';
 import { isEmail } from './validate';
 
@@ -29,7 +28,6 @@ export const newOffice = (): Office => ({
   email: '',
   isActive: true,
 });
-export const newCurrency = (): CurrencyRow => ({ id: newId(), rate: '', isDefault: false });
 export const newRedirect = (): Redirect => ({ id: newId(), from: '', to: '' });
 
 /** Languages where every text of the settings is filled. */
@@ -53,7 +51,6 @@ export function cleanSettings(form: SettingsForm): SettingsForm {
     offices: form.offices.filter(({ name, address, phone, email }) =>
       [name.uk, address.uk, phone, email].some((value) => value.trim()),
     ),
-    currencies: form.currencies.filter(({ code, rate }) => code || rate),
     redirects: form.redirects.filter(({ from, to }) => from.trim() || to.trim()),
   };
 }
@@ -87,12 +84,6 @@ export function checkSettings(form: SettingsForm): Partial<Record<SettingsTab, S
   const integrations: SettingsErrors = {};
   for (const service of form.services) Object.assign(integrations, checkService(service));
 
-  const currency: SettingsErrors = {};
-  for (const { id, code, rate } of form.currencies) {
-    if (!code) currency[`currency:${id}:code`] = 'Виберіть валюту';
-    if (!parseRate(rate)) currency[`currency:${id}:rate`] = 'Вкажіть курс';
-  }
-
   const redirects: SettingsErrors = {};
   for (const { id, from, to } of form.redirects) {
     if (!from.trim()) redirects[`redirect:${id}:from`] = 'Вкажіть посилання';
@@ -101,7 +92,6 @@ export function checkSettings(form: SettingsForm): Partial<Record<SettingsTab, S
   return {
     contacts,
     offices,
-    currency,
     integrations,
     redirects: { ...redirects, ...repeatedRedirects(form.redirects) },
   };

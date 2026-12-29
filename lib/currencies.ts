@@ -1,6 +1,6 @@
 // Currencies of the shop: names, signs, rates.
 import type { Option } from '@/components/ui/OptionList';
-import type { CurrencyCode, CurrencyRow } from '@/types/settings';
+import type { CurrencyCode, CurrencyRow } from '@/types/currency';
 
 // CLIENT: these four currencies
 export const CURRENCIES: { code: CurrencyCode; name: string; sign: string }[] = [
@@ -48,4 +48,25 @@ export function setDefaultCurrency(rows: CurrencyRow[], id: string): CurrencyRow
     const rate = parseRate(row.rate);
     return { ...row, isDefault: row.id === id, rate: row.id === id ? '1' : rate ? roundRate(rate / base) : row.rate };
   });
+}
+
+/** Price of a dollar in hryvnias, whatever the default currency is. */
+export function dollarRate(rows: CurrencyRow[]): string | undefined {
+  const [dollar, hryvnia] = ['USD', 'UAH'].map((code) => parseRate(rows.find((row) => row.code === code)?.rate ?? ''));
+  return dollar && hryvnia ? roundRate(dollar / hryvnia) : undefined;
+}
+
+export const newCurrency = (): CurrencyRow => ({ id: `new-${Date.now()}`, rate: '', isDefault: false });
+
+/** Rows that were added and left empty are not saved. */
+export const cleanCurrencies = (rows: CurrencyRow[]) => rows.filter(({ code, rate }) => code || rate);
+
+/** Errors of the fields by «id:field». */
+export function checkCurrencies(rows: CurrencyRow[]): Record<string, string> {
+  const errors: Record<string, string> = {};
+  for (const { id, code, rate } of rows) {
+    if (!code) errors[`${id}:code`] = 'Виберіть валюту';
+    if (!parseRate(rate)) errors[`${id}:rate`] = 'Вкажіть курс';
+  }
+  return errors;
 }

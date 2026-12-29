@@ -46,17 +46,6 @@ export type SeoTemplate = {
 
 export type Redirect = { id: string; from: string; to: string };
 
-export type CurrencyCode = 'UAH' | 'USD' | 'EUR' | 'PLN';
-
-export type CurrencyRow = {
-  id: string;
-  /** Empty until it is chosen in a new row. */
-  code?: CurrencyCode;
-  /** Price of one unit in the default currency, as typed: «41,5». The default one has 1. */
-  rate: string;
-  isDefault: boolean;
-};
-
 /** Everything the settings page changes. */
 export type SettingsForm = {
   siteName: string;
@@ -69,6 +58,5 @@ export type SettingsForm = {
   offices: Office[];
   services: Service[];
   seo: SeoTemplate[];
-  currencies: CurrencyRow[];
   redirects: Redirect[];
 };
