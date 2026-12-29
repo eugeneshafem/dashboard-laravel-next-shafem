@@ -74,6 +74,8 @@ export function DataTable<Row>({
   const minWidth = columns.reduce((sum, column) => sum + column.width, checkWidth);
   const ids = rows.filter((row) => !isLocked?.(row)).map(rowId);
 
+  const isEmpty = !rows.length && Boolean(empty);
+
   // Shadows of the pinned columns appear only when something is hidden under them.
   useEffect(() => {
     const el = scroller.current;
@@ -85,12 +87,14 @@ export function DataTable<Row>({
     update();
     const observer = new ResizeObserver(update);
     observer.observe(el);
+    // Another set of columns changes only the table inside, not its frame
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
     el.addEventListener('scroll', update, { passive: true });
     return () => {
       observer.disconnect();
       el.removeEventListener('scroll', update);
     };
-  }, []);
+  }, [isEmpty]);
 
   /** Sticky offset of a pinned column and its shadow edge. */
   function pin(index: number): { className?: string; style?: CSSProperties } {
@@ -114,7 +118,7 @@ export function DataTable<Row>({
     columns[0].pin === 'left' ? 'sticky left-0 z-2 bg-inherit' : 'relative',
   );
 
-  if (!rows.length && empty) return <>{empty}</>;
+  if (isEmpty) return <>{empty}</>;
 
   return (
     <div className={cn('data-table', className)}>
