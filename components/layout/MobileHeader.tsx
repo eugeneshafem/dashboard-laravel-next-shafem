@@ -13,14 +13,16 @@ import { cn } from '@/lib/cn';
 import { findPlace, type MenuPlace } from '@/lib/menu';
 import type { User } from '@/types/user';
 import { Avatar } from './Avatar';
+import { DollarRate } from './DollarRate';
 import { LogoutButton } from './LogoutButton';
 import { MenuButton } from './MenuButton';
 import { SubMenuBox } from './SubMenuBox';
 
-type MobileHeaderProps = { user: User; counters: Record<CounterKey, number> };
+type MobileMenuProps = { user: User; counters: Record<CounterKey, number> };
+type MobileHeaderProps = MobileMenuProps & { dollarRate?: string };
 
 /** Top bar with the menu on phones and tablets. A new page starts with a closed menu. */
-export function MobileHeader(props: MobileHeaderProps) {
+export function MobileHeader({ dollarRate, ...props }: MobileHeaderProps) {
   const pathname = usePathname();
   return (
     <header className="mobile-header sticky top-0 z-100 flex h-[60px] items-center gap-2.5 border-b border-line bg-white px-4 lg:hidden print:hidden">
@@ -32,6 +34,10 @@ export function MobileHeader(props: MobileHeaderProps) {
         <Avatar className="size-9" />
         <SiteName versionClass="text-ink-secondary" />
       </Link>
+      <DollarRate
+        rate={dollarRate}
+        className="pr-1 text-14 [@media(max-width:350px)]:pr-0 [@media(max-width:350px)]:text-12"
+      />
       <MobileMenu key={pathname} pathname={pathname} {...props} />
     </header>
   );
@@ -49,7 +55,7 @@ function SiteName({ versionClass }: { versionClass: string }) {
 /** First the cross turns back into lines (two steps of .burger in globals.css), then the menu fades, in ms. */
 const CLOSE_TIME = 450;
 
-function MobileMenu({ user, counters, pathname }: MobileHeaderProps & { pathname: string }) {
+function MobileMenu({ user, counters, pathname }: MobileMenuProps & { pathname: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isTapped, setIsTapped] = useState(false);
   const [isCross, setIsCross] = useState(false);

@@ -37,7 +37,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       </head>
       <body className="font-primary">
         <ToastProvider>
-          <MobileHeader user={user} counters={counters} />
+          <MobileHeader user={user} counters={counters} dollarRate={dollarRate} />
           <div className="global-wrapper flex min-h-dvh max-lg:min-h-0">
             <Sidebar counters={counters} />
             <div className="flex min-w-0 grow flex-col">
