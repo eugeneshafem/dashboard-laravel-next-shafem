@@ -483,7 +483,7 @@ export function RichEditor({
                 options={BLOCKS}
                 value={block}
                 onSelect={(next) => run('formatBlock', next)}
-                className="mr-auto min-w-0 !border-0 !px-1 text-14"
+                className="mr-auto min-w-0 !shrink !border-0 !px-1 text-14"
               />
               <Tools tools={MOBILE_TOOLS} onRun={run} />
               {urlTool('link')}

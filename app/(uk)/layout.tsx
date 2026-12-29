@@ -9,11 +9,12 @@ import { SETTINGS } from '@/config/settings';
 import { getDollarRate } from '@/lib/api/currencies';
 import { getCurrentUser, getMenuCounters } from '@/lib/api/session';
 import { fontPrimary } from '@/lib/fonts';
-import './globals.css';
+import '@/app/globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SETTINGS.siteUrl),
   title: { default: SETTINGS.siteName, template: `%s — ${SETTINGS.siteName}` },
+  manifest: '/manifest.webmanifest',
   // Admin panel: closed from search engines.
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   formatDetection: { telephone: false, date: false, address: false, email: false },

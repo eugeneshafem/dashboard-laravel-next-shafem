@@ -5,6 +5,10 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
+# английская версия, собирается сама: i18n/build-en.mjs
+/app/(en)/
+/en/
+
 # секреты — никогда в git
 .env*
 

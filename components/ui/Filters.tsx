@@ -83,6 +83,9 @@ export function FilterButton({ trigger, children, onClear }: FilterButtonProps) 
   );
 }
 
+const ALL = 'усі';
+const shortAll = (label: string) => (label.startsWith(`${ALL} `) ? ALL : label);
+
 type FilterSelectProps<Value extends string> = {
   /** «Оплата» → the button shows «Оплата: усі». */
   title: string;
@@ -95,7 +98,7 @@ type FilterSelectProps<Value extends string> = {
 export function FilterSelect<Value extends string>({ title, options, value, onChange }: FilterSelectProps<Value>) {
   const current = options.find((option) => option.value === value) ?? options[0];
   // «Усі теги» in the list, «Тег: усі» on the button
-  const caption = current === options[0] ? current.label.toLowerCase().replace(/^усі .+/, 'усі') : current.label;
+  const caption = current === options[0] ? shortAll(current.label.toLowerCase()) : current.label;
   return (
     <Popover label={title} trigger={(props) => <FilterButton trigger={props}>{`${title}: ${caption}`}</FilterButton>}>
       {(close) => (

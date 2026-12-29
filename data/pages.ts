@@ -8,13 +8,13 @@ const IHOR = 'Ігор Дяченко';
 const page = (
   id: string,
   slug: string,
-  [uk, ru, en]: [uk: string, ru: string, en?: string],
+  name: ShopPage['name'],
   changedAt: string,
   changedBy: string,
   state?: 'off' | 'draft',
 ): ShopPage => ({
   id,
-  name: { uk, ru, en },
+  name,
   slug,
   template: slug ? 'page' : 'home',
   isActive: !state,
@@ -23,17 +23,19 @@ const page = (
   changedBy,
 });
 
+const names = (uk: string, ru: string, en?: string) => ({ uk, ru, en });
+
 export const PAGES: ShopPage[] = [
-  page('home', '', ['Головна', 'Главная'], '2026-12-24T16:48', ADMIN),
-  page('about', 'pro-kompaniyu', ['Про компанію', 'О компании', 'About us'], '2026-12-18T12:30', IHOR),
-  page('delivery', 'dostavka-ta-oplata', ['Доставка та оплата', 'Доставка и оплата'], '2026-12-15T09:15', ADMIN),
-  page('returns', 'povernennya', ['Повернення та обмін', 'Возврат и обмен', 'Returns'], '2026-12-15T09:02', ADMIN),
-  page('warranty', 'garantiya', ['Гарантія', 'Гарантия'], '2026-12-02T14:20', IHOR),
-  page('wholesale', 'opt', ['Оптовим покупцям', 'Оптовым покупателям'], '2026-11-27T10:05', ADMIN, 'draft'),
-  page('contacts', 'kontakty', ['Контакти', 'Контакты', 'Contacts'], '2026-11-20T15:40', IHOR),
-  page('privacy', 'polityka', ['Політика конфіденційності', 'Политика конфиденциальности', 'Privacy policy'], '2026-11-12T11:35', ADMIN),
-  page('offer', 'oferta', ['Договір оферти', 'Договор оферты', 'Offer agreement'], '2026-11-12T11:10', ADMIN),
-  page('vacancies', 'vakansiyi', ['Вакансії', 'Вакансии'], '2026-11-05T13:25', IHOR, 'off'),
+  page('home', '', names('Головна', 'Главная'), '2026-12-24T16:48', ADMIN),
+  page('about', 'pro-kompaniyu', names('Про компанію', 'О компании', 'About us'), '2026-12-18T12:30', IHOR),
+  page('delivery', 'dostavka-ta-oplata', names('Доставка та оплата', 'Доставка и оплата'), '2026-12-15T09:15', ADMIN),
+  page('returns', 'povernennya', names('Повернення та обмін', 'Возврат и обмен', 'Returns'), '2026-12-15T09:02', ADMIN),
+  page('warranty', 'garantiya', names('Гарантія', 'Гарантия'), '2026-12-02T14:20', IHOR),
+  page('wholesale', 'opt', names('Оптовим покупцям', 'Оптовым покупателям'), '2026-11-27T10:05', ADMIN, 'draft'),
+  page('contacts', 'kontakty', names('Контакти', 'Контакты', 'Contacts'), '2026-11-20T15:40', IHOR),
+  page('privacy', 'polityka', names('Політика конфіденційності', 'Политика конфиденциальности', 'Privacy policy'), '2026-11-12T11:35', ADMIN),
+  page('offer', 'oferta', names('Договір оферти', 'Договор оферты', 'Offer agreement'), '2026-11-12T11:10', ADMIN),
+  page('vacancies', 'vakansiyi', names('Вакансії', 'Вакансии'), '2026-11-05T13:25', IHOR, 'off'),
 ]; // prettier-ignore
 
 /** Ukrainian and Russian; the English translation is not ready yet, as in the design. */

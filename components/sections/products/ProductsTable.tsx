@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/paths';
 import { CategoryPicker } from '@/components/sections/categories/CategoryPicker';
@@ -304,13 +304,16 @@ export function ProductsTable({ initialProducts, categories }: ProductsTableProp
       title: 'Ціна',
       width: 290,
       sortable: true,
-      cell: ({ prices }) =>
-        PRICE_GROUPS.map(({ key, title }) => (
-          <div key={key} className="flex h-5 items-center gap-2">
-            <span className="w-[54px] shrink-0 text-12 text-ink-secondary">{title}</span>
-            <ProductPrice price={prices[key]} />
-          </div>
-        )),
+      cell: ({ prices }) => (
+        <div className="grid auto-rows-[20px] grid-cols-[minmax(54px,auto)_1fr] items-center gap-x-2">
+          {PRICE_GROUPS.map(({ key, title }) => (
+            <Fragment key={key}>
+              <span className="text-12 text-ink-secondary">{title}</span>
+              <ProductPrice price={prices[key]} />
+            </Fragment>
+          ))}
+        </div>
+      ),
     },
     {
       key: 'updated',

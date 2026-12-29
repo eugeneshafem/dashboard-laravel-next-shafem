@@ -1,8 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { SETTINGS } from '@/config/settings';
 
-export default function manifest(): MetadataRoute.Manifest {
-  return {
+export const dynamic = 'force-static';
+
+/** A route, not app/manifest.ts: that file can only be one for the whole site, and the English version has its own. */
+export function GET() {
+  const manifest: MetadataRoute.Manifest = {
     name: `${SETTINGS.siteName}, адмін-панель`,
     short_name: SETTINGS.siteName,
     start_url: '/orders',
@@ -14,4 +17,5 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: '/favicons/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],
   };
+  return Response.json(manifest, { headers: { 'Content-Type': 'application/manifest+json' } });
 }

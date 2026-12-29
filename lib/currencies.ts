@@ -22,22 +22,23 @@ export const currencyOptions = (codes: CurrencyCode[]): Option<CurrencyCode>[] =
     label: currencyLabel(code),
   }));
 
-/** «41,5» → 41.5. Empty or wrong text → 0. */
-export const parseRate = (rate: string) => Number(rate.replace(',', '.')) || 0;
+/** Decimal sign of the language of the panel: a comma in Ukrainian. */
+const DECIMAL = (1.5).toLocaleString('uk').charAt(1);
 
-/** Keeps digits and one comma while typing. */
-export const cleanRate = (text: string) =>
-  text
-    .replace(/\./g, ',')
-    .replace(/[^\d,]/g, '')
-    .replace(/(,.*),/g, '$1')
-    .slice(0, 12);
+/** «41,5» → 41.5. Empty or wrong text → 0. */
+export const parseRate = (rate: string) => Number(rate.replace(DECIMAL, '.')) || 0;
+
+/** Keeps digits and one decimal sign while typing. */
+export function cleanRate(text: string) {
+  const [whole, ...rest] = text.replace(/[^\d.,]/g, '').split(/[.,]/);
+  return (rest.length ? `${whole}${DECIMAL}${rest.join('')}` : whole).slice(0, 12);
+}
 
 /** Six digits are enough for a rate; 41.49997 after two conversions is 41.5 again. */
 function roundRate(rate: number) {
   const short = Number(rate.toFixed(2));
   const isShort = Math.abs(short - rate) < rate * 0.00002;
-  return String(isShort ? short : Number(rate.toPrecision(6))).replace('.', ',');
+  return String(isShort ? short : Number(rate.toPrecision(6))).replace('.', DECIMAL);
 }
 
 /** Another default currency: its rate becomes 1 and the others are counted again, so that prices stay the same. */

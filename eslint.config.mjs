@@ -14,8 +14,16 @@ export default defineConfig([
   },
   {
     // Node tooling scripts and configs: CommonJS and console output are fine.
-    files: ['scripts/**', '*.config.js'],
+    files: ['scripts/**', 'i18n/**', '*.config.js'],
     rules: { '@typescript-eslint/no-require-imports': 'off', 'no-console': 'off' },
   },
-  globalIgnores(['.next/**', 'node_modules/**', 'deploy/**', 'next-env.d.ts', 'test-results/**']),
+  globalIgnores([
+    '.next/**',
+    'node_modules/**',
+    'deploy/**',
+    'next-env.d.ts',
+    'test-results/**',
+    'en/**',
+    'app/(en)/**',
+  ]),
 ]);

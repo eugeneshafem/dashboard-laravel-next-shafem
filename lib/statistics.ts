@@ -78,4 +78,4 @@ export function chartScale(max: number) {
 
 /** 20000 → «20 тис» */
 export const shortNumber = (value: number) =>
-  value >= 1000 ? `${String(value / 1000).replace('.', ',')} тис` : String(value);
+  value >= 1000 ? `${(value / 1000).toLocaleString('uk')} тис` : String(value);

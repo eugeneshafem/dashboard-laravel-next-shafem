@@ -74,8 +74,8 @@ export function ToolSelect({ label, options, value, onSelect, disabled, classNam
             className,
           )}
         >
-          <span className="grow text-left">{current ?? label}</span>
-          <Icon name="chevronDown" size={11} stroke={1.5} className="text-ink-secondary" />
+          <span className="min-w-0 grow truncate text-left">{current ?? label}</span>
+          <Icon name="chevronDown" size={11} stroke={1.5} className="shrink-0 text-ink-secondary" />
         </button>
       )}
     >

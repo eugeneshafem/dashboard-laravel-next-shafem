@@ -1,10 +1,7 @@
-import type { Metadata } from 'next';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { PageHead } from '@/components/ui/PageHead';
 import { TEXT } from '@/config/texts';
-
-export const metadata: Metadata = { title: TEXT.notFoundTitle };
 
 export default function NotFound() {
   return (
