@@ -1,4 +1,4 @@
-# E-commerce, адмін-панель v 2.0
+# E-commerce, адмін-панель v 4.0
 
 Админ-панель интернет-магазина. Next.js 16 (App Router) + TypeScript + Tailwind CSS 3. Бэкенд на Laravel подключается позже, сейчас данные временные.
 
