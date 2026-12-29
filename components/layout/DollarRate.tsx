@@ -12,7 +12,7 @@ export function DollarRate({ rate, className }: DollarRateProps) {
   return (
     <span
       title={`Курс долара: ${rate} ₴`}
-      className={cn('dollar-rate shrink-0 whitespace-nowrap font-medium text-ink', className)}
+      className={cn('dollar-rate shrink-0 whitespace-nowrap font-medium', className)}
     >
       $ ≈ {rate}
     </span>

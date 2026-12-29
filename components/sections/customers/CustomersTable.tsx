@@ -7,6 +7,7 @@ import { StatusButton, StatusSelect } from '@/components/ui/Badge';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
+import { ColumnsMenu, useColumns, type ColumnChoice } from '@/components/ui/ColumnsMenu';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { DataTable, TwoLines } from '@/components/ui/DataTable';
 import { EditLink } from '@/components/ui/EditLink';
@@ -40,6 +41,14 @@ import type { Customer, CustomerGroup } from '@/types/customers';
 import type { Column, Sort } from '@/types/table';
 
 const PERIOD = 'Реєстрація';
+const COLUMNS: ColumnChoice[] = [
+  { key: 'phone', title: 'Телефон' },
+  { key: 'email', title: 'E-mail' },
+  { key: 'group', title: 'Група' },
+  { key: 'orders', title: 'Замовлень' },
+  { key: 'total', title: 'Сума' },
+  { key: 'date', title: PERIOD },
+];
 const SORTS: Record<string, (customer: Customer) => string | number> = {
   orders: ({ orders }) => orders,
   total: ({ total }) => total,
@@ -50,6 +59,7 @@ type Sheet = 'period' | 'sort' | 'bulk' | 'group' | { customerId: string };
 
 export function CustomersTable({ initialCustomers }: { initialCustomers: Customer[] }) {
   const { params, update, hrefWith } = useUrlState();
+  const { isVisible } = useColumns(COLUMNS);
   const { period, setPeriod } = useUrlPeriod();
   const selection = useSelection();
   const showToast = useToast();
@@ -228,6 +238,7 @@ export function CustomersTable({ initialCustomers }: { initialCustomers: Custome
             {TEXT.bulkActions}
           </Button>
         )}
+        <ColumnsMenu choices={COLUMNS} className="ml-auto" />
       </div>
       <div className="flex gap-2 lg:hidden">
         <SearchField
@@ -271,7 +282,7 @@ export function CustomersTable({ initialCustomers }: { initialCustomers: Custome
 
       <DataTable
         label="Покупці"
-        columns={columns}
+        columns={columns.filter(({ key }) => isVisible(key))}
         rows={rows}
         rowId={({ id }) => id}
         rowName={customerTitle}

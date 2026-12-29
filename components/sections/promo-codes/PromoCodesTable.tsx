@@ -5,6 +5,7 @@ import { Icon } from '@/components/icons/Icon';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
+import { ColumnsMenu, useColumns, type ColumnChoice } from '@/components/ui/ColumnsMenu';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { DataTable, TwoLines } from '@/components/ui/DataTable';
 import { EditLink } from '@/components/ui/EditLink';
@@ -35,6 +36,14 @@ import {
 import type { PromoCode } from '@/types/promo-codes';
 import type { Column } from '@/types/table';
 
+const COLUMNS: ColumnChoice[] = [
+  { key: 'discount', title: 'Знижка' },
+  { key: 'group', title: 'Група' },
+  { key: 'minSum', title: 'Мін. сума' },
+  { key: 'period', title: 'Період' },
+  { key: 'usage', title: 'Використано' },
+];
+
 /** Grey or red note under the period. */
 function StageNote({ code }: { code: PromoCode }) {
   const stage = promoStage(code);
@@ -48,6 +57,7 @@ function StageNote({ code }: { code: PromoCode }) {
 
 export function PromoCodesTable({ initialCodes }: { initialCodes: PromoCode[] }) {
   const { params, update } = useUrlState();
+  const { isVisible } = useColumns(COLUMNS);
   const selection = useSelection();
   const showToast = useToast();
   // STUB: changes live until the page is reloaded. BACKEND: send them to the API.
@@ -161,7 +171,7 @@ export function PromoCodesTable({ initialCodes }: { initialCodes: PromoCode[] })
           placeholder="Код промокоду"
           className="max-lg:min-w-0 max-lg:grow"
         />
-        <div className="flex gap-2 max-lg:hidden">
+        <div className="flex grow flex-wrap gap-2 max-lg:hidden">
           <FilterSelect
             title="Група"
             options={PROMO_GROUPS}
@@ -171,6 +181,7 @@ export function PromoCodesTable({ initialCodes }: { initialCodes: PromoCode[] })
           {selection.count > 0 && (
             <SelectionActions count={selection.count} onRemove={askRemove} onClear={selection.clear} />
           )}
+          <ColumnsMenu choices={COLUMNS} className="ml-auto" />
         </div>
         <IconButton
           icon="filters"
@@ -196,7 +207,7 @@ export function PromoCodesTable({ initialCodes }: { initialCodes: PromoCode[] })
 
       <DataTable
         label="Промокоди"
-        columns={columns}
+        columns={columns.filter(({ key }) => isVisible(key))}
         rows={rows}
         rowId={({ id }) => id}
         rowName={({ name }) => name}
