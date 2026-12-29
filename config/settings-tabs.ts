@@ -1,5 +1,5 @@
 // Tabs of «Загальні налаштування». The opened tab is in the address: /settings?tab=seo
-export type SettingsTab = 'contacts' | 'offices' | 'seo' | 'integrations' | 'redirects' | 'other';
+export type SettingsTab = 'contacts' | 'offices' | 'seo' | 'integrations' | 'redirects';
 
 export const SETTINGS_TABS: { value: SettingsTab; label: string }[] = [
   { value: 'contacts', label: 'Контактна інформація' },
@@ -8,5 +8,4 @@ export const SETTINGS_TABS: { value: SettingsTab; label: string }[] = [
   { value: 'seo', label: 'SEO' },
   { value: 'integrations', label: 'Інтеграції' },
   { value: 'redirects', label: 'Редиректи' },
-  { value: 'other', label: 'Інше' },
 ];

@@ -93,7 +93,6 @@ export function SettingsEditor({ initialForm }: { initialForm: SettingsForm }) {
       {tab === 'integrations' && <IntegrationsTab {...tabProps} />}
       {tab === 'seo' && <SeoTab {...tabProps} />}
       {tab === 'redirects' && <RedirectsTab {...tabProps} />}
-      {tab === 'other' && <p className="py-20 text-center text-14 text-ink-secondary">Тут поки порожньо</p>}
       <BottomBar>
         <div className="flex grow [&>*]:flex-1">{saveButton}</div>
       </BottomBar>

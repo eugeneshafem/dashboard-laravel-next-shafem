@@ -31,7 +31,8 @@ type UrlTabsProps = {
 /** Tabs above a table. The choice is kept in the address. */
 export function UrlTabs({ param, tabs, label, isCompact, isLarge }: UrlTabsProps) {
   const { params, hrefWith } = useUrlState();
-  const current = params.get(param) ?? tabs[0].value;
+  // An old link to a removed tab: the first one is current
+  const current = (tabs.find(({ value }) => value === params.get(param)) ?? tabs[0]).value;
   return (
     <nav aria-label={label} className={cn(TRACK, 'url-tabs w-fit max-w-full flex-wrap', !isCompact && 'max-lg:w-full')}>
       {tabs.map((tab, index) => {
