@@ -9,22 +9,19 @@ type DialogProps = {
   /** id of the heading inside, or a plain label. */
   labelledBy?: string;
   label?: string;
-  /** Opened by a tap: focus goes to the window, so its first button has no focus frame. */
-  hasQuietFocus?: boolean;
   className?: string;
   children: ReactNode;
 };
 
+/** The last action was a key, not a mouse or a finger. */
+let isKeyboard = false;
+if (typeof window !== 'undefined') {
+  window.addEventListener('keydown', () => void (isKeyboard = true), true);
+  window.addEventListener('pointerdown', () => void (isKeyboard = false), true);
+}
+
 /** Base for windows, the bottom panel and the mobile menu: Escape, click outside, focus return. */
-export function Dialog({
-  isOpen,
-  onClose,
-  labelledBy,
-  label,
-  hasQuietFocus = false,
-  className,
-  children,
-}: DialogProps) {
+export function Dialog({ isOpen, onClose, labelledBy, label, className, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -32,10 +29,11 @@ export function Dialog({
     if (!dialog) return;
     if (isOpen && !dialog.open) {
       dialog.showModal();
-      if (hasQuietFocus) dialog.focus();
+      // Safari shows the focus frame on the first button even after a click: then focus goes to the window itself
+      if (!isKeyboard && !document.activeElement?.matches('input, textarea')) dialog.focus();
     }
     if (!isOpen && dialog.open) dialog.close();
-  }, [isOpen, hasQuietFocus]);
+  }, [isOpen]);
 
   return (
     <dialog

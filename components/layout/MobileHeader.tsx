@@ -56,7 +56,6 @@ const CLOSE_TIME = 450;
 
 function MobileMenu({ user, counters, dollarRate, pathname }: MobileHeaderProps & { pathname: string }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isTapped, setIsTapped] = useState(false);
   const [isCross, setIsCross] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const place = findPlace(pathname);
@@ -85,18 +84,13 @@ function MobileMenu({ user, counters, dollarRate, pathname }: MobileHeaderProps 
         label={TEXT.menu}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        onClick={(event) => {
-          // Enter and Space give 0 clicks.
-          setIsTapped(event.detail > 0);
-          setIsOpen(true);
-        }}
+        onClick={() => setIsOpen(true)}
         className="bg-surface-switch"
       />
       <Dialog
         isOpen={isOpen}
         onClose={close}
         label={TEXT.mainMenu}
-        hasQuietFocus={isTapped}
         className={cn(
           'mobile-menu m-0 h-dvh max-h-none w-full max-w-none bg-nav text-white open:animate-[fadeIn_200ms]',
           isClosing && 'opacity-0 transition-opacity delay-300 duration-150',
