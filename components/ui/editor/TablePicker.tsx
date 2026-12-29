@@ -7,7 +7,7 @@ import { PANEL } from '../OptionList';
 import { Popover } from '../Popover';
 import { TOOL } from './EditorTools';
 
-const ROWS = 8;
+const ROWS = 10;
 const COLUMNS = 10;
 
 /** CLIENT: size of a new table is chosen on a grid, as in WordPress. */
