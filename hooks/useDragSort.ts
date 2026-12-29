@@ -25,7 +25,7 @@ function scrollBoxOf(list: HTMLElement) {
 }
 
 /** The row flies after the cursor, the neighbours step aside. The new order is saved once, on the drop. */
-function dragRow(handle: HTMLElement, id: string, from: { x: number; y: number }, onMove: OnMove) {
+function dragRow(handle: HTMLElement, id: string, from: { x: number; y: number }, onMove: OnMove, isGrid?: boolean) {
   const list = listOf(handle)!;
   const rows = rowsOf(handle);
   const index = rows.findIndex((row) => row.dataset.sortId === id);
@@ -38,8 +38,8 @@ function dragRow(handle: HTMLElement, id: string, from: { x: number; y: number }
   // Places are counted from the top of the list, so scrolling does not spoil them
   const listTop = () => list.getBoundingClientRect().top - list.scrollTop;
   const places = rows.map((row) => {
-    const { top, height } = row.getBoundingClientRect();
-    return { top: top - listTop(), height };
+    const { left, top, height } = row.getBoundingClientRect();
+    return { left, top: top - listTop(), height };
   });
   const gap = rows.length > 1 ? places[1].top - places[0].top - places[0].height : 0;
   const cursor = { ...from };
@@ -54,10 +54,23 @@ function dragRow(handle: HTMLElement, id: string, from: { x: number; y: number }
     const { top, height } = places[target];
     return listTop() + (target > index ? top + height - box.height : top);
   }
+  const placeLeft = () => (isGrid ? places[target].left : box.left);
 
-  function draw() {
-    const top = box.top + cursor.y - from.y;
-    const start = top - listTop();
+  /** Tiles: the nearest place is taken, the tiles between it and the old one move by one place. */
+  function drawGrid() {
+    const left = box.left + cursor.x - from.x;
+    const top = box.top + cursor.y - from.y - listTop();
+    const distances = places.map((place) => Math.hypot(place.left - left, place.top - top));
+    target = distances.indexOf(Math.min(...distances));
+    rows.forEach((row, i) => {
+      if (row === source) return;
+      const next = places[i > index && i <= target ? i - 1 : i < index && i >= target ? i + 1 : i];
+      row.style.transform = `translate(${next.left - places[i].left}px, ${next.top - places[i].top}px)`;
+    });
+  }
+
+  function drawRows() {
+    const start = box.top + cursor.y - from.y - listTop();
     const end = start + box.height;
     // A neighbour steps aside when the edge of the row passes its middle
     const above = places.findIndex((place, i) => i < index && start < place.top + place.height / 2);
@@ -69,13 +82,19 @@ function dragRow(handle: HTMLElement, id: string, from: { x: number; y: number }
       const shift = i > index && i <= target ? -1 : i < index && i >= target ? 1 : 0;
       row.style.transform = shift ? `translateY(${shift * (box.height + gap)}px)` : '';
     });
+  }
+
+  function draw() {
+    const top = box.top + cursor.y - from.y;
+    if (isGrid) drawGrid();
+    else drawRows();
     layer.row.style.transform = `translate(${box.left + cursor.x - from.x}px, ${top}px)`;
 
     // The place is cut by the edges of a small list with its own scroll
     const limits = scrollBox?.getBoundingClientRect();
     const placeStart = Math.max(placeTop(), limits?.top ?? -Infinity);
     const placeEnd = Math.min(placeTop() + box.height, limits?.bottom ?? Infinity);
-    layer.place.style.transform = `translate(${box.left}px, ${placeStart}px)`;
+    layer.place.style.transform = `translate(${placeLeft()}px, ${placeStart}px)`;
     layer.place.style.height = `${Math.max(placeEnd - placeStart, 0)}px`;
   }
 
@@ -127,7 +146,7 @@ function dragRow(handle: HTMLElement, id: string, from: { x: number; y: number }
         draw();
       }
       layer.row.style.transition = `transform ${duration}ms ease-out`;
-      layer.row.style.transform = `translate(${box.left}px, ${placeTop()}px)`;
+      layer.row.style.transform = `translate(${placeLeft()}px, ${placeTop()}px)`;
       timer = window.setTimeout(() => {
         const over = rows[target].dataset.sortId!;
         if (isSaved && target !== index) flushSync(() => onMove(id, over));
@@ -140,9 +159,10 @@ function dragRow(handle: HTMLElement, id: string, from: { x: number; y: number }
 
 /**
  * Sorting by a handle: mouse, finger and the arrow keys.
+ * isGrid: tiles of the same size in several columns, not rows.
  * The list needs data-sort-list (a table body works without it), every row needs {...rowProps(id)}.
  */
-export function useDragSort(onMove: OnMove) {
+export function useDragSort(onMove: OnMove, { isGrid }: { isGrid?: boolean } = {}) {
   const cancel = useRef<() => void>(undefined);
   useEffect(() => () => cancel.current?.(), []);
 
@@ -156,7 +176,7 @@ export function useDragSort(onMove: OnMove) {
 
     const move = ({ clientX, clientY }: PointerEvent) => {
       if (!drag && Math.hypot(clientX - from.x, clientY - from.y) < START) return;
-      drag ??= dragRow(handle, id, from, onMove);
+      drag ??= dragRow(handle, id, from, onMove, isGrid);
       drag.move(clientX, clientY);
     };
     const stop = (isSaved: boolean) => {
@@ -178,7 +198,7 @@ export function useDragSort(onMove: OnMove) {
   }
 
   function handleKey(event: KeyboardEvent<HTMLElement>, id: string) {
-    const shift = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+    const shift = { ArrowUp: -1, ArrowDown: 1, ...(isGrid && { ArrowLeft: -1, ArrowRight: 1 }) }[event.key];
     if (!shift || document.body.dataset.sorting) return;
     event.preventDefault();
     const rows = rowsOf(event.currentTarget);

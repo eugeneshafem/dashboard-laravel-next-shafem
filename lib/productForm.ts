@@ -73,7 +73,7 @@ export function toProductForm(product: CatalogProduct, details: Partial<ProductF
     seoTitle: { ...byLanguage(seo(['h1', 'site'])), uk: seo(['h1', 'site'], 'купити в Україні') },
     isActive: product.isActive,
     isDraft: product.isDraft,
-    photos: product.photo ? [product.photo] : [],
+    photo: product.photo,
     categories: product.categories,
     ...details,
   };

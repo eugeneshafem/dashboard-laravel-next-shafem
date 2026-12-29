@@ -34,6 +34,9 @@ export type ProductForm = {
   seoDescription: ByLanguage<SeoValue>;
   isActive: boolean;
   isDraft: boolean;
+  /** CLIENT: the main photo, separate from the others: it is loaded and deleted by itself. */
+  photo?: string;
+  /** More photos in the order of the site. */
   photos: string[];
   video: string;
   /** First one is the main category. */

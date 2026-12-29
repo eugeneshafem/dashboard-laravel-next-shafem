@@ -11,8 +11,9 @@ import { Card } from '@/components/ui/Card';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { DuplicateButton } from '@/components/ui/DuplicateButton';
 import { EditHead } from '@/components/ui/EditHead';
-import { TextField } from '@/components/ui/Field';
+import { FieldFrame, TextField } from '@/components/ui/Field';
 import { IconButton } from '@/components/ui/IconButton';
+import { PhotoField } from '@/components/ui/PhotoField';
 import { PhotoGallery } from '@/components/ui/PhotoGallery';
 import { RichEditor } from '@/components/ui/RichEditor';
 import { LanguageTabs } from '@/components/ui/Tabs';
@@ -242,7 +243,21 @@ export function ProductEditor({ id, initialForm, sources, isCopy }: ProductEdito
             className="order-1 xl:order-none"
           />
           <Card isTight title="Фото і відео" className="order-3 xl:order-none">
-            <PhotoGallery photos={form.photos} alt={form.name.uk} onChange={(photos) => change({ photos })} />
+            {/* CLIENT: the main photo and the others are separate, no photo moves from one place to the other */}
+            <FieldFrame label="Головне фото">
+              {/* BACKEND: upload the file and keep the returned address. */}
+              <PhotoField
+                isTall
+                src={form.photo}
+                alt={form.name.uk}
+                what="головне фото"
+                onSelect={(file) => change({ photo: URL.createObjectURL(file) })}
+                onRemove={() => change({ photo: undefined })}
+              />
+            </FieldFrame>
+            <FieldFrame label="Додаткові фото">
+              <PhotoGallery photos={form.photos} onChange={(photos) => change({ photos })} />
+            </FieldFrame>
             <TextField
               label="Відео, посилання на YouTube"
               type="url"
