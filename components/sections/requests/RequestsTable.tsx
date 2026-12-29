@@ -103,12 +103,8 @@ export function RequestsTable({ initialRequests }: { initialRequests: FormReques
       cell: ({ id, name, state, comments }) => (
         <EditLink href={`/requests/${id}`} className="block">
           <TwoLines
-            title={
-              <span className="flex items-center gap-2">
-                <span className={state === 'new' ? 'truncate font-semibold' : 'truncate'}>{name}</span>
-                {comments.length > 0 && <CommentMark />}
-              </span>
-            }
+            title={state === 'new' ? <b className="font-semibold">{name}</b> : name}
+            mark={comments.length > 0 && <CommentMark />}
             note={`№${id}`}
           />
         </EditLink>

@@ -283,11 +283,27 @@ export function DataTable<Row>({
   );
 }
 
+type TwoLinesProps = {
+  title: ReactNode;
+  note?: ReactNode;
+  isStrong?: boolean;
+  /** Icon after the title. It is outside the cut text, so its hint is not cut off. */
+  mark?: ReactNode;
+};
+
 /** Two lines in a table cell: the main text and a grey note. */
-export function TwoLines({ title, note, isStrong }: { title: ReactNode; note?: ReactNode; isStrong?: boolean }) {
+export function TwoLines({ title, note, isStrong, mark }: TwoLinesProps) {
+  const text = <div className={cn('min-w-0 truncate', isStrong && 'font-medium')}>{title}</div>;
   return (
     <div className="two-lines min-w-0">
-      <div className={cn('truncate', isStrong && 'font-medium')}>{title}</div>
+      {mark ? (
+        <div className="flex items-center gap-2">
+          {text}
+          {mark}
+        </div>
+      ) : (
+        text
+      )}
       {note && <div className="truncate text-11.5 leading-[16px] text-ink-secondary">{note}</div>}
     </div>
   );
