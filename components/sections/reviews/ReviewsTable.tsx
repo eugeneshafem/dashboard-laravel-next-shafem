@@ -9,6 +9,7 @@ import { Checkbox } from '@/components/ui/Checkbox';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { DataTable } from '@/components/ui/DataTable';
 import { DuplicateButton } from '@/components/ui/DuplicateButton';
+import { EditLink } from '@/components/ui/EditLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterSelect, SearchField, SelectionActions } from '@/components/ui/Filters';
 import { FilterSheet } from '@/components/ui/FilterSheet';
@@ -132,18 +133,22 @@ export function ReviewsTable({ initialReviews }: { initialReviews: ReviewRow[] }
       width: 234,
       pin: 'left',
       className: '!pl-1',
-      cell: ({ name }) => <span className="font-medium">{name}</span>,
+      cell: ({ id, name }) => (
+        <EditLink href={`${LIST}/${id}`} className="font-medium">
+          {name}
+        </EditLink>
+      ),
     },
     {
       key: 'product',
       title: 'Товар',
       width: 340,
       isFluid: true,
-      cell: ({ product }) => (
-        <span className="flex items-center gap-2">
+      cell: ({ id, product }) => (
+        <EditLink href={`${LIST}/${id}`} className="flex items-center gap-2">
           <ProductPhoto photo={product.photo} size={40} />
           <span className="min-w-0 truncate">{product.name}</span>
-        </span>
+        </EditLink>
       ),
     },
     { key: 'rating', title: 'Оцінка', width: 160, cell: ({ rating: stars }) => <Stars value={stars} /> },
@@ -262,6 +267,7 @@ export function ReviewsTable({ initialReviews }: { initialReviews: ReviewRow[] }
           const isOpened = opened.has(review.id);
           return (
             <MobileCard
+              href={`${LIST}/${review.id}`}
               title={review.name}
               status={
                 <StatusButton
@@ -272,10 +278,13 @@ export function ReviewsTable({ initialReviews }: { initialReviews: ReviewRow[] }
                 />
               }
               note={
-                <span className="flex items-center gap-3 pt-2 text-14 font-medium leading-[17px] text-ink">
+                <EditLink
+                  href={`${LIST}/${review.id}`}
+                  className="flex items-center gap-3 pt-2 text-14 font-medium leading-[17px] text-ink"
+                >
                   <ProductPhoto photo={review.product.photo} size={44} />
                   {review.product.name}
-                </span>
+                </EditLink>
               }
               isSelected={selection.has(review.id)}
               onSelect={() => selection.toggle(review.id)}

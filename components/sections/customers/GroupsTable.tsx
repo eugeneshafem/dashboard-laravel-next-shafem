@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { DataTable } from '@/components/ui/DataTable';
+import { EditLink } from '@/components/ui/EditLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { SearchField, SelectionActions } from '@/components/ui/Filters';
 import { IconButton } from '@/components/ui/IconButton';
@@ -81,7 +82,11 @@ export function GroupsTable({ initialGroups }: { initialGroups: GroupRecord[] })
       isFluid: true,
       pin: 'left',
       className: 'pl-[11px]',
-      cell: ({ name }) => <b className="font-semibold">{name}</b>,
+      cell: ({ id, name }) => (
+        <EditLink href={`/customers/groups/${id}`} className="font-semibold">
+          {name}
+        </EditLink>
+      ),
     },
     { key: 'currency', title: 'Валюта', width: 200, cell: ({ currency }) => currencyLabel(currency) },
     { key: 'customers', title: 'Покупців', width: 160, cell: count },
@@ -144,6 +149,7 @@ export function GroupsTable({ initialGroups }: { initialGroups: GroupRecord[] })
         }
         card={(group) => (
           <MobileCard
+            href={`/customers/groups/${group.id}`}
             title={group.name}
             isSelected={selection.has(group.id)}
             onSelect={() => selection.toggle(group.id)}

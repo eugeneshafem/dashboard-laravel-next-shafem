@@ -9,6 +9,7 @@ import { Checkbox } from '@/components/ui/Checkbox';
 import { CommentMark } from '@/components/ui/CommentMark';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { DataTable, TwoLines } from '@/components/ui/DataTable';
+import { EditLink } from '@/components/ui/EditLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterChips, SearchField, SelectionActions } from '@/components/ui/Filters';
 import { IconButton } from '@/components/ui/IconButton';
@@ -100,15 +101,17 @@ export function RequestsTable({ initialRequests }: { initialRequests: FormReques
       pin: 'left',
       className: 'pl-2.5',
       cell: ({ id, name, state, comments }) => (
-        <TwoLines
-          title={
-            <span className="flex items-center gap-2">
-              <span className={state === 'new' ? 'truncate font-semibold' : 'truncate'}>{name}</span>
-              {comments.length > 0 && <CommentMark />}
-            </span>
-          }
-          note={`№${id}`}
-        />
+        <EditLink href={`/requests/${id}`} className="block">
+          <TwoLines
+            title={
+              <span className="flex items-center gap-2">
+                <span className={state === 'new' ? 'truncate font-semibold' : 'truncate'}>{name}</span>
+                {comments.length > 0 && <CommentMark />}
+              </span>
+            }
+            note={`№${id}`}
+          />
+        </EditLink>
       ),
     },
     { key: 'phone', title: 'Телефон', width: 148, cell: ({ phone }) => <PhoneLink phone={phone} /> },
@@ -243,6 +246,7 @@ export function RequestsTable({ initialRequests }: { initialRequests: FormReques
         }
         card={(request) => (
           <MobileCard
+            href={`/requests/${request.id}`}
             title={`№${request.id}`}
             mark={request.comments.length > 0 && <CommentMark />}
             status={
@@ -257,7 +261,7 @@ export function RequestsTable({ initialRequests }: { initialRequests: FormReques
             isSelected={selection.has(request.id)}
             onSelect={() => selection.toggle(request.id)}
             rows={[
-              { label: 'Ім’я', value: request.name },
+              { label: 'Ім’я', value: <EditLink href={`/requests/${request.id}`}>{request.name}</EditLink> },
               { label: 'Телефон', value: <PhoneLink phone={request.phone} /> },
               { label: 'Форма', value: request.form },
               { label: 'E-mail', value: request.email || '—' },

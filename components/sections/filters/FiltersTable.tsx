@@ -5,6 +5,7 @@ import { Badge, type BadgeTone } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { DataTable } from '@/components/ui/DataTable';
 import { DragHandle } from '@/components/ui/DragHandle';
+import { EditLink } from '@/components/ui/EditLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterSelect, SearchField } from '@/components/ui/Filters';
 import { FilterSheet } from '@/components/ui/FilterSheet';
@@ -100,6 +101,16 @@ export function FiltersTable({ initialFilters, found, categories }: FiltersTable
 
   const change = (id: string, values: Partial<CatalogFilter>) => setFilters((prev) => patchItem(prev, id, values));
   const handle = ({ id, name }: CatalogFilter) => <DragHandle name={name} {...sort.handleProps(id)} />;
+  /** A filter has no page of its own: its name opens the attribute or the option it comes from. */
+  const filterName = ({ id, name, source, isActive }: CatalogFilter) => {
+    const className = cn(!isActive && !newIds.has(id) && 'text-ink-secondary');
+    if (source === 'base') return <span className={className}>{name}</span>;
+    return (
+      <EditLink href={`/products/${source === 'option' ? 'options' : 'attributes'}/${id}`} className={className}>
+        {name}
+      </EditLink>
+    );
+  };
   const newBadge = ({ id }: CatalogFilter) => newIds.has(id) && <Badge tone="new">Новий</Badge>;
   const sourceBadge = (filter: CatalogFilter) => (
     <Badge tone={SOURCES[filter.source].tone} className="!h-5 max-lg:!h-[23px] max-lg:text-12.5">
@@ -140,9 +151,7 @@ export function FiltersTable({ initialFilters, found, categories }: FiltersTable
       isFluid: true,
       cell: (filter) => (
         <span className="flex items-center gap-2">
-          <span className={cn('font-medium', !filter.isActive && !newIds.has(filter.id) && 'text-ink-secondary')}>
-            {filter.name}
-          </span>
+          <span className="font-medium">{filterName(filter)}</span>
           {newBadge(filter)}
         </span>
       ),
@@ -231,14 +240,7 @@ export function FiltersTable({ initialFilters, found, categories }: FiltersTable
           >
             <div className="flex items-center gap-2.5">
               {handle(filter)}
-              <h2
-                className={cn(
-                  'min-w-0 grow text-16 font-semibold leading-[20px]',
-                  !filter.isActive && !newIds.has(filter.id) && 'text-ink-secondary',
-                )}
-              >
-                {filter.name}
-              </h2>
+              <h2 className="min-w-0 grow text-16 font-semibold leading-[20px]">{filterName(filter)}</h2>
               {newBadge(filter)}
               {sourceBadge(filter)}
               {toggle(filter)}

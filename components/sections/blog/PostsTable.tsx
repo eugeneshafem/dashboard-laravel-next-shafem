@@ -8,6 +8,7 @@ import { Checkbox } from '@/components/ui/Checkbox';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { DataTable, TwoLines } from '@/components/ui/DataTable';
 import { DuplicateButton } from '@/components/ui/DuplicateButton';
+import { EditLink } from '@/components/ui/EditLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterChips, FilterSelect, SearchField, SelectionActions, type Chip } from '@/components/ui/Filters';
 import { FilterSheet } from '@/components/ui/FilterSheet';
@@ -147,9 +148,13 @@ export function PostsTable({ initialPosts, tags, authors }: PostsTableProps) {
       className: '!pl-[11px]',
       cell: (post) => (
         <div className="flex items-center gap-3">
-          <ProductPhoto photo={post.photo} size={40} width={58} />
+          <EditLink isExtra href={`/blog/${post.id}`} className="shrink-0">
+            <ProductPhoto photo={post.photo} size={40} width={58} />
+          </EditLink>
           <div className="flex min-w-0 flex-col items-start gap-0.5">
-            <span className="line-clamp-2 font-medium leading-[17px]">{post.name.uk}</span>
+            <EditLink href={`/blog/${post.id}`} className="line-clamp-2 font-medium leading-[17px]">
+              {post.name.uk}
+            </EditLink>
             {draft(post)}
           </div>
         </div>
@@ -282,6 +287,7 @@ export function PostsTable({ initialPosts, tags, authors }: PostsTableProps) {
         }
         card={(post) => (
           <MobileCard
+            href={`/blog/${post.id}`}
             title={post.name.uk}
             cover={<ProductPhoto isCover photo={post.photo} size={150} width={296} />}
             mark={draft(post)}

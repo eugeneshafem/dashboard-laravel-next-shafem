@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { Badge, TranslationBadges } from '@/components/ui/Badge';
 import { DragHandle } from '@/components/ui/DragHandle';
+import { EditLink } from '@/components/ui/EditLink';
 import { IconButton } from '@/components/ui/IconButton';
 import { ProductPhoto } from '@/components/ui/ProductPhoto';
 import { Toggle } from '@/components/ui/Toggle';
@@ -65,18 +66,21 @@ export function CategoryRow({
           <span className={cn('shrink-0 max-lg:w-1', handleProps ? 'w-[34px]' : 'w-0')} />
         )}
         <span className="mr-2.5 flex max-lg:hidden">
-          <ProductPhoto photo={photo} size={28} className="!rounded-6" />
+          <EditLink isExtra href={`/products/categories/${id}`}>
+            <ProductPhoto photo={photo} size={28} className="!rounded-6" />
+          </EditLink>
         </span>
         <span className="flex min-w-0 grow flex-col items-start gap-0.5 max-lg:gap-1">
-          <span
+          <EditLink
+            href={`/products/categories/${id}`}
             className={cn(
-              'max-w-full truncate leading-[16px] max-lg:text-14.5 max-lg:leading-[18px]',
+              'truncate leading-[16px] max-lg:text-14.5 max-lg:leading-[18px]',
               isTop ? 'font-semibold' : 'font-medium',
               !isActive && 'text-ink-secondary',
             )}
           >
             {name.uk}
-          </span>
+          </EditLink>
           {isDraft && (
             <Badge tone="draft" className="max-lg:h-[23px] max-lg:text-12">
               Чернетка

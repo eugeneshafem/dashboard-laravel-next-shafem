@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { DataTable, TwoLines } from '@/components/ui/DataTable';
+import { EditLink } from '@/components/ui/EditLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterChips, SearchField } from '@/components/ui/Filters';
 import { IconButton } from '@/components/ui/IconButton';
@@ -39,7 +40,11 @@ const COLUMNS: Column<Batch>[] = [
     title: 'Пакет',
     width: 140,
     className: 'pl-5',
-    cell: ({ id }) => <span className="font-semibold">№{id}</span>,
+    cell: ({ id }) => (
+      <EditLink href={`/orders/ttn-batches/${id}`} className="font-semibold">
+        №{id}
+      </EditLink>
+    ),
   },
   { key: 'state', title: 'Статус', width: 190, cell: ({ state }) => <StateBadge state={BATCH_STATES[state]} /> },
   { key: 'total', title: 'Усього ТТН', width: 150, cell: ({ total }) => total },
@@ -122,6 +127,7 @@ export function BatchesTable({ batches }: { batches: Batch[] }) {
         }
         card={(batch) => (
           <MobileCard
+            href={`/orders/ttn-batches/${batch.id}`}
             title={`№${batch.id}`}
             status={<StateBadge state={BATCH_STATES[batch.state]} />}
             note={formatMoment(batch.createdAt, ', ')}

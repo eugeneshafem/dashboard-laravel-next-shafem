@@ -8,6 +8,7 @@ import { Checkbox } from '@/components/ui/Checkbox';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { DataTable, TwoLines } from '@/components/ui/DataTable';
 import { DuplicateButton } from '@/components/ui/DuplicateButton';
+import { EditLink } from '@/components/ui/EditLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { SearchField, SelectionActions } from '@/components/ui/Filters';
 import { IconButton } from '@/components/ui/IconButton';
@@ -119,7 +120,9 @@ export function PagesTable({ initialPages }: { initialPages: ShopPage[] }) {
       className: '!pl-[11px]',
       cell: (page) => (
         <div className="flex flex-col items-start gap-0.5">
-          <span className="line-clamp-2 font-medium leading-[16px]">{page.name.uk}</span>
+          <EditLink href={`/pages/${page.id}`} className="line-clamp-2 font-medium leading-[16px]">
+            {page.name.uk}
+          </EditLink>
           {draft(page)}
         </div>
       ),
@@ -221,6 +224,7 @@ export function PagesTable({ initialPages }: { initialPages: ShopPage[] }) {
         }
         card={(page) => (
           <MobileCard
+            href={`/pages/${page.id}`}
             title={page.name.uk}
             mark={draft(page)}
             isMarkBelow

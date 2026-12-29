@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { DataTable, TwoLines } from '@/components/ui/DataTable';
+import { EditLink } from '@/components/ui/EditLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterChips, SearchField, SelectionActions } from '@/components/ui/Filters';
 import { IconButton } from '@/components/ui/IconButton';
@@ -134,7 +135,11 @@ export function CustomersTable({ initialCustomers }: { initialCustomers: Custome
       isFluid: true,
       pin: 'left',
       className: 'pl-[11px]',
-      cell: (customer) => <TwoLines isStrong title={fullName(customer) || '—'} note={customer.company} />,
+      cell: (customer) => (
+        <EditLink href={`/customers/${customer.id}`} className="block">
+          <TwoLines isStrong title={fullName(customer) || '—'} note={customer.company} />
+        </EditLink>
+      ),
     },
     { key: 'phone', title: 'Телефон', width: 165, cell: ({ phone }) => <PhoneLink phone={phone} /> },
     {
@@ -285,6 +290,7 @@ export function CustomersTable({ initialCustomers }: { initialCustomers: Custome
         }
         card={(customer) => (
           <MobileCard
+            href={`/customers/${customer.id}`}
             title={customerTitle(customer)}
             heading={fullName(customer) || '—'}
             subtitle={customer.company}

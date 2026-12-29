@@ -108,14 +108,16 @@ export function CurrencyEditor({ initialRows }: { initialRows: CurrencyRow[] }) 
                 >
                   <span className="text-14 text-ink lg:hidden">За замовчуванням</span>
                 </Checkbox>
-                <IconButton
-                  icon="trash"
-                  tone="danger"
-                  label={`Видалити валюту: ${title}`}
-                  disabled={isDefault}
-                  onClick={() => setCurrencies(currencies.filter((other) => other !== row))}
-                  className="lg:my-px"
-                />
+                {/* CLIENT: no trash at the default currency, it cannot be deleted */}
+                {!isDefault && (
+                  <IconButton
+                    icon="trash"
+                    tone="danger"
+                    label={`Видалити валюту: ${title}`}
+                    onClick={() => setCurrencies(currencies.filter((other) => other !== row))}
+                    className="lg:my-px"
+                  />
+                )}
               </li>
             );
           })}

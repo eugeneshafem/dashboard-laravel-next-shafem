@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { DataTable, TwoLines } from '@/components/ui/DataTable';
+import { EditLink } from '@/components/ui/EditLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterSelect, SearchField, SelectionActions } from '@/components/ui/Filters';
 import { IconButton } from '@/components/ui/IconButton';
@@ -116,7 +117,11 @@ export function PromoCodesTable({ initialCodes }: { initialCodes: PromoCode[] })
       isFluid: true,
       pin: 'left',
       className: 'pl-[11px]',
-      cell: ({ name, description }) => <TwoLines title={<b className="font-semibold">{name}</b>} note={description} />,
+      cell: ({ id, name, description }) => (
+        <EditLink href={`/promo-codes/${id}`} className="block">
+          <TwoLines title={<b className="font-semibold">{name}</b>} note={description} />
+        </EditLink>
+      ),
     },
     {
       key: 'discount',
@@ -208,6 +213,7 @@ export function PromoCodesTable({ initialCodes }: { initialCodes: PromoCode[] })
         }
         card={(code) => (
           <MobileCard
+            href={`/promo-codes/${code.id}`}
             title={code.name}
             subtitle={code.description}
             status={<b className="shrink-0 text-17 font-bold">{discountLabel(code)}</b>}

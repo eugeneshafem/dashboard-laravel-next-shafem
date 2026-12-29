@@ -13,6 +13,7 @@ import { ColumnsMenu, useColumns, type ColumnChoice } from '@/components/ui/Colu
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { DataTable, TwoLines } from '@/components/ui/DataTable';
 import { DuplicateButton } from '@/components/ui/DuplicateButton';
+import { EditLink } from '@/components/ui/EditLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import {
   FilterButton,
@@ -265,10 +266,14 @@ export function ProductsTable({ initialProducts, categories }: ProductsTableProp
       className: '!pl-[11px]',
       cell: (product) => (
         <div className="flex items-center gap-2">
-          <ProductPhoto photo={product.photo} size={40} />
+          <EditLink isExtra href={`/products/${product.id}`} className="shrink-0">
+            <ProductPhoto photo={product.photo} size={40} />
+          </EditLink>
           <div className="flex min-w-0 flex-col items-start">
-            <span className="line-clamp-2 font-medium leading-[17px]">{product.name.uk}</span>
-            <span className="text-11.5 leading-[16px] text-ink-secondary">Код: {product.code}</span>
+            <EditLink href={`/products/${product.id}`} className="block">
+              <span className="line-clamp-2 font-medium leading-[17px]">{product.name.uk}</span>
+              <span className="block text-11.5 leading-[16px] text-ink-secondary">Код: {product.code}</span>
+            </EditLink>
             {draftBadge(product)}
           </div>
         </div>
@@ -431,6 +436,7 @@ export function ProductsTable({ initialProducts, categories }: ProductsTableProp
         }
         card={(product) => (
           <MobileCard
+            href={`/products/${product.id}`}
             title={product.name.uk}
             photo={<ProductPhoto photo={product.photo} size={56} />}
             note={`Код: ${product.code}`}

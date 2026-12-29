@@ -9,6 +9,7 @@ import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { DataTable } from '@/components/ui/DataTable';
 import { DragHandle } from '@/components/ui/DragHandle';
 import { DuplicateButton } from '@/components/ui/DuplicateButton';
+import { EditLink } from '@/components/ui/EditLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterSelect, SearchField, SelectionActions } from '@/components/ui/Filters';
 import { FilterSheet } from '@/components/ui/FilterSheet';
@@ -155,6 +156,12 @@ export function RecordsList<Item extends CatalogRecord>({
   );
   const translation = ({ name }: Item) => <TranslationBadges translated={translatedCodes(name)} />;
 
+  const logoLink = (item: Item) => (
+    <EditLink isExtra href={`${href}/${item.id}`} className="block">
+      {logo?.cell(item)}
+    </EditLink>
+  );
+
   const columns: Column<Item>[] = [
     {
       key: 'drag',
@@ -164,7 +171,7 @@ export function RecordsList<Item extends CatalogRecord>({
       className: '!pl-1.5',
       cell: (item) => handle(item),
     },
-    ...(logo ? [{ key: 'logo', title: logo.title, width: 120, pin: 'left' as const, cell: logo.cell }] : []),
+    ...(logo ? [{ key: 'logo', title: logo.title, width: 120, pin: 'left' as const, cell: logoLink }] : []),
     {
       key: 'name',
       title: 'Назва',
@@ -173,7 +180,12 @@ export function RecordsList<Item extends CatalogRecord>({
       isFluid: true,
       cell: (item) => (
         <div className="flex flex-col items-start gap-0.5">
-          <span className={cn('font-medium leading-[16px]', isOff(item) && 'text-ink-secondary')}>{item.name.uk}</span>
+          <EditLink
+            href={`${href}/${item.id}`}
+            className={cn('font-medium leading-[16px]', isOff(item) && 'text-ink-secondary')}
+          >
+            {item.name.uk}
+          </EditLink>
           {draft(item)}
         </div>
       ),
@@ -271,6 +283,7 @@ export function RecordsList<Item extends CatalogRecord>({
         }
         card={(item) => (
           <MobileCard
+            href={`${href}/${item.id}`}
             title={item.name.uk}
             heading={<span className={cn(isOff(item) && 'text-ink-secondary')}>{item.name.uk}</span>}
             handle={!logo && handle(item)}

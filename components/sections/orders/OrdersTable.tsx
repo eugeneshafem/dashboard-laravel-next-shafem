@@ -12,6 +12,7 @@ import { CommentMark } from '@/components/ui/CommentMark';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { DataTable, StateDot, TwoLines } from '@/components/ui/DataTable';
+import { EditLink } from '@/components/ui/EditLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterChips, FilterSelect, SearchField, SelectionActions, type Chip } from '@/components/ui/Filters';
 import { IconButton } from '@/components/ui/IconButton';
@@ -202,7 +203,7 @@ export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
       sortable: true,
       cell: (order) => (
         <span className="flex items-center gap-2 font-semibold">
-          №{order.id}
+          <EditLink href={`/orders/${order.id}`}>№{order.id}</EditLink>
           {order.buyerComment && <CommentMark />}
         </span>
       ),
@@ -385,6 +386,7 @@ export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
           const isOpened = opened.has(order.id);
           return (
             <MobileCard
+              href={`/orders/${order.id}`}
               title={`№${order.id}`}
               mark={order.buyerComment && <CommentMark />}
               status={

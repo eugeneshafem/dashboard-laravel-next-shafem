@@ -3,8 +3,11 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { Checkbox } from './Checkbox';
+import { EditLink } from './EditLink';
 
 type MobileCardProps = {
+  /** Page of the record: the picture and the title open it. */
+  href?: string;
   /** Name of the record: heading and the name of the checkbox. */
   title: string;
   /** Shown instead of the title, for example a badge. */
@@ -41,6 +44,7 @@ type MobileCardProps = {
 
 /** Table row on a phone. */
 export function MobileCard({
+  href,
   title,
   heading,
   subtitle,
@@ -60,6 +64,16 @@ export function MobileCard({
   hasPlainHead,
   className,
 }: MobileCardProps) {
+  /** Link to the record around the title or a picture. */
+  const linked = (content: ReactNode, classes?: string, isExtra?: boolean) =>
+    href && content ? (
+      <EditLink href={href} isExtra={isExtra} className={classes}>
+        {content}
+      </EditLink>
+    ) : (
+      content
+    );
+
   return (
     <article
       className={cn(
@@ -78,10 +92,15 @@ export function MobileCard({
               className="self-start"
             />
           )}
-          {photo}
+          {linked(photo, 'shrink-0 self-start', true)}
           <div className="flex min-w-0 grow flex-col items-start gap-1">
-            <h2 className="text-15 font-semibold leading-[18px] [overflow-wrap:anywhere]">{heading ?? title}</h2>
-            {note && <p className="text-13 leading-[16px] text-ink-secondary">{note}</p>}
+            {linked(
+              <>
+                <h2 className="text-15 font-semibold leading-[18px] [overflow-wrap:anywhere]">{heading ?? title}</h2>
+                {note && <p className="pt-1 text-13 leading-[16px] text-ink-secondary">{note}</p>}
+              </>,
+              'block',
+            )}
             {mark}
           </div>
           {status}
@@ -98,10 +117,13 @@ export function MobileCard({
                 className="self-start"
               />
             )}
-            <div className="min-w-0 grow">{cover}</div>
+            <div className="min-w-0 grow">{linked(cover, 'block !w-full', true)}</div>
           </div>
           <div className="flex flex-col items-start gap-1.5">
-            <h2 className="text-16 font-semibold leading-[20px] [overflow-wrap:anywhere]">{heading ?? title}</h2>
+            {linked(
+              <h2 className="text-16 font-semibold leading-[20px] [overflow-wrap:anywhere]">{heading ?? title}</h2>,
+              'block',
+            )}
             {mark}
           </div>
         </div>
@@ -110,11 +132,16 @@ export function MobileCard({
         <div className={cn('flex items-center gap-2.5', !note && !hasPlainHead && 'pb-3')}>
           {handle}
           {onSelect && <Checkbox aria-label={`Вибрати ${title}`} checked={isSelected ?? false} onChange={onSelect} />}
-          {logo}
+          {linked(logo, 'shrink-0', true)}
           <div className={cn('flex min-w-0 grow gap-2', isMarkBelow ? 'flex-col items-start !gap-1' : 'items-center')}>
             <div className="min-w-0 max-w-full">
-              <h2 className="truncate text-16 font-semibold leading-[20px]">{heading ?? title}</h2>
-              {subtitle && <p className="truncate pt-0.5 text-13 leading-[16px] text-ink-secondary">{subtitle}</p>}
+              {linked(
+                <>
+                  <h2 className="truncate text-16 font-semibold leading-[20px]">{heading ?? title}</h2>
+                  {subtitle && <p className="truncate pt-0.5 text-13 leading-[16px] text-ink-secondary">{subtitle}</p>}
+                </>,
+                'block',
+              )}
             </div>
             {mark}
           </div>
