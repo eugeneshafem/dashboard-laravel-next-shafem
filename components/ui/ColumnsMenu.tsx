@@ -2,6 +2,7 @@
 
 import { useUrlState } from '@/hooks/useUrlState';
 import { cn } from '@/lib/cn';
+import type { Column } from '@/types/table';
 import { Button } from './Button';
 import { Checkbox } from './Checkbox';
 import { PANEL } from './OptionList';
@@ -25,7 +26,16 @@ export function useColumns(choices: readonly ColumnChoice[]) {
     const isSame = next.every(({ item, isShown }) => isDefault(item, isShown));
     update({ columns: isSame ? null : shown.join(',') || 'none', page: params.get('page') });
   }
-  return { isVisible, toggle };
+  /**
+   * Columns to show. CLIENT: when some are hidden, the first one does not take all the free space:
+   * the columns share it, so the rest are not pressed to the right edge.
+   */
+  function pick<Row>(columns: Column<Row>[]): Column<Row>[] {
+    const shown = columns.filter(({ key }) => isVisible(key));
+    const isCut = choices.some(({ key, isHidden }) => !isHidden && !isVisible(key));
+    return isCut ? shown.map((column) => ({ ...column, isFluid: false })) : shown;
+  }
+  return { isVisible, toggle, pick };
 }
 
 type ColumnsMenuProps = { choices: readonly ColumnChoice[]; className?: string };

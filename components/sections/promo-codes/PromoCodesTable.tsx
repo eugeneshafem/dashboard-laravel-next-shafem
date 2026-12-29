@@ -57,7 +57,7 @@ function StageNote({ code }: { code: PromoCode }) {
 
 export function PromoCodesTable({ initialCodes }: { initialCodes: PromoCode[] }) {
   const { params, update } = useUrlState();
-  const { isVisible } = useColumns(COLUMNS);
+  const { pick } = useColumns(COLUMNS);
   const selection = useSelection();
   const showToast = useToast();
   // STUB: changes live until the page is reloaded. BACKEND: send them to the API.
@@ -207,7 +207,7 @@ export function PromoCodesTable({ initialCodes }: { initialCodes: PromoCode[] })
 
       <DataTable
         label="Промокоди"
-        columns={columns.filter(({ key }) => isVisible(key))}
+        columns={pick(columns)}
         rows={rows}
         rowId={({ id }) => id}
         rowName={({ name }) => name}

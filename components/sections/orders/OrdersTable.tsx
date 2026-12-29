@@ -68,7 +68,7 @@ type OrdersTableProps = { initialOrders: Order[]; statuses: Status[] };
 export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
   const { params, update, hrefWith } = useUrlState();
   const { period, setPeriod } = useUrlPeriod();
-  const { isVisible } = useColumns(COLUMNS);
+  const { pick } = useColumns(COLUMNS);
   const selection = useSelection();
   const showToast = useToast();
   // STUB: changes live until the page is reloaded. BACKEND: send them to the API.
@@ -360,7 +360,7 @@ export function OrdersTable({ initialOrders, statuses }: OrdersTableProps) {
 
       <DataTable
         label="Замовлення"
-        columns={columns.filter((column) => isVisible(column.key))}
+        columns={pick(columns)}
         rows={rows}
         rowId={(order) => order.id}
         rowName={(order) => `№${order.id}`}

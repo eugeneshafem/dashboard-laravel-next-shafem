@@ -59,7 +59,7 @@ type Sheet = 'period' | 'sort' | 'bulk' | 'group' | { customerId: string };
 
 export function CustomersTable({ initialCustomers }: { initialCustomers: Customer[] }) {
   const { params, update, hrefWith } = useUrlState();
-  const { isVisible } = useColumns(COLUMNS);
+  const { pick } = useColumns(COLUMNS);
   const { period, setPeriod } = useUrlPeriod();
   const selection = useSelection();
   const showToast = useToast();
@@ -282,7 +282,7 @@ export function CustomersTable({ initialCustomers }: { initialCustomers: Custome
 
       <DataTable
         label="Покупці"
-        columns={columns.filter(({ key }) => isVisible(key))}
+        columns={pick(columns)}
         rows={rows}
         rowId={({ id }) => id}
         rowName={customerTitle}
