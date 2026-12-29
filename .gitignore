@@ -12,12 +12,14 @@ next-env.d.ts
 test-results/
 playwright-report/
 
-# служебное Claude
-.claude/.check*
-.claude/.last-check-ok
-.claude/.commit-msg
-.claude/.push.log
-.claude/settings.local.json
+# рабочие материалы, остаются на компьютере
+.claude/
+CLAUDE.md
+/docs/
+/figma/
+/scripts/
+/tests/
+playwright.config.ts
 
 .DS_Store
 

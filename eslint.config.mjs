@@ -8,7 +8,7 @@ export default defineConfig([
   ...nextTs,
   {
     rules: {
-      'no-console': ['error', { allow: ['error'] }], // no console.log in delivered code (next-js-code-standards §0)
+      'no-console': ['error', { allow: ['error'] }], // no console.log in delivered code
       'no-debugger': 'error',
     },
   },

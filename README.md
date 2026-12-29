@@ -11,7 +11,7 @@
 | Поставить зависимости (один раз)    | `npm install`                                                        |
 | Запустить для разработки            | `npm run dev` → http://localhost:3000                                |
 | Собрать                             | `npm run build`                                                      |
-| Проверить всё                       | `npm run check` (нужен `npx playwright install chromium webkit`)     |
+| Проверить всё                       | `npm run check` — lint, prettier, типы, сборка                       |
 
 ## Структура
 
