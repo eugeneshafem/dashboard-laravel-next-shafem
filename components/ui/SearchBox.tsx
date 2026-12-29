@@ -17,9 +17,13 @@ type SearchBoxProps = {
   className?: string;
 };
 
-/** Search field of the whole panel. CLIENT: a cross on the right clears the typed text. */
+/**
+ * Search field of the whole panel. CLIENT: a cross on the right clears the typed text.
+ * After a mouse the field keeps the focus, after a finger it loses it, so the keyboard of a phone does not open again.
+ */
 export function SearchBox({ value, onChange, placeholder, isInvalid, errorId, className }: SearchBoxProps) {
   const input = useRef<HTMLInputElement>(null);
+  const isTouch = useRef(false);
   return (
     <label
       className={cn('search-box field flex h-10 items-center gap-2.5 px-[13px] max-lg:h-11', className)}
@@ -41,11 +45,15 @@ export function SearchBox({ value, onChange, placeholder, isInvalid, errorId, cl
         <button
           type="button"
           aria-label={TEXT.clearSearch}
-          // The field keeps the focus, so the keyboard of a phone does not jump
+          onPointerDown={(event) => {
+            isTouch.current = event.pointerType === 'touch';
+          }}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => {
             onChange('');
-            input.current?.focus();
+            if (isTouch.current) input.current?.blur();
+            else input.current?.focus();
+            isTouch.current = false;
           }}
           className="search-box__clear relative -mr-1 shrink-0 rounded-5 text-ink-secondary transition-colors before:absolute before:-inset-3 hover:text-ink"
         >

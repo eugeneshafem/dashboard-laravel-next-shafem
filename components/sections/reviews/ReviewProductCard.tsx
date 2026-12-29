@@ -55,7 +55,7 @@ export function ReviewProductCard({ products, productId, onChange, error, classN
               value={search}
               onChange={(text) => {
                 setSearch(text);
-                setIsOpen(true);
+                if (text) setIsOpen(true);
               }}
               placeholder="Знайти товар"
               isInvalid={Boolean(error)}

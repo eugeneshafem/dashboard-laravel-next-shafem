@@ -114,7 +114,7 @@ test('мобильное меню: после нажатия у крестика
   expect(await hasFrame()).toBe(true);
 });
 
-test('поиск: крестик очищает запрос и оставляет фокус в поле', async ({ page }) => {
+test('поиск: крестик очищает запрос, после касания клавиатура не открывается', async ({ page, hasTouch }) => {
   await page.goto('/products');
   const field = page.getByRole('searchbox').filter({ visible: true });
   const clear = page.getByRole('button', { name: 'Очистити пошук' });
@@ -123,9 +123,12 @@ test('поиск: крестик очищает запрос и оставляе
     await field.fill('zzz');
     await expect(page).toHaveURL('/products?q=zzz', { timeout: 1500 });
   }).toPass();
-  await clear.click();
-  await expect(field).toHaveValue('');
   await expect(field).toBeFocused();
+  if (hasTouch) await clear.tap();
+  else await clear.click();
+  await expect(field).toHaveValue('');
+  if (hasTouch) await expect(field).not.toBeFocused();
+  else await expect(field).toBeFocused();
   await expect(page).toHaveURL('/products');
   await expect(clear).toHaveCount(0);
 });
