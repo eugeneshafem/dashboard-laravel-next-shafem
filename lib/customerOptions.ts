@@ -1,8 +1,9 @@
 // Names and colours of the customer groups, names of a customer, sorting of the list.
 import type { StatusOption } from '@/components/ui/Badge';
 import type { Option } from '@/components/ui/OptionList';
-import type { Customer, CustomerGroup } from '@/types/customers';
+import type { Customer, CustomerGroup, GroupRecord } from '@/types/customers';
 import { today } from './dates';
+import { plural } from './format';
 
 export const CUSTOMER_GROUPS: StatusOption<CustomerGroup>[] = [
   { value: 'retail', label: 'Роздріб', tone: 'neutral' },
@@ -47,3 +48,13 @@ export const emptyCustomer = (): Customer => ({
   address: '',
   comment: '',
 });
+
+export const emptyGroup = (): GroupRecord => ({ id: '', name: '', currency: 'UAH', customers: 0 });
+
+/** Text of the window about deleting groups. */
+export function groupRemoveText(groups: GroupRecord[]) {
+  const count = groups.reduce((sum, { customers }) => sum + customers, 0);
+  if (!count) return 'Покупців у ній немає.';
+  const where = groups.length > 1 ? 'У вибраних групах' : 'У цій групі';
+  return `${where} ${plural(count, CUSTOMER_WORDS)}. Після видалення призначте їм іншу групу.`;
+}

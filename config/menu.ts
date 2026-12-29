@@ -63,7 +63,16 @@ export const MENU: MenuGroup[] = [
           { title: 'Імпорт / Експорт', href: '/products/import-export' },
         ],
       },
-      { title: 'Покупці', href: '/customers', icon: 'users' },
+      {
+        title: 'Покупці',
+        href: '/customers',
+        icon: 'users',
+        // CLIENT: the groups are not in the design
+        children: [
+          { title: 'Усі покупці', href: '/customers', heading: 'Покупці' },
+          { title: 'Групи покупців', href: '/customers/groups' },
+        ],
+      },
     ],
   },
   {

@@ -81,6 +81,7 @@ export const ROLES: Role[] = [
       '/products/brands': 'edit',
       '/products/reviews': 'edit',
       '/customers': 'edit',
+      '/customers/groups': 'edit',
       '/promo-codes': 'edit',
       '/newsletter': 'view',
       '/statistics': 'edit',

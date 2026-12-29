@@ -151,6 +151,12 @@ export const SHOP_SETTINGS: SettingsForm = {
       description: byLanguage('{h1} {site}'),
     },
   ],
+  // The rates are examples
+  currencies: [
+    { id: '1', code: 'UAH', rate: '1', isDefault: true },
+    { id: '2', code: 'USD', rate: '41,5', isDefault: false },
+    { id: '3', code: 'EUR', rate: '48,9', isDefault: false },
+  ],
   redirects: [
     { id: '1', from: shop('kabina-90x90'), to: shop('dushova-kabina-90x90/') },
     { id: '2', from: shop('dostavka'), to: shop('dostavka-ta-oplata/') },

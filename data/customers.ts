@@ -2,7 +2,7 @@
 import { CITIES } from '@/data/delivery';
 import { ORDERS } from '@/data/orders';
 import { addDays } from '@/lib/dates';
-import type { Customer, CustomerOrder } from '@/types/customers';
+import type { Customer, CustomerOrder, GroupRecord } from '@/types/customers';
 
 const blank = { company: '', group: 'retail', city: '', branch: '', address: '', comment: '' } as const;
 
@@ -251,3 +251,9 @@ function ordersOf(customer: Customer): CustomerOrder[] {
 export const CUSTOMER_ORDERS: Record<string, CustomerOrder[]> = Object.fromEntries(
   CUSTOMERS.map((customer) => [customer.id, ordersOf(customer)]),
 );
+
+/** The ids are the groups of the customers and of the prices: types/customers.ts. */
+export const CUSTOMER_GROUP_RECORDS: Omit<GroupRecord, 'customers'>[] = [
+  { id: 'retail', name: 'Роздріб', currency: 'UAH' },
+  { id: 'wholesale', name: 'Опт', currency: 'USD' },
+];

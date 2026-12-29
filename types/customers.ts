@@ -1,8 +1,19 @@
 import type { IsoDate } from '@/lib/dates';
 import type { PaymentState } from './orders';
+import type { CurrencyCode } from './settings';
 
 /** Retail or wholesale: the group decides which prices the buyer sees. */
 export type CustomerGroup = 'retail' | 'wholesale';
+
+/** Line of «Групи покупців». */
+export type GroupRecord = {
+  id: string;
+  name: string;
+  /** Prices are shown to the group in this currency. */
+  currency: CurrencyCode;
+  /** Number of customers. */
+  customers: number;
+};
 
 export type Customer = {
   id: string;
