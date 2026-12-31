@@ -124,7 +124,6 @@
     "Код:": "Code:",
     "{0}, на головну": "{0}, home",
     "адмін-панель Next.js": "Next.js admin panel",
-    "Курс долара: {0} ₴": "Dollar rate: {0}",
     "Додати роль": "Add role",
     "Додати користувача": "Add user",
     "їм": "them",
@@ -1654,6 +1653,10 @@
     },
     "data/pages.ts": {
       "Головна": "Home"
+    },
+    "components/layout/DollarRate.tsx": {
+      "$ ≈": "€ ≈",
+      "Курс долара: {0} ₴": "Euro rate: ${0}"
     }
   },
   "dollars": 10,
@@ -1683,7 +1686,8 @@
       "'UAH' | ": ""
     },
     "lib/currencies.ts": {
-      "  { code: 'UAH', name: 'Гривня', sign: '₴' },\n": ""
+      "  { code: 'UAH', name: 'Гривня', sign: '₴' },\n": "",
+      "['USD', 'UAH']": "['EUR', 'USD']"
     },
     "data/currencies.ts": {
       "  { id: '1', code: 'UAH', rate: '1', isDefault: true },\n  // CLIENT: 45, the top bar shows it\n": "",

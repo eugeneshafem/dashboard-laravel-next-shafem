@@ -36,7 +36,7 @@ export function MobileHeader(props: MobileHeaderProps) {
         <Avatar className="size-9" />
         <SiteName versionClass="text-ink-secondary" />
       </Link>
-      <DollarRate rate={props.dollarRate} className={cn(RATE_CLASS, 'text-ink')} />
+      <DollarRate rate={props.dollarRate} className={cn(RATE_CLASS, 'text-ink hover:text-accent-text')} />
       <MobileMenu key={pathname} pathname={pathname} {...props} />
     </header>
   );
@@ -103,8 +103,18 @@ function MobileMenu({ user, counters, dollarRate, pathname }: MobileHeaderProps 
             <span className="grow">
               <SiteName versionClass="text-nav-note" />
             </span>
-            <DollarRate rate={dollarRate} className={cn(RATE_CLASS, 'text-white')} />
-            <MenuButton label={TEXT.close} isCross={isCross} onClick={closeSlowly} className="bg-nav-active-mobile" />
+            <DollarRate
+              rate={dollarRate}
+              onNavigate={close}
+              className={cn(RATE_CLASS, 'text-white hover:text-nav-accent')}
+            />
+            <MenuButton
+              label={TEXT.close}
+              isCross={isCross}
+              onClick={closeSlowly}
+              className="bg-nav-active-mobile"
+              data-first-focus
+            />
           </div>
           <nav aria-label={TEXT.mainMenu}>
             <ul>

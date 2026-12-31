@@ -31,6 +31,8 @@ export function Dialog({ isOpen, onClose, labelledBy, label, className, children
       dialog.showModal();
       // Safari shows the focus frame on the first button even after a click: then focus goes to the window itself
       if (!isKeyboard && !document.activeElement?.matches('input, textarea')) dialog.focus();
+      // The window can name the button that takes focus from the keyboard, or it is the first one
+      if (isKeyboard) dialog.querySelector<HTMLElement>('[data-first-focus]')?.focus();
     }
     if (!isOpen && dialog.open) dialog.close();
   }, [isOpen]);
